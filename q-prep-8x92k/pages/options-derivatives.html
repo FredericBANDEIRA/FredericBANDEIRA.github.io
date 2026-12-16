@@ -8,17 +8,17 @@
   <title>Options & Derivatives — FMI Interview Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="page-category">
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
   <div class="bg-glow-2"></div>
 
   <nav class="navbar">
     <div class="container">
-      <a href="../index.html" class="navbar-brand"><span class="logo-icon">📊</span> FMI Prep</a>
+      <a href="../index.html" class="navbar-brand"><span class="logo-icon">FMI</span> Interview Archive</a>
       <div class="navbar-links"><a href="../index.html">Categories</a></div>
     </div>
   </nav>
@@ -28,7 +28,7 @@
       <div class="breadcrumb">
         <a href="../index.html">Home</a><span>›</span><span>Options & Derivatives</span>
       </div>
-      <h1>🎯 Options & Derivatives</h1>
+      <h1>Options & Derivatives</h1>
       <p class="page-desc">Call/Put fundamentals, payoffs, pricing, Black-Scholes, put-call parity, forwards vs futures, option strategies, and exotic options. Present in ~90% of all interviews.</p>
     </header>
 
@@ -42,7 +42,7 @@
 
     <!-- ==================== SECTION 1: Call/Put Basics ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">📌</span> Call & Put Fundamentals</h2>
+      <h2>Call & Put Fundamentals</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -52,24 +52,24 @@
         <div class="q-text">What is a European call option? What is a European put option? What is the difference with an American option?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Elevator Pitch</h4>
+            <h4>The Elevator Pitch</h4>
             <p>A <strong>Call option</strong> gives the buyer the <em>right, but not the obligation</em>, to buy an underlying asset at a pre-specified strike price (<i>K</i>) on or before a specific maturity date (<i>T</i>). In exchange for this right, the buyer pays an upfront cost called the <strong>premium</strong> (<i>C</i>).</p>
             <p>A <strong>Put option</strong> gives the buyer the right, but not the obligation, to <em>sell</em> the underlying asset at the strike price (<i>K</i>) on or before maturity (<i>T</i>) for an upfront premium (<i>P</i>).</p>
             
-            <h4>📐 Payoff at Maturity (<i>T</i>)</h4>
+            <h4>Payoff at Maturity (<i>T</i>)</h4>
             <div class="formula-box">Call Payoff = max(0, S<sub>T</sub> − K)<br>Put Payoff  = max(0, K − S<sub>T</sub>)</div>
             <p>Where <i>S<sub>T</sub></i> is the spot price of the underlying at maturity <i>T</i>, and <i>K</i> is the strike price.</p>
 
-            <h4>🌍 European vs. American Distinction</h4>
+            <h4>European vs. American Distinction</h4>
             <ul>
               <li><strong>European Option:</strong> Can only be exercised precisely at maturity (<i>T</i>).</li>
               <li><strong>American Option:</strong> Can be exercised at any time between today and maturity (<i>t</i> ∈ [0, <i>T</i>]).</li>
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Trap & Follow-Up:</strong><br>
+              <strong>Interview Trap & Follow-Up:</strong><br>
               Interviewer: <em>"Which option is more expensive, American or European? And when would you actually exercise an American option early?"</em><br>
               <strong>Answer:</strong> An American option is always worth at least as much as a European option (<i>C<sub>Am</sub></i> ≥ <i>C<sub>Eur</sub></i>) because it gives extra optionality. However, on a <strong>non-dividend paying stock</strong>, you should <strong>never</strong> early exercise an American Call (you forfeit the time value and pay cash early, losing interest on <i>K</i>). For an American Put, early exercise can be optimal if deeply in-the-money and interest rates are high (to collect <i>K</i> immediately and earn interest on cash). If the stock pays dividends, an American Call may be exercised right before the ex-dividend date to capture the dividend!
             </div>
@@ -85,9 +85,9 @@
         <div class="q-text">Draw the P&L (payoff at maturity) of a long call, short call, long put, and short put. Specify the key points on the x-axis and y-axis (breakeven, max profit, max loss).</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Comparative Payoff & Net P&L Summary Table</h4>
+            <h4>Comparative Payoff & Net P&L Summary Table</h4>
             <p>At maturity (<i>T</i>), let <i>S<sub>T</sub></i> be the spot price, <i>K</i> the strike price, and <i>C</i> / <i>P</i> the initial premiums paid/received.</p>
             <div style="overflow-x: auto; margin: 12px 0;">
               <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left; background: rgba(15, 23, 42, 0.5); border: 1px solid var(--border-glass);">
@@ -138,13 +138,13 @@
               </table>
             </div>
 
-            <h4>📈 Visual Payoff & P&L Diagrams (Whiteboard Ready)</h4>
+            <h4>Visual Payoff & P&L Diagrams (Whiteboard Ready)</h4>
             <p>When drawing on a whiteboard during an interview, clearly mark the <strong>y-axis intercept</strong> (±Premium), the <strong>kink at Strike <i>K</i></strong>, and the <strong>x-axis intersection (Breakeven)</strong>.</p>
             
             <div class="chart-grid">
               <!-- 1. LONG CALL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #60A5FA;">📈 1. Long Call (Bullish)</div>
+                <div class="chart-title" style="color: #60A5FA;">1. Long Call (Bullish)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="130" x2="280" y2="130" stroke="#64748B" stroke-width="1.5"/>
@@ -178,7 +178,7 @@
 
               <!-- 2. SHORT CALL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #F87171;">📉 2. Short Call (Bearish)</div>
+                <div class="chart-title" style="color: #F87171;">2. Short Call (Bearish)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="90" x2="280" y2="90" stroke="#64748B" stroke-width="1.5"/>
@@ -210,7 +210,7 @@
 
               <!-- 3. LONG PUT -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #34D399;">📉 3. Long Put (Bearish)</div>
+                <div class="chart-title" style="color: #34D399;">3. Long Put (Bearish)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="130" x2="280" y2="130" stroke="#64748B" stroke-width="1.5"/>
@@ -245,7 +245,7 @@
 
               <!-- 4. SHORT PUT -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #FBBF24;">📈 4. Short Put (Bullish)</div>
+                <div class="chart-title" style="color: #FBBF24;">4. Short Put (Bullish)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="90" x2="280" y2="90" stroke="#64748B" stroke-width="1.5"/>
@@ -280,7 +280,7 @@
             </div>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip & Whiteboard Etiquette:</strong><br>
+              <strong>Interview Pro-Tip & Whiteboard Etiquette:</strong><br>
               1. <strong>Always draw two lines or clearly state the difference between Gross Payoff vs. Net P&L:</strong> Gross Payoff starts exactly at 0 on the y-axis and kinks at <i>K</i>. Net P&L shifts the entire graph down by <i>C</i> (or <i>P</i>) for long positions, and up by <i>C</i> (or <i>P</i>) for short positions.<br>
               2. <strong>Zero-Bound Trap for Puts:</strong> Interviewers love to ask: <em>"Is the max profit on a long call and long put both unlimited?"</em><br>
               <strong>Answer:</strong> No! Long Call has +∞ profit potential because a stock can theoretically rise forever (<i>S<sub>T</sub></i> → +∞). But for a Long Put, the stock price cannot fall below $0 (<i>S<sub>T</sub></i> ≥ 0), so the maximum gross payoff is bounded at <i>K</i>, making the net maximum profit exactly <strong><i>K − P</i></strong>.
@@ -297,9 +297,9 @@
         <div class="q-text">What is the breakeven of an option?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Elevator Pitch & Standard Formula</h4>
+            <h4>The Elevator Pitch & Standard Formula</h4>
             <p>The <strong>breakeven price (<i>S<sub>BE</sub></i>)</strong> of an option is the underlying spot price at which the net P&L of the position is exactly zero (<strong>Net P&L = 0</strong>).</p>
             <ul>
               <li><strong>Call Breakeven (Long or Short):</strong> <i>S<sub>BE</sub> = K + C</i></li>
@@ -307,7 +307,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>🎯 Quant / Trading Desk Distinction (How to score 10/10 in an interview):</strong><br>
+              <strong>Quant / Trading Desk Distinction (How to score 10/10 in an interview):</strong><br>
               While <i>K + C</i> is the textbook formula at expiration, a top-tier candidate must point out two critical nuances:<br>
               1. <strong>Time Value of Money (Continuous Capitalization):</strong> Because the premium <i>C</i> is paid upfront at time <i>t = 0</i> and the option expires at maturity <i>T</i>, the exact economic breakeven taking into account the opportunity cost of cash at risk-free rate <i>r</i> is:<br>
               <div style="font-family: monospace; color: var(--accent-blue); margin: 6px 0;">S<sub>BE</sub> (Call) = K + C · e<sup>rT</sup> &nbsp;&nbsp;|&nbsp;&nbsp; S<sub>BE</sub> (Put) = K − P · e<sup>rT</sup></div>
@@ -325,16 +325,16 @@
         <div class="q-text">If you make money when the underlying goes down both when you are long put and short call, what is the difference between the two positions?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Core Distinction: Payoff Profile & Downside Capture</h4>
+            <h4>The Core Distinction: Payoff Profile & Downside Capture</h4>
             <p>While both positions are <strong>bearish</strong> (positive P&L when the underlying drops), their payoff structures, risk profiles, and Greeks differ fundamentally:</p>
             <ul>
               <li><strong>Long Put (Directional Downside Capture):</strong> When the stock drops further below <i>K</i>, your profit grows <strong>linearly</strong> up to a maximum of <strong><i>K − P</i></strong> (as <i>S<sub>T</sub> → 0</i>). You capture 100% of the ongoing downward move.</li>
               <li><strong>Short Call (Income / Yield Strategy):</strong> When the stock drops below <i>K</i>, the option expires worthless and your profit is <strong>strictly capped / constant at the premium received (+C)</strong>. No matter how deep the market crashes, you can never earn more than $+C$.</li>
             </ul>
 
-            <h4>⚖️ Comprehensive Comparison Table for Interviewers</h4>
+            <h4>Comprehensive Comparison Table for Interviewers</h4>
             <div style="overflow-x: auto; margin: var(--space-sm) 0;">
               <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left;">
                 <thead>
@@ -353,7 +353,7 @@
                   <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                     <td style="padding: 8px; font-weight: bold;">Max Loss (if S rallies to +∞)</td>
                     <td style="padding: 8px; color: #10B981;">Capped at Premium Paid (−P)</td>
-                    <td style="padding: 8px; color: #F43F5E; font-weight: bold;">Infinite (−∞) ⚠️</td>
+                    <td style="padding: 8px; color: #F43F5E; font-weight: bold;">Infinite (−∞) </td>
                   </tr>
                   <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                     <td style="padding: 8px; font-weight: bold;">Delta (Directional Bias)</td>
@@ -375,7 +375,7 @@
             </div>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip (When to trade which):</strong><br>
+              <strong>Interview Pro-Tip (When to trade which):</strong><br>
               • Buy a <strong>Long Put</strong> when you anticipate a <em>violent market crash or high-volatility sell-off</em> (you want long Gamma and long Vega to amplify gains).<br>
               • Sell a <strong>Short Call</strong> when you have a <em>neutral-to-moderately bearish view</em> in a stagnant market where implied volatility is overpriced (you want positive Theta / time decay and short Vega to harvest premium).
             </div>
@@ -391,9 +391,9 @@
         <div class="q-text">When and why would you exercise an American option before its expiry? Is the reasoning different for calls vs puts?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Golden Rule: Why Early Exercise is Normally Optimal to Avoid</h4>
+            <h4>The Golden Rule: Why Early Exercise is Normally Optimal to Avoid</h4>
             <p>An option's market price is composed of <strong>Intrinsic Value + Time Value (TV &gt; 0)</strong>. If you early exercise, you only capture the Intrinsic Value and <strong>destroy 100% of the remaining Time Value</strong>. Therefore, if you wish to exit or monetize an option position prior to maturity, it is almost always mathematically superior to <strong>sell the option in the market</strong> rather than exercising it.</p>
             <p>However, early exercise becomes optimal under specific boundary conditions, and the reasoning differs completely between Calls and Puts:</p>
 
@@ -414,7 +414,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>🎯 Quick Summary for Whiteboard:</strong><br>
+              <strong>Quick Summary for Whiteboard:</strong><br>
               • <strong>American Call:</strong> Early exercise is driven purely by <strong>Dividends</strong> (avoiding the ex-dividend stock drop).<br>
               • <strong>American Put:</strong> Early exercise is driven purely by <strong>Time Value of Money / Interest Rates</strong> (monetizing deep ITM cash immediately to earn interest).
             </div>
@@ -430,16 +430,16 @@
         <div class="q-text">What is a call with strike K = 0? What is the difference between holding such a call and holding the underlying stock directly?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Elevator Pitch & Real-World Trading Names</h4>
+            <h4>The Elevator Pitch & Real-World Trading Names</h4>
             <p>A Call option with Strike <i>K = 0</i> has a payoff at maturity equal to <strong><i>max(S<sub>T</sub> − 0, 0) = S<sub>T</sub></i></strong>. Because stock prices cannot be negative, the gross payoff is exactly equal to the spot price of the stock at maturity.</p>
             <p><strong>Real-World Trading Names (How to impress your interviewer):</strong><br>
               • <strong>Prepaid Forward Contract / LEPO (Low Exercise Price Option):</strong> Traded extensively on European and Australian exchanges where investors pay the entire forward price upfront.<br>
               • <strong>Delta-One Access Products / Participatory Notes (P-Notes):</strong> Used heavily by global investment banks (Goldman Sachs, Morgan Stanley) to give hedge funds 100% economic exposure (Δ = 1) to restricted foreign equity markets (e.g., India, China A-shares, Taiwan) where local capital controls or stamp duties prevent direct share ownership.
             </p>
 
-            <h4>⚖️ 4 Core Differences vs. Holding Underlying Stock Directly</h4>
+            <h4>4 Core Differences vs. Holding Underlying Stock Directly</h4>
             <div style="overflow-x: auto; margin: var(--space-sm) 0;">
               <table style="width: 100%; border-collapse: collapse; font-size: 0.88rem; text-align: left;">
                 <thead>
@@ -468,14 +468,14 @@
                   <tr>
                     <td style="padding: 8px; font-weight: bold;">4. Counterparty Credit Risk</td>
                     <td style="padding: 8px; color: #10B981;">Direct physical/custodial asset ownership.</td>
-                    <td style="padding: 8px; color: #F43F5E; font-weight: bold;">Faces counterparty credit risk of the issuing bank or clearinghouse! ⚠️</td>
+                    <td style="padding: 8px; color: #F43F5E; font-weight: bold;">Faces counterparty credit risk of the issuing bank or clearinghouse! </td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> If asked, <em>"If a stock pays no dividends, why would anyone buy K=0 call instead of stock?"</em><br>
+              <strong>Interview Pro-Tip:</strong> If asked, <em>"If a stock pays no dividends, why would anyone buy K=0 call instead of stock?"</em><br>
               <strong>Answer:</strong> To save on local transaction taxes/stamp duties, to bypass foreign ownership quotas (using Delta-One P-Notes), or to obtain leverage/margin efficiencies within prime brokerage accounts!
             </div>
           </div>
@@ -490,9 +490,9 @@
         <div class="q-text">Breakdown the value of an option into its components. What is intrinsic value vs time value?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Fundamental Value Equation</h4>
+            <h4>The Fundamental Value Equation</h4>
             <p>The total market price (premium) of any option is always decomposed into two distinct components:</p>
             <div style="font-family: monospace; font-size: 0.95rem; color: var(--accent-blue); background: rgba(15, 23, 42, 0.85); padding: 10px; border-radius: var(--radius-sm); border-left: 3px solid var(--accent-blue); margin: 8px 0;">Total Option Value = Intrinsic Value (IV) + Time Value (Extrinsic Value, TV)</div>
 
@@ -511,7 +511,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>🎯 Advanced Quant Trap (Can Time Value be NEGATIVE?):</strong><br>
+              <strong>Advanced Quant Trap (Can Time Value be NEGATIVE?):</strong><br>
               While time value is strictly positive (<i>TV &gt; 0</i>) for American options (since early exercise guarantees at least intrinsic value) and European Calls without dividends, <strong>Time Value can actually be NEGATIVE for Deep In-The-Money European Put Options!</strong><br>
               Why? Because if a European Put is deep ITM (e.g., <i>S ≈ $1, K = $100</i>), you cannot exercise until maturity <i>T</i>. Due to discounting / time value of money, the present value of the guaranteed $100 strike you receive in the future (<i>K · e<sup>−rT</sup></i>) is less than $100 today! Thus, the market price falls below intrinsic value (<i>P &lt; K − S</i>), giving a <strong>negative time value</strong>!
             </div>
@@ -522,7 +522,7 @@
 
     <!-- ==================== SECTION 2: Pricing Parameters ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">⚙️</span> Option Pricing Parameters</h2>
+      <h2>Option Pricing Parameters</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -532,9 +532,9 @@
         <div class="q-text">What are all the parameters that influence the price of an option? For each one, explain how an increase affects the price of a call and a put.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The 6 Core Pricing Parameters (Black-Scholes / Binomial Inputs)</h4>
+            <h4>The 6 Core Pricing Parameters (Black-Scholes / Binomial Inputs)</h4>
             <p>Every option pricing model relies on exactly 6 underlying parameters. When one parameter increases (holding all others constant), here is how Call and Put prices respond:</p>
 
             <div style="overflow-x: auto; margin: var(--space-sm) 0;">
@@ -589,7 +589,7 @@
             </div>
 
             <div class="pro-tip-box">
-              <strong>💡 Whiteboard Etiquette:</strong> Never just memorize the arrows (+ − + + + −)! When an interviewer asks you about parameters, always start by stating: <em>"The 6 parameters are S, K, σ, T, r, q..."</em> and immediately follow up with the economic intuition for <strong>Why Volatility and Rates work the way they do</strong>, as those are the two most frequently probed follow-ups.
+              <strong>Whiteboard Etiquette:</strong> Never just memorize the arrows (+ − + + + −)! When an interviewer asks you about parameters, always start by stating: <em>"The 6 parameters are S, K, σ, T, r, q..."</em> and immediately follow up with the economic intuition for <strong>Why Volatility and Rates work the way they do</strong>, as those are the two most frequently probed follow-ups.
             </div>
           </div>
         </details>
@@ -603,9 +603,9 @@
         <div class="q-text">If interest rates increase, what happens to the price of a call? Why? (Explain economically, not just from the formula.)</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Spot-Forward Parity / Carry Explanation (10/10 Quant Answer)</h4>
+            <h4>The Spot-Forward Parity / Carry Explanation (10/10 Quant Answer)</h4>
             <p>When interest rates increase, the price of a Call option <strong>increases</strong> (&uarr;, positive Rho <i>&rho; &gt; 0</i>) while the price of a Put option <strong>decreases</strong> (&darr;, negative Rho <i>&rho; &lt; 0</i>).</p>
             <p>Instead of just reciting the Black-Scholes formula or discounting the strike price, the cleanest economic framework to explain <em>why</em> to an interviewer is via <strong>Spot-Forward Parity</strong>:</p>
             
@@ -618,7 +618,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> Always mention that Rho (<i>&rho;</i>) is generally the <strong>least influential Greek</strong> for short-dated options (e.g., 1-month options), but becomes extremely powerful for <strong>long-dated options / LEAPS</strong> (e.g., 2 to 5 years maturity) where compounding carry over time <i>T</i> dominates the valuation!
+              <strong>Interview Pro-Tip:</strong> Always mention that Rho (<i>&rho;</i>) is generally the <strong>least influential Greek</strong> for short-dated options (e.g., 1-month options), but becomes extremely powerful for <strong>long-dated options / LEAPS</strong> (e.g., 2 to 5 years maturity) where compounding carry over time <i>T</i> dominates the valuation!
             </div>
           </div>
         </details>
@@ -632,9 +632,9 @@
         <div class="q-text">How do dividends affect the price of a call option? And a put option? Why?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Immediate Price Impact & Forward Channel</h4>
+            <h4>Immediate Price Impact & Forward Channel</h4>
             <p>If a stock announces an unexpectedly high dividend (or higher continuous dividend yield <i>q &uarr;</i>), the price of its Call options <strong>decreases</strong> (&darr;) immediately, while the price of its Put options <strong>increases</strong> (&uarr;).</p>
             
             <h4>The Economic & Mathematical Mechanism:</h4>
@@ -647,7 +647,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>🎯 Trading Desk & Market Making Gotcha (How to score bonus points):</strong><br>
+              <strong>Trading Desk & Market Making Gotcha (How to score bonus points):</strong><br>
               1. <strong>Early Exercise Risk:</strong> A surprise dividend spike dramatically increases the optimal probability of <strong>early exercising American Call options</strong> right on the cum-dividend date to capture the dividend before the stock drops!<br>
               2. <strong>Are options dividend-protected?</strong> Standard ordinary cash dividends are <strong>not</strong> adjusted on exchange-traded options (so option holders absorb the full price drop/gain). Only <em>extraordinary or special dividends</em> (typically &gt; 10% of stock value) trigger exchange adjustments (adjusting strike <i>K</i> and multiplier) by clearinghouses like OCC or Eurex to protect option holders.
             </div>
@@ -663,9 +663,9 @@
         <div class="q-text">Why is an option with high volatility more expensive than one with low volatility, all else being equal?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Bounded Downside / Payoff Asymmetry Explanation</h4>
+            <h4>The Bounded Downside / Payoff Asymmetry Explanation</h4>
             <p>A classic beginner mistake is saying "higher volatility means the option is more likely to end in-the-money." <strong>This is absolutely false.</strong> Under lognormal distribution, higher volatility pushes the median and mode of the distribution down, which can actually <em>decrease</em> the pure probability of an ATM/OTM call ending ITM.</p>
             
             <p>The true reason volatility increases option prices is <strong>Payoff Asymmetry (Convexity)</strong>:</p>
@@ -676,7 +676,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> In one sentence: <em>"We don't pay for a higher probability of winning; we pay for the fact that when we do win, the magnitude of the win is astronomically larger, while our losses remain strictly floored at zero."</em>
+              <strong>Interview Pro-Tip:</strong> In one sentence: <em>"We don't pay for a higher probability of winning; we pay for the fact that when we do win, the magnitude of the win is astronomically larger, while our losses remain strictly floored at zero."</em>
             </div>
           </div>
         </details>
@@ -690,9 +690,9 @@
         <div class="q-text">You have two ATM calls with the same strike and spot but different maturities: 2 years and 6 months. Do they both have a delta of 0.5? Which one has the higher delta?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Lognormal Skew Brainteaser</h4>
+            <h4>The Lognormal Skew Brainteaser</h4>
             <p>This is a famous Quant brainteaser that tests your understanding of the Black-Scholes <i>d<sub>1</sub></i> term and lognormal distributions.</p>
             
             <ol>
@@ -704,7 +704,7 @@
             </ol>
 
             <div class="pro-tip-box">
-              <strong>💡 Intuition:</strong> Give a stock more time (2 years vs 6 months), and the lognormal positive skewness becomes much more pronounced (more time to compound up to infinity, but still bounded at 0). The expected forward price of the stock is pulled higher by that massive right tail, thus increasing the expected payoff and the Delta of the Call.
+              <strong>Intuition:</strong> Give a stock more time (2 years vs 6 months), and the lognormal positive skewness becomes much more pronounced (more time to compound up to infinity, but still bounded at 0). The expected forward price of the stock is pulled higher by that massive right tail, thus increasing the expected payoff and the Delta of the Call.
             </div>
           </div>
         </details>
@@ -718,9 +718,9 @@
         <div class="q-text">Compare a call ATM and a put ATM with 1-year maturity on a stock that pays no dividend. Which costs more if rates are zero? And if rates are 10%?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Put-Call Parity Application</h4>
+            <h4>The Put-Call Parity Application</h4>
             <p>This is a classic question that requires you to use the <strong>Put-Call Parity</strong> equation to compare prices directly. The equation is: <br>
             <span style="font-family: monospace; color: var(--accent-blue); background: rgba(15, 23, 42, 0.5); padding: 4px 8px; border-radius: 4px;">C − P = S − K · e<sup>−rT</sup></span></p>
 
@@ -736,7 +736,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> The fastest way to answer this intuitively without algebra is via the <strong>Forward Price</strong>. When <i>r &gt; 0</i>, the forward price <i>F = S · e<sup>rT</sup></i> is strictly greater than the spot price. Since the Forward price is higher than the ATM strike <i>K</i>, the Call is effectively "in-the-money" relative to the forward, making it more expensive than the Put.
+              <strong>Interview Pro-Tip:</strong> The fastest way to answer this intuitively without algebra is via the <strong>Forward Price</strong>. When <i>r &gt; 0</i>, the forward price <i>F = S · e<sup>rT</sup></i> is strictly greater than the spot price. Since the Forward price is higher than the ATM strike <i>K</i>, the Call is effectively "in-the-money" relative to the forward, making it more expensive than the Put.
             </div>
           </div>
         </details>
@@ -745,7 +745,7 @@
 
     <!-- ==================== SECTION 3: Put-Call Parity ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">⚖️</span> Put-Call Parity</h2>
+      <h2>Put-Call Parity</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -755,9 +755,9 @@
         <div class="q-text">State and explain the put-call parity. Write the formula with and without dividends.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Core Equation of Option Pricing</h4>
+            <h4>The Core Equation of Option Pricing</h4>
             <p>Put-Call Parity defines the strict mathematical relationship between the price of a European Call and a European Put with the exact same strike <i>K</i> and maturity <i>T</i>. It prevents arbitrage between the options market and the spot market.</p>
             
             <div style="font-family: monospace; font-size: 1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
@@ -775,7 +775,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>⚠️ Critical Condition:</strong> Put-Call parity strictly holds <strong>only for European options</strong>! For American options, because of the possibility of early exercise, the parity becomes an inequality boundary: <i>S − K &le; C − P &le; S − K · e<sup>−rT</sup></i>.
+              <strong>Critical Condition:</strong> Put-Call parity strictly holds <strong>only for European options</strong>! For American options, because of the possibility of early exercise, the parity becomes an inequality boundary: <i>S − K &le; C − P &le; S − K · e<sup>−rT</sup></i>.
             </div>
           </div>
         </details>
@@ -789,9 +789,9 @@
         <div class="q-text">How can you replicate a forward using options? What is a synthetic forward?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Synthetic Forward Structure</h4>
+            <h4>The Synthetic Forward Structure</h4>
             <p>To perfectly replicate a long forward contract (a commitment to buy the asset at price <i>K</i> at time <i>T</i>), you build a <strong>Synthetic Long Forward</strong> using European options by:</p>
             <ul>
               <li><strong>Buying (Long) a Call</strong> at strike <i>K</i> and maturity <i>T</i>.</li>
@@ -807,7 +807,7 @@
             <p>In both scenarios, you are <strong>forced to buy the asset exactly at price <i>K</i></strong>, which is the exact mathematical definition and payoff of a Long Forward contract <i>(S<sub>T</sub> − K)</i>.</p>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> You can quickly prove this using Put-Call parity. Rearrange <i>C − P = S − K · e<sup>−rT</sup></i>. The left side (<i>C − P</i>) is your Synthetic Forward position. The right side is the present value of a forward contract. If you set <i>K</i> equal to the forward price <i>F<sub>T</sub></i>, the cost of entering this synthetic position is exactly zero!
+              <strong>Interview Pro-Tip:</strong> You can quickly prove this using Put-Call parity. Rearrange <i>C − P = S − K · e<sup>−rT</sup></i>. The left side (<i>C − P</i>) is your Synthetic Forward position. The right side is the present value of a forward contract. If you set <i>K</i> equal to the forward price <i>F<sub>T</sub></i>, the cost of entering this synthetic position is exactly zero!
             </div>
           </div>
         </details>
@@ -821,12 +821,12 @@
         <div class="q-text">I buy a call and sell a put at the same strike. What is my position? What are the delta and vega of this combined position?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Position: Synthetic Long Forward</h4>
+            <h4>Position: Synthetic Long Forward</h4>
             <p>Buying a call (+C) and selling a put (−P) at the exact same strike and maturity creates a <strong>Synthetic Long Forward</strong>. (See Q-OD-15).</p>
             
-            <h4>📌 The Delta and Vega Trap</h4>
+            <h4>The Delta and Vega Trap</h4>
             <p>Interviewers ask this specific follow-up to test if you mechanically memorize Greeks or if you truly understand what the position represents.</p>
             
             <ul>
@@ -841,7 +841,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Intuition:</strong> Since a Forward contract is a linear, delta-one product with zero optionality, it cannot have Vega. Since you successfully replicated a forward, your synthetic position must also be a linear delta-one product with zero Vega!
+              <strong>Intuition:</strong> Since a Forward contract is a linear, delta-one product with zero optionality, it cannot have Vega. Since you successfully replicated a forward, your synthetic position must also be a linear delta-one product with zero Vega!
             </div>
           </div>
         </details>
@@ -855,9 +855,9 @@
         <div class="q-text">Would you prefer a forward or a call with strike 0? Why?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Funding Cost & Counterparty Risk Argument</h4>
+            <h4>The Funding Cost & Counterparty Risk Argument</h4>
             <p>You would strongly prefer the <strong>Forward contract</strong>. Here is why:</p>
             
             <ul>
@@ -872,7 +872,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> Time value of money (funding cost) and counterparty credit risk are the two most fundamental concepts in derivatives trading. Whenever asked to choose between two identical payoffs where one requires upfront cash and the other requires deferred cash, always choose the deferred payment to capture the "carry" (interest).
+              <strong>Interview Pro-Tip:</strong> Time value of money (funding cost) and counterparty credit risk are the two most fundamental concepts in derivatives trading. Whenever asked to choose between two identical payoffs where one requires upfront cash and the other requires deferred cash, always choose the deferred payment to capture the "carry" (interest).
             </div>
           </div>
         </details>
@@ -881,7 +881,7 @@
 
     <!-- ==================== SECTION 4: Black-Scholes ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">📊</span> Black-Scholes Model</h2>
+      <h2>Black-Scholes Model</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -891,9 +891,9 @@
         <div class="q-text">What are the assumptions of the Black-Scholes model? List all of them.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The 7 Pillars of Black-Scholes (1973)</h4>
+            <h4>The 7 Pillars of Black-Scholes (1973)</h4>
             <p>To derive the analytical solution for option pricing, Black and Scholes made several strict theoretical assumptions. You should be able to rattle these off quickly in an interview:</p>
             
             <ol>
@@ -907,7 +907,7 @@
             </ol>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> The most heavily scrutinized assumption is #1 (Constant Volatility and Lognormal Returns). Interviewers will always ask a follow-up about why this is false in reality (volatility smiles/smirks, fat tails, jump risk). Be prepared to pivot directly into the realities of the volatility surface!
+              <strong>Interview Pro-Tip:</strong> The most heavily scrutinized assumption is #1 (Constant Volatility and Lognormal Returns). Interviewers will always ask a follow-up about why this is false in reality (volatility smiles/smirks, fat tails, jump risk). Be prepared to pivot directly into the realities of the volatility surface!
             </div>
           </div>
         </details>
@@ -921,9 +921,9 @@
         <div class="q-text">Which of the Black-Scholes assumptions are false in reality? What are the practical implications?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Reality Check: Why Black-Scholes Fails</h4>
+            <h4>The Reality Check: Why Black-Scholes Fails</h4>
             <p>Strictly speaking, <strong>every single assumption of the Black-Scholes model is false in reality</strong>. However, the most egregious and practically important failure is the assumption of <strong>constant volatility and lognormal returns</strong>.</p>
             
             <ul>
@@ -938,7 +938,7 @@
             <p>To force the Black-Scholes model to output the true market price of these OTM puts, traders have to plug in a much higher implied volatility. This creates the famous <strong>Volatility Skew / Smile</strong>, proving that the market assigns a higher probability to extreme events than the model does.</p>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> Also mention that continuous trading is false (markets close over the weekend, leading to gap risk) and frictionless markets are false (bid-ask spreads and transaction costs make continuous delta-hedging ruinously expensive).
+              <strong>Interview Pro-Tip:</strong> Also mention that continuous trading is false (markets close over the weekend, leading to gap risk) and frictionless markets are false (bid-ask spreads and transaction costs make continuous delta-hedging ruinously expensive).
             </div>
           </div>
         </details>
@@ -952,15 +952,15 @@
         <div class="q-text">Give the closed-form Black-Scholes formula for pricing a call. What is the difference between N(d1) and N(d2)?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Formula</h4>
+            <h4>The Formula</h4>
             <p>For a non-dividend paying stock, the Black-Scholes formula for a European Call is:</p>
             <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
               C = S<sub>0</sub> · N(d<sub>1</sub>) − K · e<sup>−rT</sup> · N(d<sub>2</sub>)
             </div>
 
-            <h4>📌 What do N(d1) and N(d2) actually mean?</h4>
+            <h4>What do N(d1) and N(d2) actually mean?</h4>
             <p>Both <i>N(d<sub>1</sub>)</i> and <i>N(d<sub>2</sub>)</i> are cumulative standard normal probabilities (ranging from 0 to 1). But they represent fundamentally different economic concepts:</p>
             
             <ul>
@@ -972,7 +972,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> The entire formula can be read in plain English as: <strong>Call Price = [Expected PV of Stock Received] − [Expected PV of Cash Paid]</strong>. Understanding this structure is far more impressive to an interviewer than just blindly reciting the formula!
+              <strong>Interview Pro-Tip:</strong> The entire formula can be read in plain English as: <strong>Call Price = [Expected PV of Stock Received] − [Expected PV of Cash Paid]</strong>. Understanding this structure is far more impressive to an interviewer than just blindly reciting the formula!
             </div>
           </div>
         </details>
@@ -986,9 +986,9 @@
         <div class="q-text">Which is the only unknown variable in the Black-Scholes formula? How do you obtain it?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Implied Volatility</h4>
+            <h4>Implied Volatility</h4>
             <p>The only unobservable unknown variable in the Black-Scholes model is <strong>Volatility (&sigma;)</strong>.</p>
             <ul>
               <li><strong>Observable Variables:</strong> Spot price (<i>S</i>), Strike (<i>K</i>), Time to maturity (<i>T</i>), and Risk-free rate (<i>r</i>) are all known, observable market parameters.</li>
@@ -1010,9 +1010,9 @@
         <div class="q-text">Price a call from memory: Spot = 100, Vol = 20%, T = 1Y, ATM. What is the approximate price? Where does the simplified formula S₀ × σ × √T × 0.4 come from?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The "Trader's Rule of Thumb" Pricing</h4>
+            <h4>The "Trader's Rule of Thumb" Pricing</h4>
             <p>Using the Brenner-Subrahmanyam (1988) approximation formula for an ATM option:</p>
             <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
               Call &approx; Put &approx; 0.4 · S<sub>0</sub> · &sigma; · &radic;T
@@ -1052,22 +1052,22 @@
         <div class="q-text">What are other models besides Black-Scholes for pricing options? Compare the pros and cons of B&S, Monte Carlo, and binomial trees for pricing a simple cap.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Alternative Pricing Models (Pros & Cons)</h4>
+            <h4>Alternative Pricing Models (Pros & Cons)</h4>
             
             <ul>
               <li><strong>1. Black-Scholes Model (Analytical)</strong><br>
-              ✅ <strong>Pros:</strong> Closed-form analytical formula. Instantaneous computation. Very easy to compute Greeks.<br>
-              ❌ <strong>Cons:</strong> Relies on highly restrictive, unrealistic assumptions (constant volatility, lognormal returns). <strong>Cannot price American options</strong> (early exercise). Cannot easily handle complex path-dependent features.</li>
+              <strong>Pros:</strong> Closed-form analytical formula. Instantaneous computation. Very easy to compute Greeks.<br>
+              <strong>Cons:</strong> Relies on highly restrictive, unrealistic assumptions (constant volatility, lognormal returns). <strong>Cannot price American options</strong> (early exercise). Cannot easily handle complex path-dependent features.</li>
               
               <li><strong>2. Binomial / Trinomial Trees (Lattice Models)</strong><br>
-              ✅ <strong>Pros:</strong> Discretizes time, making it very easy to visualize. The biggest advantage is that it <strong>can price American options</strong> because it checks for optimal early exercise at every single node working backward from expiration.<br>
-              ❌ <strong>Cons:</strong> Computationally slow for large time steps. Becomes exponentially complex (curse of dimensionality) if you try to price options on multiple underlying assets (basket options).</li>
+              <strong>Pros:</strong> Discretizes time, making it very easy to visualize. The biggest advantage is that it <strong>can price American options</strong> because it checks for optimal early exercise at every single node working backward from expiration.<br>
+              <strong>Cons:</strong> Computationally slow for large time steps. Becomes exponentially complex (curse of dimensionality) if you try to price options on multiple underlying assets (basket options).</li>
 
               <li><strong>3. Monte Carlo Simulation (Probabilistic)</strong><br>
-              ✅ <strong>Pros:</strong> Incredibly flexible. You can use any custom probability distribution (fat tails, jump-diffusion, stochastic volatility). It is the only reliable way to price highly complex <strong>path-dependent options</strong> (e.g., Asian options, Barrier options) and multi-asset derivatives.<br>
-              ❌ <strong>Cons:</strong> Extremely computationally intensive. Converges very slowly (error shrinks at a rate of <i>1/&radic;N</i>). Standard Monte Carlo struggles to price American options because it simulates paths forward, whereas early exercise requires backward induction (though the Longstaff-Schwartz algorithm solves this at a high computational cost).</li>
+              <strong>Pros:</strong> Incredibly flexible. You can use any custom probability distribution (fat tails, jump-diffusion, stochastic volatility). It is the only reliable way to price highly complex <strong>path-dependent options</strong> (e.g., Asian options, Barrier options) and multi-asset derivatives.<br>
+              <strong>Cons:</strong> Extremely computationally intensive. Converges very slowly (error shrinks at a rate of <i>1/&radic;N</i>). Standard Monte Carlo struggles to price American options because it simulates paths forward, whereas early exercise requires backward induction (though the Longstaff-Schwartz algorithm solves this at a high computational cost).</li>
             </ul>
           </div>
         </details>
@@ -1081,9 +1081,9 @@
         <div class="q-text">Price this call using a one-period binomial tree: K=100, S=90, σ=20%, r=0, T=1, probability of up = probability of down = 1/2.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Step-by-Step Mental Math Pricing</h4>
+            <h4>Step-by-Step Mental Math Pricing</h4>
             <p>If you don't have a calculator, you can solve this using the expected value in a risk-neutral world.</p>
             
             <ol>
@@ -1113,7 +1113,7 @@
 
     <!-- ==================== SECTION 5: Forwards & Futures ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">🔄</span> Forwards & Futures</h2>
+      <h2>Forwards & Futures</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -1123,16 +1123,16 @@
         <div class="q-text">What is a forward? What is a future? What are the key differences between the two?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Core Definitions</h4>
+            <h4>The Core Definitions</h4>
             <p>Both are derivative contracts that obligate two parties to buy/sell an underlying asset at a pre-agreed price on a specific future date.</p>
             <ul>
               <li><strong>Forward:</strong> A highly customizable, private Over-The-Counter (OTC) contract between two institutional counterparties.</li>
               <li><strong>Future:</strong> A highly standardized contract traded on a centralized exchange (like the CME or Eurex).</li>
             </ul>
 
-            <h4>📌 The 3 Key Differences to Memorize</h4>
+            <h4>The 3 Key Differences to Memorize</h4>
             <table class="comparison-table" style="width:100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 15px;">
               <tr style="background: rgba(15, 23, 42, 0.5); text-align: left; border-bottom: 2px solid var(--accent-blue);">
                 <th style="padding: 10px;">Feature</th>
@@ -1167,9 +1167,9 @@
         <div class="q-text">How do you price a forward? What are the components (spot, rates, dividends, repo)?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Cost of Carry Model</h4>
+            <h4>The Cost of Carry Model</h4>
             <p>The price of a forward contract is entirely determined by arbitrage against the spot market. It has absolutely nothing to do with where traders "predict" the price will go. The formula is:</p>
             
             <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
@@ -1198,9 +1198,9 @@
         <div class="q-text">What is the difference between an option and a forward/future?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Contingent Claim vs. Forward Commitment</h4>
+            <h4>Contingent Claim vs. Forward Commitment</h4>
             <p>The difference perfectly aligns with the CFA curriculum's distinction between the two major classes of derivatives:</p>
             
             <ul>
@@ -1209,7 +1209,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> The exact terminology you want to use here is "Asymmetric Payoff" (Options) versus "Symmetric Payoff" (Forwards/Futures). Options truncate your downside risk at the cost of an initial premium.
+              <strong>Interview Pro-Tip:</strong> The exact terminology you want to use here is "Asymmetric Payoff" (Options) versus "Symmetric Payoff" (Forwards/Futures). Options truncate your downside risk at the cost of an initial premium.
             </div>
           </div>
         </details>
@@ -1223,9 +1223,9 @@
         <div class="q-text">Which is more expensive, a future or a forward? Why?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Daily Settlement & Interest Rate Correlation Trap</h4>
+            <h4>The Daily Settlement & Interest Rate Correlation Trap</h4>
             <p>This is a classic Quant trap. If interest rates are perfectly constant and deterministic, the price of a Future and a Forward are mathematically <strong>identical</strong>. However, because interest rates are stochastic (random) in the real world, the prices diverge based on <strong>Settlement Timing</strong>.</p>
             
             <p>Recall from Q-OD-25 that <strong>Futures settle daily</strong> (Marked-to-Market), while <strong>Forwards settle at maturity</strong>. Therefore, the pricing difference comes down entirely to the <strong>correlation between the underlying asset and interest rates</strong>.</p>
@@ -1236,7 +1236,7 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>💡 Interview Pro-Tip:</strong> Memorize the mechanism: "Because Futures are marked-to-market daily, a positive correlation with interest rates creates a compounding reinvestment advantage for the Future, driving its price higher than the Forward."
+              <strong>Interview Pro-Tip:</strong> Memorize the mechanism: "Because Futures are marked-to-market daily, a positive correlation with interest rates creates a compounding reinvestment advantage for the Future, driving its price higher than the Forward."
             </div>
           </div>
         </details>
@@ -1250,9 +1250,9 @@
         <div class="q-text">How do you price a forward on FX? Write the formula. What are the concepts of report (premium) and deport (discount)?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 FX Forward Pricing (Covered Interest Parity)</h4>
+            <h4>FX Forward Pricing (Covered Interest Parity)</h4>
             <p>An FX forward is priced entirely based on the interest rate differential between the two currencies. The concept relies on the fact that holding cash in Currency A yields a different interest rate than holding cash in Currency B.</p>
             
             <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
@@ -1260,7 +1260,7 @@
             </div>
             <p><em>(Note: In actual banking practice, FX forwards are often priced using simple money-market rates: F = S × [1 + r<sub>d</sub>(T)] / [1 + r<sub>f</sub>(T)])</em></p>
 
-            <h4>📌 Report (Premium) vs. Deport (Discount) & The CFA vs Market Convention</h4>
+            <h4>Report (Premium) vs. Deport (Discount) & The CFA vs Market Convention</h4>
             <p>First, let's clear up the <strong>Base vs. Quote (Foreign vs. Domestic)</strong> confusion.</p>
             <p>If you are looking at <strong>EUR/USD = 1.10</strong>:</p>
             <ul>
@@ -1290,9 +1290,9 @@
         <div class="q-text">BNP is quoted at 60. At what price do you sell the April 2017 future? (Hint: no dividend until May, and rates are slightly negative.)</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Practical Application of Cost of Carry</h4>
+            <h4>Practical Application of Cost of Carry</h4>
             <p>Use the Cost of Carry formula for an equity forward: <i>F = S · e<sup>(r − q)T</sup></i>.</p>
             
             <ul>
@@ -1310,7 +1310,7 @@
 
     <!-- ==================== SECTION 6: Option Strategies ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">♟️</span> Option Strategies</h2>
+      <h2>Option Strategies</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -1320,9 +1320,9 @@
         <div class="q-text">Define and draw the payoff of a straddle and a strangle. What market view does each represent? What is the approximate delta of an ATM straddle?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Straddle vs. Strangle</h4>
+            <h4>Straddle vs. Strangle</h4>
             <p>Both strategies represent a view that <strong>Volatility will be high</strong>. The trader believes the market will make a massive move, but they don't know in which direction.</p>
             
             <ul>
@@ -1343,7 +1343,7 @@
             <div class="chart-grid">
               <!-- STRADDLE -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #A78BFA;">📉 Long Straddle</div>
+                <div class="chart-title" style="color: #A78BFA;">Long Straddle</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -1366,7 +1366,7 @@
 
               <!-- STRANGLE -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #F472B6;">📉 Long Strangle</div>
+                <div class="chart-title" style="color: #F472B6;">Long Strangle</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -1390,7 +1390,7 @@
               </div>
             </div>
 
-            <h4>📌 Delta of an ATM Straddle</h4>
+            <h4>Delta of an ATM Straddle</h4>
             <p>During its life, the approximate Delta of an ATM straddle is <strong>Zero (0)</strong>. An ATM call has a delta of roughly +0.50, and an ATM put has a delta of roughly -0.50. Adding them together gives a net delta of 0. This makes it a pure "Vega" (volatility) play, completely insulated from small directional movements!</p>
           </div>
         </details>
@@ -1404,9 +1404,9 @@
         <div class="q-text">What is a call spread? A put spread? How do you construct a bull spread? Draw the payoff and identify where delta is maximum.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Spreads and Bull/Bear Views</h4>
+            <h4>Spreads and Bull/Bear Views</h4>
             <p>A "Spread" simply involves buying an option and selling another option of the same class (both calls or both puts) with different strikes. This cheapens the position but caps the maximum profit.</p>
             
             <ul>
@@ -1418,7 +1418,7 @@
             <div class="chart-grid">
               <!-- BULL CALL SPREAD -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #60A5FA;">📈 Bull Call Spread</div>
+                <div class="chart-title" style="color: #60A5FA;">Bull Call Spread</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -1447,7 +1447,7 @@
               </div>
             </div>
 
-            <h4>📌 Where is Delta Maximum?</h4>
+            <h4>Where is Delta Maximum?</h4>
             <p>The total delta of the spread is the Delta of the Long Option minus the Delta of the Short Option. Since Gamma measures the rate of change of Delta, the spread's Delta hits its absolute maximum exactly where the Gamma of the Long option equals the Gamma of the Short option. For a symmetric spread, this occurs <strong>exactly halfway between the two strikes</strong>.</p>
           </div>
         </details>
@@ -1461,9 +1461,9 @@
         <div class="q-text">What is a butterfly spread? Draw the payoff.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Butterfly Spread</h4>
+            <h4>The Butterfly Spread</h4>
             <p>A Butterfly is constructed by combining a Bull Spread and a Bear Spread that share the same middle strike. It is a <strong>3-strike</strong> strategy. To build a Long Call Butterfly:</p>
             <ol>
               <li>Buy 1 Call at a low strike (<i>K<sub>1</sub></i>)</li>
@@ -1475,7 +1475,7 @@
             <div class="chart-grid">
               <!-- BUTTERFLY -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #34D399;">📉 Long Butterfly</div>
+                <div class="chart-title" style="color: #34D399;">Long Butterfly</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -1519,9 +1519,9 @@
         <div class="q-text">What is a collar? What is a risk reversal? How are they different from a bull spread?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Collar</h4>
+            <h4>Collar</h4>
             <p>A Collar is a protective strategy used when you already <strong>own the underlying stock</strong>. You want to protect yourself against a crash, but put options are expensive. To finance the purchase of the Put, you sell a Call.</p>
             <ul>
               <li><strong>Position:</strong> Long Stock + Buy OTM Put + Sell OTM Call.</li>
@@ -1531,7 +1531,7 @@
             <div class="chart-grid">
               <!-- COLLAR -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #60A5FA;">📈 Collar (Long Stock + Long Put + Short Call)</div>
+                <div class="chart-title" style="color: #60A5FA;">Collar (Long Stock + Long Put + Short Call)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -1557,7 +1557,7 @@
               </div>
             </div>
 
-            <h4>📌 Risk Reversal</h4>
+            <h4>Risk Reversal</h4>
             <p>A Risk Reversal is simply the options portion of the collar (without owning the stock). It is heavily used in FX and Equities to bet on directional movement and skew.</p>
             <ul>
               <li><strong>Bullish Risk Reversal:</strong> Buy OTM Call, Sell OTM Put.</li>
@@ -1567,7 +1567,7 @@
             <div class="chart-grid">
               <!-- RISK REVERSAL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #FBBF24;">📈 Bullish Risk Reversal</div>
+                <div class="chart-title" style="color: #FBBF24;">Bullish Risk Reversal</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -1590,7 +1590,7 @@
               </div>
             </div>
 
-            <h4>📌 Difference from a Bull Spread</h4>
+            <h4>Difference from a Bull Spread</h4>
             <p>A Bull Spread combines two options of the <strong>same class</strong> (e.g., Buy a Call, Sell a Call). A Collar and Risk Reversal combine options of <strong>different classes</strong> (Buy a Put, Sell a Call).</p>
           </div>
         </details>
@@ -1604,9 +1604,9 @@
         <div class="q-text">Which option strategies allow you to profit from an increase/decrease in implied volatility?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Trading Volatility (Vega)</h4>
+            <h4>Trading Volatility (Vega)</h4>
             <p>To profit from a change in implied volatility, you need a strategy that is heavily exposed to <strong>Vega</strong>. Recall that Vega measures an option's price sensitivity to implied volatility.</p>
             
             <ul>
@@ -1629,12 +1629,12 @@
         <div class="q-text">I buy a call at 100, sell two calls at 110, and buy one call at 120. Describe the payoff. Do I pay or receive a premium for this structure?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Recognizing the Butterfly</h4>
+            <h4>Recognizing the Butterfly</h4>
             <p>This is the exact definition of a <strong>Long Call Butterfly</strong> centered at 110. The payoff is a triangle that peaks at 110.</p>
 
-            <h4>📌 Does it cost money? (Convexity)</h4>
+            <h4>Does it cost money? (Convexity)</h4>
             <p>Yes! You always <strong>pay a net premium</strong> to enter a long butterfly. But why?</p>
             <p>It comes down to the mathematical <strong>convexity</strong> of option prices with respect to strikes. Option prices decrease as strikes increase, but they do so at a decreasing rate (the curve is convex). Because of this convexity:</p>
             <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
@@ -1653,12 +1653,12 @@
         <div class="q-text">What is a call spread ratio? What is its purpose?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Structure of a Ratio Spread</h4>
+            <h4>Structure of a Ratio Spread</h4>
             <p>A Call Ratio Spread (often quoted as 1x2 or 1x3) involves <strong>buying one Call</strong> at a lower strike, and <strong>selling multiple Calls</strong> at a higher strike.</p>
             
-            <h4>📌 Why do this? (Purpose)</h4>
+            <h4>Why do this? (Purpose)</h4>
             <ul>
               <li><strong>Zero Cost Entry:</strong> The primary purpose is to finance the purchase of the long call. By selling <em>extra</em> Out-of-the-Money options, the premium received pays for the premium spent, allowing you to enter the trade for zero cost or even a net credit.</li>
               <li><strong>The Catch (Risk):</strong> It represents a <em>mildly</em> bullish view. You want the stock to go up to the short strike, where profit is maximized. However, if the stock rockets past the short strike, your net position becomes short calls, exposing you to <strong>unlimited downside risk</strong>.</li>
@@ -1670,7 +1670,7 @@
 
     <!-- ==================== SECTION 7: Exotic Options & Volatility ==================== -->
     <div class="question-section">
-      <h2><span class="section-icon">🌀</span> Exotic Options & Volatility</h2>
+      <h2>Exotic Options & Volatility</h2>
 
       <div class="question-card">
         <div class="q-header">
@@ -1680,13 +1680,13 @@
         <div class="q-text">What makes an option "exotic" as opposed to "vanilla"? Name three exotic options and explain how they work.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Exotic vs. Vanilla</h4>
+            <h4>Exotic vs. Vanilla</h4>
             <p><strong>Vanilla options</strong> have a standard, linear payoff that depends entirely on the spot price of the asset at expiration (European) or allow standard early exercise (American).</p>
             <p><strong>Exotic options</strong> include additional complexities such as path-dependency, multiple underlying assets, discontinuous payoffs, or conditional triggers.</p>
 
-            <h4>📌 Three Common Exotic Options</h4>
+            <h4>Three Common Exotic Options</h4>
             <ol>
               <li><strong>Asian Options (Path Dependent):</strong> The payoff depends on the <em>average</em> price of the underlying asset over a certain period, rather than just the price at maturity. This smooths out volatility and prevents market manipulation right before expiration.</li>
               <li><strong>Barrier Options (Conditional):</strong> The option only activates (Knock-in) or is immediately canceled/dies (Knock-out) if the underlying asset's price touches a specific "barrier" level during the option's life.</li>
@@ -1704,18 +1704,18 @@
         <div class="q-text">What is an Asian option? Is it more or less expensive than a vanilla option? Why?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 What is an Asian Option?</h4>
+            <h4>What is an Asian Option?</h4>
             <p>An Asian option is a path-dependent exotic option whose payoff is determined by the <strong>average price</strong> of the underlying asset over a pre-set period of time, rather than just the single price at maturity.</p>
             <ul>
               <li><em>Payoff for Asian Call:</em> <code>Max(0, Average(S) - K)</code></li>
             </ul>
 
-            <h4>📌 Pricing vs. Vanilla</h4>
+            <h4>Pricing vs. Vanilla</h4>
             <p>Asian options are <strong>less expensive (cheaper)</strong> than equivalent vanilla options.</p>
             
-            <h4>📌 Why? (Volatility of an Average)</h4>
+            <h4>Why? (Volatility of an Average)</h4>
             <p>The premium of an option is heavily driven by Volatility. Mathematically, the volatility of an <em>average</em> of prices is always lower than the volatility of the asset's individual daily prices. Because the averaging process smooths out extreme peaks and troughs, the effective volatility is lower. Lower volatility = Lower premium.</p>
           </div>
         </details>
@@ -1729,12 +1729,12 @@
         <div class="q-text">What is a digital (binary) option? How do you replicate it? What is the delta of a digital option at ATM?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Digital Option Definition</h4>
+            <h4>Digital Option Definition</h4>
             <p>A Digital (or Binary) Option pays a fixed, flat cash amount (e.g., $100) if the option finishes In-The-Money, and zero otherwise. It has a discontinuous step-function payoff at the strike.</p>
 
-            <h4>📌 Replication</h4>
+            <h4>Replication</h4>
             <p>You successfully identified the replication strategy! You replicate a Digital Call using a very tight <strong>Bull Call Spread</strong>.</p>
             <ul>
               <li>Buy a Call at strike <code>K - ε</code></li>
@@ -1742,7 +1742,7 @@
               <li>Scale the quantity of this spread by <code>1 / (2ε)</code> to make the payoff exactly equal to 1.</li>
             </ul>
 
-            <h4>📌 Delta at ATM</h4>
+            <h4>Delta at ATM</h4>
             <p>There is a common misconception about the Delta. <em>At exact expiration</em>, the Delta is indeed a Dirac delta function (undefined/infinite at the strike, zero elsewhere). However, <strong>during the life of the option</strong>, the Delta is a bell-curve that peaks exactly at the strike. Therefore, before expiration, the Delta of a Digital Option is <strong>maximum (highest) at ATM</strong>. This is because the Delta of a digital option behaves mathematically like the <em>Gamma</em> of a vanilla option!</p>
           </div>
         </details>
@@ -1756,22 +1756,22 @@
         <div class="q-text">What are barrier options? Explain the four types: Up-and-In, Up-and-Out, Down-and-In, Down-and-Out. Draw the payoff of a call Up-and-Out.</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Knock-In vs. Knock-Out</h4>
+            <h4>Knock-In vs. Knock-Out</h4>
             <p>You got the definitions perfectly! Barrier options are path-dependent exotics. They are cheaper than vanilla options because the barrier adds a strict condition that limits the probability of a payout.</p>
             <ul>
               <li><strong>Knock-In (Activation):</strong> The option is worthless <em>unless</em> the underlying spot price touches the barrier <code>H</code> during its life.</li>
               <li><strong>Knock-Out (Cancellation):</strong> The option behaves normally, but if the spot price touches the barrier <code>H</code>, it immediately dies and becomes worthless.</li>
             </ul>
 
-            <h4>📈 Payoff Diagrams at Expiration</h4>
+            <h4>Payoff Diagrams at Expiration</h4>
             <p>Here are the payoff diagrams for the four types of Barrier <strong>Calls</strong>. <em>(Note: these assume the barrier has not been breached prior to expiration, so we are looking at the payoff purely based on where S<sub>T</sub> finishes relative to the barrier H)</em>.</p>
             
             <div class="chart-grid">
               <!-- UP AND OUT CALL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #F87171;">📉 Up-and-Out Call (H &gt; K)</div>
+                <div class="chart-title" style="color: #F87171;">Up-and-Out Call (H &gt; K)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="130" x2="280" y2="130" stroke="#64748B" stroke-width="1.5"/>
@@ -1798,7 +1798,7 @@
 
               <!-- UP AND IN CALL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #34D399;">📈 Up-and-In Call (H &gt; K)</div>
+                <div class="chart-title" style="color: #34D399;">Up-and-In Call (H &gt; K)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="130" x2="280" y2="130" stroke="#64748B" stroke-width="1.5"/>
@@ -1825,7 +1825,7 @@
 
               <!-- DOWN AND OUT CALL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #F87171;">📉 Down-and-Out Call (H &lt; K)</div>
+                <div class="chart-title" style="color: #F87171;">Down-and-Out Call (H &lt; K)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="130" x2="280" y2="130" stroke="#64748B" stroke-width="1.5"/>
@@ -1850,7 +1850,7 @@
 
               <!-- DOWN AND IN CALL -->
               <div class="chart-card">
-                <div class="chart-title" style="color: #34D399;">📈 Down-and-In Call (H &lt; K)</div>
+                <div class="chart-title" style="color: #34D399;">Down-and-In Call (H &lt; K)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="130" x2="280" y2="130" stroke="#64748B" stroke-width="1.5"/>
@@ -1886,14 +1886,14 @@
         <div class="q-text">What is the volatility smile? Draw it for equities. Is it symmetrical? Why does it have that shape? How does the smile differ for FX and commodities?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The Volatility Smile / Skew</h4>
+            <h4>The Volatility Smile / Skew</h4>
             <p>Black-Scholes assumes implied volatility is constant across all strikes. In reality, options with different strikes (but the same maturity) have different implied volatilities. When plotted, they form a "smile" or "skew" shape.</p>
 
             <div class="chart-grid">
               <div class="chart-card">
-                <div class="chart-title" style="color: #A78BFA;">📉 Equity Volatility Skew (Smirk)</div>
+                <div class="chart-title" style="color: #A78BFA;">Equity Volatility Skew (Smirk)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="170" x2="280" y2="170" stroke="#64748B" stroke-width="1.5"/>
@@ -1917,7 +1917,7 @@
               </div>
             </div>
 
-            <h4>📌 Symmetry & Causes</h4>
+            <h4>Symmetry & Causes</h4>
             <ul>
               <li><strong>Equities (Asymmetrical):</strong> The curve is highly asymmetrical (a "smirk"). Implied volatility is much higher for low strikes (OTM Puts) than high strikes (OTM Calls). 
                 <div style="margin-top: 10px;"><em>Why?</em>
@@ -1943,12 +1943,12 @@
         <div class="q-text">What is the difference between historical volatility and implied volatility?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Historical Volatility (Backward-Looking)</h4>
+            <h4>Historical Volatility (Backward-Looking)</h4>
             <p>Historical volatility is the realized volatility of the underlying asset over a past period. It is calculated statistically (e.g., standard deviation) from the actual daily price returns that have already occurred in the market.</p>
             
-            <h4>📌 Implied Volatility (Forward-Looking)</h4>
+            <h4>Implied Volatility (Forward-Looking)</h4>
             <p>Implied volatility is backed out from the <em>current</em> market price of an option using a pricing model (like Black-Scholes). It represents the market's expectation of future volatility over the remaining life of the option. It is driven purely by supply and demand for the option.</p>
           </div>
         </details>
@@ -1962,12 +1962,12 @@
         <div class="q-text">I have a call with strike 100 and underlying at 105. Is the implied volatility of the corresponding put higher, lower, or equal? Why?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 The "Trick" Question</h4>
+            <h4>The "Trick" Question</h4>
             <p>They are <strong>exactly equal</strong>! This is a classic interview trick question designed to make you overthink the volatility skew.</p>
 
-            <h4>📌 Put-Call Parity dictates Equality</h4>
+            <h4>Put-Call Parity dictates Equality</h4>
             <p>By Put-Call Parity: <code>C - P = S - K * e<sup>-rT</sup></code>. A Call and a Put with the exact same strike <em>K</em> and maturity <em>T</em> are mathematically linked by an arbitrage relationship. They <strong>must</strong> have the exact same implied volatility.</p>
             <p>If the OTM Put had a higher implied volatility than the ITM Call at the <em>same strike</em>, an arbitrageur could simply buy the "cheap" vol option, sell the "expensive" vol option, and hedge with the underlying stock to lock in a risk-free profit. Therefore, market forces keep <code>IV(Call) = IV(Put)</code> for any given strike.</p>
           </div>
@@ -1982,9 +1982,9 @@
         <div class="q-text">What volatility models do you know? What is a local volatility model? What is GARCH and why do we use it to simulate volatility?</div>
         
         <details class="answer-details">
-          <summary class="answer-summary">💡 View Answer & Interview Tips</summary>
+          <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>📌 Types of Volatility Models</h4>
+            <h4>Types of Volatility Models</h4>
             <p>To go beyond the basic Black-Scholes assumption of constant volatility, quants use more advanced models:</p>
             <ul>
               <li><strong>Local Volatility Models:</strong> (e.g., Dupire model)</li>
@@ -1992,10 +1992,10 @@
               <li><strong>Time-Series Models:</strong> (e.g., EWMA, GARCH)</li>
             </ul>
 
-            <h4>📌 What is a Local Volatility Model?</h4>
+            <h4>What is a Local Volatility Model?</h4>
             <p>In a Local Volatility model, volatility is not constant, nor is it randomly fluctuating. Instead, volatility is a strict, <strong>deterministic function of both the current asset price and time</strong>: <code>σ(S, t)</code>. The most famous is the Dupire model, which takes the current implied volatility surface observed in the market and reverse-engineers a unique volatility function that perfectly prices all vanilla options. It ensures no-arbitrage pricing consistency.</p>
 
-            <h4>📌 What is GARCH?</h4>
+            <h4>What is GARCH?</h4>
             <p><strong>GARCH</strong> stands for <em>Generalized Autoregressive Conditional Heteroskedasticity</em>. It is a statistical time-series model used to forecast variance.</p>
             <ul>
               <li><strong>Why do we use it?</strong> Financial markets exhibit two massive phenomena that Black-Scholes ignores: <strong>Volatility Clustering</strong> (large changes tend to be followed by large changes) and <strong>Mean Reversion</strong> (volatility eventually reverts to a long-term average). GARCH explicitly models both of these behaviors, making it incredibly powerful for simulating realistic future volatility paths for risk management (VaR) and pricing path-dependent exotics.</li>
