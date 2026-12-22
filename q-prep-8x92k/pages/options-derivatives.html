@@ -69,9 +69,13 @@
             </ul>
 
             <div class="pro-tip-box">
-              <strong>Interview Trap & Follow-Up:</strong><br>
-              Interviewer: <em>"Which option is more expensive, American or European? And when would you actually exercise an American option early?"</em><br>
-              <strong>Answer:</strong> An American option is always worth at least as much as a European option (<i>C<sub>Am</sub></i> ≥ <i>C<sub>Eur</sub></i>) because it gives extra optionality. However, on a <strong>non-dividend paying stock</strong>, you should <strong>never</strong> early exercise an American Call (you forfeit the time value and pay cash early, losing interest on <i>K</i>). For an American Put, early exercise can be optimal if deeply in-the-money and interest rates are high (to collect <i>K</i> immediately and earn interest on cash). If the stock pays dividends, an American Call may be exercised right before the ex-dividend date to capture the dividend!
+              <strong>Interview Trap &amp; Follow-Up:</strong><br>
+              Interviewer: <em>"Which option is more expensive, American or European? And when would you actually exercise an American option early?"</em><br><br>
+              <strong>Answer:</strong> An American option is always worth at least as much as a European option (<i>V<sub>Am</sub></i> ≥ <i>V<sub>Eur</sub></i>) due to extra optionality.
+              <ul>
+                <li><strong>American Call (no dividends, <i>r</i> ≥ 0):</strong> <strong>Never</strong> exercise early — it is always worth more alive than dead. By Put-Call Parity: <code>C<sub>Am</sub> ≥ C<sub>Eur</sub> = S − K·e<sup>−r(T−t)</sup> + P<sub>Eur</sub> &gt; S − K</code>. Exercising early throws away two things: (1) interest earned by delaying payment of <i>K</i>, and (2) downside insurance if <i>S</i> drops below <i>K</i>. If you want out early, <em>sell</em> the call in the market instead. <em>(With dividends, only exercise right before ex-dividend if the dividend exceeds the interest + insurance given up.)</em></li>
+                <li><strong>American Put:</strong> Early exercise <strong>can</strong> be optimal when deeply ITM and rates are high. Because a stock is floored at 0, a deep-ITM put has almost no upside left (near-zero time value), so waiting only forces you to receive <i>K</i> later (worth <i>K·e<sup>−r(T−t)</sup></i> &lt; <i>K</i>) instead of collecting <i>K</i> today and earning interest on it.</li>
+              </ul>
             </div>
           </div>
         </details>
@@ -331,7 +335,7 @@
             <p>While both positions are <strong>bearish</strong> (positive P&L when the underlying drops), their payoff structures, risk profiles, and Greeks differ fundamentally:</p>
             <ul>
               <li><strong>Long Put (Directional Downside Capture):</strong> When the stock drops further below <i>K</i>, your profit grows <strong>linearly</strong> up to a maximum of <strong><i>K − P</i></strong> (as <i>S<sub>T</sub> → 0</i>). You capture 100% of the ongoing downward move.</li>
-              <li><strong>Short Call (Income / Yield Strategy):</strong> When the stock drops below <i>K</i>, the option expires worthless and your profit is <strong>strictly capped / constant at the premium received (+C)</strong>. No matter how deep the market crashes, you can never earn more than $+C$.</li>
+              <li><strong>Short Call (Income / Yield Strategy):</strong> When the stock drops below <i>K</i>, the option expires worthless and your profit is <strong>strictly capped / constant at the premium received (+<i>C</i>)</strong>. No matter how deep the market crashes, you can never earn more than <strong>+<i>C</i></strong>.</li>
             </ul>
 
             <h4>Comprehensive Comparison Table for Interviewers</h4>
@@ -694,6 +698,30 @@
           <div class="answer-content">
             <h4>The Lognormal Skew Brainteaser</h4>
             <p>This is a famous Quant brainteaser that tests your understanding of the Black-Scholes <i>d<sub>1</sub></i> term and lognormal distributions.</p>
+
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>d</i><sub>1</sub> =
+                <span class="frac">
+                  <span class="frac-num">ln(<i>S</i> / <i>K</i>) + (<i>r</i> − <i>q</i> + &frac12;&sigma;<sup>2</sup>)<i>T</i></span>
+                  <span class="frac-den">&sigma;&radic;<i>T</i></span>
+                </span>
+                &nbsp;&nbsp;,&nbsp;&nbsp;
+                <i>d</i><sub>2</sub> = <i>d</i><sub>1</sub> − &sigma;&radic;<i>T</i>
+              </div>
+              <div class="formula-line">
+                <span class="formula-note">ATM (<i>S</i> = <i>K</i>) ⇒ ln(<i>S</i>/<i>K</i>) = 0 ⇒</span>
+                <i>d</i><sub>1</sub> =
+                <span class="frac">
+                  <span class="frac-num">(<i>r</i> − <i>q</i> + &frac12;&sigma;<sup>2</sup>)&radic;<i>T</i></span>
+                  <span class="frac-den">&sigma;</span>
+                </span>
+              </div>
+              <div class="formula-line">
+                <span class="formula-note">If <i>r</i> = <i>q</i> = 0 ⇒</span>
+                <i>d</i><sub>1</sub> = &frac12;&sigma;&radic;<i>T</i> &gt; 0
+              </div>
+            </div>
             
             <ol>
               <li><strong>Is ATM Delta exactly 0.50? No.</strong><br>
@@ -830,10 +858,11 @@
             <p>Interviewers ask this specific follow-up to test if you mechanically memorize Greeks or if you truly understand what the position represents.</p>
             
             <ul>
-              <li><strong>Delta is 1.0 (or 100):</strong><br>
+              <li><strong>Delta is 1.0 (or 100%):</strong><br>
               A common trap is assuming the Delta is 0 because the options "cancel out." <strong>False!</strong><br>
-              A long call has a positive Delta (<i>+&Delta;<sub>C</sub></i>). A long put has a negative Delta (<i>−&Delta;<sub>P</sub></i>). Since you are <em>shorting</em> the put, your Delta becomes <i>−(−&Delta;<sub>P</sub>) = +&Delta;<sub>P</sub></i>.<br>
-              By Put-Call parity, the derivative with respect to Spot is <i>&Delta;<sub>Call</sub> − &Delta;<sub>Put</sub> = 1</i>. You have created a synthetic stock/forward position, so it behaves exactly like holding 1 share of the underlying asset. Therefore, <strong>Delta = 1.0</strong>.</li>
+              For a non-dividend stock, <i>&Delta;<sub>Call</sub> = N(d<sub>1</sub>)</i> and <i>&Delta;<sub>Put</sub> = N(d<sub>1</sub>) − 1</i> (negative). When you are <em>long</em> the call and <em>short</em> the put, your combined Delta is:<br>
+              <code>&Delta;<sub>Total</sub> = &Delta;<sub>Call</sub> − &Delta;<sub>Put</sub> = N(d<sub>1</sub>) − [N(d<sub>1</sub>) − 1] = +1.0</code><br>
+              You have created a synthetic stock/forward position, so it behaves exactly like holding 1 share of the underlying asset (or <i>e<sup>−qT</sup></i> shares if the stock pays continuous dividend yield <i>q</i>).</li>
               
               <li><strong>Vega is 0:</strong><br>
               A long call has positive Vega. A long put has positive Vega. Because European Call and Put Vegas are mathematically identical at the same strike and maturity (<i>Vega<sub>C</sub> = Vega<sub>P</sub></i>), buying the call (+Vega) and selling the put (−Vega) perfectly cancel each other out.<br>
@@ -861,7 +890,7 @@
             <p>You would strongly prefer the <strong>Forward contract</strong>. Here is why:</p>
             
             <ul>
-              <li><strong>The Payoffs are Identical:</strong> A call option with strike <i>K = 0</i> has a payoff of <i>max(S<sub>T</sub> − 0, 0) = S<sub>T</sub></i>. A forward contract (if struck at a price of 0, essentially just buying the asset outright at maturity) gives you the asset. Both derivatives result in you owning the asset at maturity.</li>
+              <li><strong>Equivalent Linear Exposure (Delta = 1):</strong> A call option with strike <i>K = 0</i> has a payoff of <i>max(S<sub>T</sub> − 0, 0) = S<sub>T</sub></i> (zero optionality, pure linear exposure to the stock — essentially a <em>prepaid forward</em>). A standard at-market forward struck at <i>F<sub>0</sub> = S<sub>0</sub>·e<sup>rT</sup></i> gives the exact same 1-for-1 directional exposure to <i>S<sub>T</sub></i> (payoff <i>S<sub>T</sub> − F<sub>0</sub></i>).</li>
               <li><strong>The Premium (Cash Outflow Timing):</strong> 
                 <ul>
                   <li><strong>Zero-Strike Call:</strong> You must pay the premium <em>upfront today (t=0)</em>. Since the payoff is strictly <i>S<sub>T</sub></i>, the premium is the present value of the stock, <i>S<sub>0</sub></i>. You are tying up your capital and losing out on the risk-free rate.</li>
@@ -967,8 +996,8 @@
               <li><strong>N(d<sub>2</sub>): The Risk-Neutral Probability of Exercising</strong><br>
               <i>N(d<sub>2</sub>)</i> is simply the probability that the option finishes in-the-money (<i>S<sub>T</sub> &gt; K</i>) in a risk-neutral world. Therefore, the second term <i>K · e<sup>−rT</sup> · N(d<sub>2</sub>)</i> represents the expected present value of the cash you will pay at expiration to buy the stock.</li>
               
-              <li><strong>N(d<sub>1</sub>): The Delta (and Conditional Expected Value)</strong><br>
-              <i>N(d<sub>1</sub>)</i> is the <strong>Delta</strong> of the call option (how much the option price moves for a $1 move in the stock). Economically, it represents the conditional expected value of the asset given that the option expires in-the-money. The first term <i>S<sub>0</sub> · N(d<sub>1</sub>)</i> is the expected present value of the stock you will receive.</li>
+              <li><strong>N(d<sub>1</sub>): The Delta (and Probability under the Stock Numéraire)</strong><br>
+              <i>N(d<sub>1</sub>)</i> is the <strong>Delta</strong> of the call option (how much the option price moves for a $1 move in the stock). Probabilistically, it is the probability of finishing in-the-money under the <em>stock numéraire</em> (so that the full first term, <i>S<sub>0</sub> · N(d<sub>1</sub>)</i>, equals the discounted expected value of the stock received conditional on exercise: <i>e<sup>−rT</sup> · E<sup>Q</sup>[S<sub>T</sub> · 1<sub>S<sub>T</sub> &gt; K</sub>]</i>).</li>
             </ul>
 
             <div class="pro-tip-box">
@@ -1069,6 +1098,11 @@
               <strong>Pros:</strong> Incredibly flexible. You can use any custom probability distribution (fat tails, jump-diffusion, stochastic volatility). It is the only reliable way to price highly complex <strong>path-dependent options</strong> (e.g., Asian options, Barrier options) and multi-asset derivatives.<br>
               <strong>Cons:</strong> Extremely computationally intensive. Converges very slowly (error shrinks at a rate of <i>1/&radic;N</i>). Standard Monte Carlo struggles to price American options because it simulates paths forward, whereas early exercise requires backward induction (though the Longstaff-Schwartz algorithm solves this at a high computational cost).</li>
             </ul>
+
+            <div class="pro-tip-box">
+              <strong>Which Model for a Simple Cap?</strong><br>
+              A simple interest rate cap is just a strip of European call options on forward rates (<strong>caplets</strong>). You should use <strong>Black's 1976 model</strong> (the closed-form Black-Scholes equivalent for forward rates) — it is instantaneous, exact under lognormal forward rates, and the market quoting standard. Trees and Monte Carlo are unnecessary overhead unless the cap has Bermudan or path-dependent features (e.g., ratchet/sticky caps).
+            </div>
           </div>
         </details>
       </div>
@@ -1231,8 +1265,18 @@
             <p>Recall from Q-OD-25 that <strong>Futures settle daily</strong> (Marked-to-Market), while <strong>Forwards settle at maturity</strong>. Therefore, the pricing difference comes down entirely to the <strong>correlation between the underlying asset and interest rates</strong>.</p>
 
             <ul>
-              <li><strong>Positive Correlation (Future &gt; Forward):</strong> If the asset price and interest rates move in the same direction, the Future is more expensive. Why? If the asset goes up, your long Future makes money and deposits cash into your margin account <em>today</em>. Because rates also went up, you can reinvest this cash at a higher interest rate! The daily settlement creates a massive reinvestment advantage.</li>
-              <li><strong>Negative Correlation (Forward &gt; Future):</strong> If the asset and rates move in opposite directions, the Forward is more expensive. Why? If the asset goes up and your Future makes money, rates go down, so you are forced to reinvest your daily winnings at a lower rate. You would rather wait until maturity (Forward) to lock in the payoff.</li>
+              <li><strong>Positive Correlation (Future &gt; Forward):</strong> The asset price and interest rates move in the same direction, which favors the Long Future in <em>both</em> market directions:
+                <ul>
+                  <li><em>Asset &uarr; &amp; Rates &uarr;:</em> Your long Future makes money and pays daily variation margin <em>today</em>, which you reinvest at <strong>higher</strong> rates.</li>
+                  <li><em>Asset &darr; &amp; Rates &darr;:</em> You face a daily margin call, but because rates also dropped, you borrow/finance those losses at <strong>lower</strong> rates.</li>
+                </ul>
+              </li>
+              <li><strong>Negative Correlation (Forward &gt; Future):</strong> The asset price and interest rates move in opposite directions, which hurts the Long Future in <em>both</em> directions (classic example: <strong>bond futures</strong>, since bond prices move inversely to rates):
+                <ul>
+                  <li><em>Asset &uarr; &amp; Rates &darr;:</em> Your daily winnings arrive when rates are low, forcing you to reinvest at <strong>lower</strong> rates.</li>
+                  <li><em>Asset &darr; &amp; Rates &uarr;:</em> You face a daily margin call right when rates spike, forcing you to finance your losses at <strong>higher</strong> rates. You would rather hold the Forward and defer settlement until maturity.</li>
+                </ul>
+              </li>
             </ul>
 
             <div class="pro-tip-box">
@@ -1303,6 +1347,11 @@
 
             <p>Because the dividend yield is zero and the interest rate is negative, the total cost of carry is negative. Therefore, the exponential term is less than 1.</p>
             <p><strong>Conclusion:</strong> <i>F &lt; S</i>. You will sell the future at a price <strong>strictly lower than 60</strong> (e.g., 59.95).</p>
+
+            <div class="pro-tip-box">
+              <strong>Small Interview Trap (Negative Rates):</strong><br>
+              Most finance courses and textbooks implicitly assume <i>r &gt; 0</i>, so candidates reflexively say <em>"no dividend ⇒ F &gt; S"</em>. Always check the sign of <i>r</i> first — in a negative-rate regime (such as Eurozone/CHF rates in 2015–2022), holding cash costs money, so the bank actually pays to defer delivery and <strong><i>F &lt; S</i> even when <i>q = 0</i></strong>.
+            </div>
           </div>
         </details>
       </div>
@@ -1391,7 +1440,87 @@
             </div>
 
             <h4>Delta of an ATM Straddle</h4>
-            <p>During its life, the approximate Delta of an ATM straddle is <strong>Zero (0)</strong>. An ATM call has a delta of roughly +0.50, and an ATM put has a delta of roughly -0.50. Adding them together gives a net delta of 0. This makes it a pure "Vega" (volatility) play, completely insulated from small directional movements!</p>
+            <p>During its life, the approximate Delta of an ATM straddle is <strong>Zero (0)</strong>. An ATM call has a delta of roughly +0.50, and an ATM put has a delta of roughly −0.50. Adding them together gives a net delta near 0, making it a pure <strong>Vega / Gamma</strong> (volatility) play, insulated from small directional moves.</p>
+
+            <div class="chart-grid">
+              <!-- STRADDLE / STRANGLE DELTA -->
+              <div class="chart-card">
+                <div class="chart-title">Delta Profile (&Delta; vs. Spot)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="185" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,97 287,100 280,103" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="266" y="116" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Delta;</text>
+                  <text x="28" y="34" fill="#94A3B8" font-size="10" font-family="sans-serif">+1</text>
+                  <text x="34" y="104" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <text x="28" y="174" fill="#94A3B8" font-size="10" font-family="sans-serif">−1</text>
+                  <!-- Bounds +1 / -1 -->
+                  <line x1="50" y1="30" x2="275" y2="30" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <line x1="50" y1="170" x2="275" y2="170" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <!-- Strikes K1, K, K2 -->
+                  <line x1="115" y1="97" x2="115" y2="103" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="108" y="116" fill="#94A3B8" font-size="9" font-family="sans-serif">K<tspan font-size="7" dy="2">1</tspan></text>
+                  <line x1="165" y1="97" x2="165" y2="103" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="161" y="116" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">K</text>
+                  <line x1="215" y1="97" x2="215" y2="103" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="208" y="116" fill="#94A3B8" font-size="9" font-family="sans-serif">K<tspan font-size="7" dy="2">2</tspan></text>
+                  <!-- Straddle Delta (solid purple): smooth S from -1 to +1 through K -->
+                  <path d="M 55 168 C 115 168, 138 140, 165 100 C 192 60, 215 32, 272 32" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Strangle Delta (dashed pink): flatter plateau near 0 between K1 and K2 -->
+                  <path d="M 55 168 C 85 168, 102 106, 135 102 L 195 98 C 228 94, 242 32, 272 32" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>
+                  <!-- Zero crossing marker -->
+                  <circle cx="165" cy="100" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <!-- Legend -->
+                  <line x1="60" y1="22" x2="76" y2="22" stroke="#A78BFA" stroke-width="2.5"/>
+                  <text x="80" y="25" fill="#CBD5E1" font-size="9" font-family="sans-serif">Straddle</text>
+                  <line x1="130" y1="22" x2="146" y2="22" stroke="#F472B6" stroke-width="2" stroke-dasharray="4,2"/>
+                  <text x="150" y="25" fill="#CBD5E1" font-size="9" font-family="sans-serif">Strangle</text>
+                </svg>
+              </div>
+
+              <!-- STRADDLE / STRANGLE GAMMA -->
+              <div class="chart-card">
+                <div class="chart-title">Gamma Profile (&Gamma; vs. Spot)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="165" x2="280" y2="165" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="175" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,162 287,165 280,168" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="266" y="183" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Gamma;</text>
+                  <text x="34" y="168" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <!-- Strikes K1, K, K2 -->
+                  <line x1="115" y1="162" x2="115" y2="168" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="108" y="182" fill="#94A3B8" font-size="9" font-family="sans-serif">K<tspan font-size="7" dy="2">1</tspan></text>
+                  <line x1="165" y1="162" x2="165" y2="168" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="161" y="182" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">K</text>
+                  <line x1="215" y1="162" x2="215" y2="168" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="208" y="182" fill="#94A3B8" font-size="9" font-family="sans-serif">K<tspan font-size="7" dy="2">2</tspan></text>
+                  <!-- Straddle Gamma (solid purple): tall single peak at K -->
+                  <path d="M 55 163 C 105 163, 138 35, 165 35 C 192 35, 225 163, 272 163" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Strangle Gamma (dashed pink): lower bimodal peaks at K1 and K2 -->
+                  <path d="M 55 163 C 82 163, 95 92, 115 92 C 135 92, 145 122, 165 122 C 185 122, 195 92, 215 92 C 235 92, 248 163, 272 163" fill="none" stroke="#F472B6" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>
+                  <!-- Annotations -->
+                  <circle cx="165" cy="35" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="174" y="38" fill="#42A67A" font-size="9" font-weight="bold" font-family="sans-serif">Max +&Gamma;</text>
+                  <!-- Legend -->
+                  <line x1="60" y1="22" x2="76" y2="22" stroke="#A78BFA" stroke-width="2.5"/>
+                  <text x="80" y="25" fill="#CBD5E1" font-size="9" font-family="sans-serif">Straddle</text>
+                  <line x1="130" y1="22" x2="146" y2="22" stroke="#F472B6" stroke-width="2" stroke-dasharray="4,2"/>
+                  <text x="150" y="25" fill="#CBD5E1" font-size="9" font-family="sans-serif">Strangle</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Quant Nuance (Link to Q-OD-12):</strong> Because lognormal skew pushes ATM Call delta slightly above 0.50 (<i>N(d<sub>1</sub>) &gt; 0.50</i>) and ATM Put delta slightly above −0.50 (<i>N(d<sub>1</sub>) − 1 &gt; −0.50</i>), a spot-ATM straddle actually starts with a <strong>slightly positive delta</strong> (<i>2N(d<sub>1</sub>) − 1 &gt; 0</i>). To make it strictly delta-zero, desks strike the "delta-neutral straddle" slightly above the forward at <i>K = F · e<sup>½σ²T</sup></i>.
+            </div>
           </div>
         </details>
       </div>
@@ -1448,7 +1577,71 @@
             </div>
 
             <h4>Where is Delta Maximum?</h4>
-            <p>The total delta of the spread is the Delta of the Long Option minus the Delta of the Short Option. Since Gamma measures the rate of change of Delta, the spread's Delta hits its absolute maximum exactly where the Gamma of the Long option equals the Gamma of the Short option. For a symmetric spread, this occurs <strong>exactly halfway between the two strikes</strong>.</p>
+            <p>The total delta of the spread is the Delta of the Long Option minus the Delta of the Short Option. Since Gamma measures the rate of change of Delta, the spread's Delta hits its absolute maximum exactly where the Gamma of the Long option equals the Gamma of the Short option (so net <strong>&Gamma; = 0</strong>). For a symmetric spread, this occurs <strong>halfway between the two strikes</strong>.</p>
+
+            <div class="chart-grid">
+              <!-- BULL CALL SPREAD DELTA -->
+              <div class="chart-card">
+                <div class="chart-title">Delta Profile (&Delta; vs. Spot)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="165" x2="280" y2="165" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="175" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,162 287,165 280,168" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="268" y="183" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Delta;</text>
+                  <text x="34" y="168" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <text x="34" y="39" fill="#94A3B8" font-size="10" font-family="sans-serif">1</text>
+                  <!-- Delta = 1 reference -->
+                  <line x1="50" y1="35" x2="275" y2="35" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <!-- Strikes K1, Mid, K2 -->
+                  <line x1="120" y1="162" x2="120" y2="168" stroke="#94A3B8" stroke-width="1.5"/>
+                  <text x="113" y="182" fill="#CBD5E1" font-size="10" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">1</tspan></text>
+                  <line x1="200" y1="162" x2="200" y2="168" stroke="#94A3B8" stroke-width="1.5"/>
+                  <text x="193" y="182" fill="#CBD5E1" font-size="10" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">2</tspan></text>
+                  <line x1="160" y1="165" x2="160" y2="45" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3,3"/>
+                  <!-- Maturity limit box (dashed) -->
+                  <polyline points="55,165 120,165 120,35 200,35 200,165 270,165" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/>
+                  <!-- Smooth pre-maturity Delta curve -->
+                  <path d="M 55 163 C 95 163, 120 55, 160 55 C 200 55, 225 163, 270 163" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Max Delta point -->
+                  <circle cx="160" cy="55" r="4" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="142" y="45" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">Max &Delta;</text>
+                </svg>
+              </div>
+
+              <!-- BULL CALL SPREAD GAMMA -->
+              <div class="chart-card">
+                <div class="chart-title">Gamma Profile (&Gamma; vs. Spot)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="185" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,97 287,100 280,103" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="268" y="116" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Gamma;</text>
+                  <text x="34" y="104" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <!-- Strikes K1, Mid, K2 -->
+                  <line x1="120" y1="97" x2="120" y2="103" stroke="#94A3B8" stroke-width="1.5"/>
+                  <text x="113" y="116" fill="#CBD5E1" font-size="10" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">1</tspan></text>
+                  <line x1="200" y1="97" x2="200" y2="103" stroke="#94A3B8" stroke-width="1.5"/>
+                  <text x="193" y="92" fill="#CBD5E1" font-size="10" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">2</tspan></text>
+                  <line x1="160" y1="25" x2="160" y2="175" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3,3"/>
+                  <!-- Gamma curve: +Gamma around K1, 0 at midpoint, -Gamma around K2 -->
+                  <path d="M 55 100 C 85 100, 95 35, 120 35 C 142 35, 148 75, 160 100 C 172 125, 178 165, 200 165 C 225 165, 235 100, 270 100" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Zero Gamma / Max Delta marker -->
+                  <circle cx="160" cy="100" r="4" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="166" y="92" fill="#C8A24A" font-size="9" font-weight="bold" font-family="sans-serif">&Gamma;=0</text>
+                  <!-- Sign labels -->
+                  <text x="108" y="26" fill="#42A67A" font-size="10" font-weight="bold" font-family="sans-serif">+&Gamma;</text>
+                  <text x="190" y="182" fill="#C45B67" font-size="10" font-weight="bold" font-family="sans-serif">−&Gamma;</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -1507,6 +1700,72 @@
             </div>
 
             <p><strong>Market View:</strong> This is a bet on <strong>low volatility</strong> (the market staying completely flat). You want the stock to expire exactly at the middle strike <i>K<sub>2</sub></i>, which is the peak of the triangle.</p>
+
+            <h4>Delta &amp; Gamma Profiles</h4>
+            <p>Because a Long Butterfly combines a Bull Spread (<i>K<sub>1</sub></i> to <i>K<sub>2</sub></i>) and a Bear Spread (<i>K<sub>2</sub></i> to <i>K<sub>3</sub></i>), it is <strong>delta-neutral and short Gamma</strong> right at <i>K<sub>2</sub></i> (short 2 ATM options), while turning <strong>long Gamma</strong> near the wings (<i>K<sub>1</sub></i> and <i>K<sub>3</sub></i>).</p>
+
+            <div class="chart-grid">
+              <!-- BUTTERFLY DELTA -->
+              <div class="chart-card">
+                <div class="chart-title">Delta Profile (&Delta; vs. Spot)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="185" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,97 287,100 280,103" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="266" y="116" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Delta;</text>
+                  <text x="34" y="104" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <!-- Strikes K1, K2, K3 -->
+                  <line x1="105" y1="97" x2="105" y2="103" stroke="#94A3B8" stroke-width="1.2"/>
+                  <text x="98" y="116" fill="#CBD5E1" font-size="9" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">1</tspan></text>
+                  <line x1="165" y1="97" x2="165" y2="103" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="158" y="116" fill="#C8A24A" font-size="9" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">2</tspan></text>
+                  <line x1="225" y1="97" x2="225" y2="103" stroke="#94A3B8" stroke-width="1.2"/>
+                  <text x="218" y="92" fill="#CBD5E1" font-size="9" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">3</tspan></text>
+                  <line x1="165" y1="25" x2="165" y2="175" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3,3"/>
+                  <!-- Delta curve: +peak between K1 & K2, 0 at K2, -trough between K2 & K3 -->
+                  <path d="M 55 100 C 82 100, 105 42, 132 42 C 150 42, 155 75, 165 100 C 175 125, 180 158, 198 158 C 225 158, 248 100, 272 100" fill="none" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Zero crossing at K2 -->
+                  <circle cx="165" cy="100" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="120" y="33" fill="#42A67A" font-size="9" font-weight="bold" font-family="sans-serif">+&Delta;</text>
+                  <text x="190" y="175" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">−&Delta;</text>
+                </svg>
+              </div>
+
+              <!-- BUTTERFLY GAMMA -->
+              <div class="chart-card">
+                <div class="chart-title">Gamma Profile (&Gamma; vs. Spot)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="90" x2="280" y2="90" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="185" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,87 287,90 280,93" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="266" y="106" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Gamma;</text>
+                  <text x="34" y="94" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <!-- Strikes K1, K2, K3 -->
+                  <line x1="105" y1="87" x2="105" y2="93" stroke="#94A3B8" stroke-width="1.2"/>
+                  <text x="98" y="106" fill="#CBD5E1" font-size="9" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">1</tspan></text>
+                  <line x1="165" y1="87" x2="165" y2="93" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="158" y="80" fill="#C8A24A" font-size="9" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">2</tspan></text>
+                  <line x1="225" y1="87" x2="225" y2="93" stroke="#94A3B8" stroke-width="1.2"/>
+                  <text x="218" y="106" fill="#CBD5E1" font-size="9" font-weight="bold" font-family="sans-serif">K<tspan font-size="7" dy="2">3</tspan></text>
+                  <line x1="165" y1="25" x2="165" y2="178" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3,3"/>
+                  <!-- Gamma curve: +Gamma near K1, deep -2Gamma trough at K2, +Gamma near K3 -->
+                  <path d="M 55 90 C 78 90, 88 46, 105 46 C 122 46, 128 85, 134 90 C 144 100, 148 168, 165 168 C 182 168, 186 100, 196 90 C 202 85, 208 46, 225 46 C 242 46, 252 90, 272 90" fill="none" stroke="#A78BFA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Annotations -->
+                  <circle cx="165" cy="168" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="95" y="38" fill="#42A67A" font-size="9" font-weight="bold" font-family="sans-serif">+&Gamma;</text>
+                  <text x="215" y="38" fill="#42A67A" font-size="9" font-weight="bold" font-family="sans-serif">+&Gamma;</text>
+                  <text x="174" y="176" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">Short &Gamma;</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -1611,12 +1870,14 @@
             
             <ul>
               <li><strong>To profit from an INCREASE in Implied Volatility:</strong>
-                <p>You need a positive Vega position. This means you must be a net <strong>buyer</strong> of options. The best delta-neutral strategies for this are a <strong>Long Straddle</strong> or a <strong>Long Strangle</strong>.</p>
+                <p>You need a positive Vega position. This means you must be a net <strong>buyer</strong> of options. The best delta-neutral* strategies for this are a <strong>Long Straddle</strong> or a <strong>Long Strangle</strong>.</p>
               </li>
               <li><strong>To profit from a DECREASE in Implied Volatility:</strong>
-                <p>You need a negative Vega position. This means you must be a net <strong>seller</strong> of options. The best delta-neutral strategies for this are a <strong>Short Straddle</strong> or a <strong>Short Strangle</strong>. A Butterfly is also a short volatility trade because you are selling the ATM options where Vega is highest.</p>
+                <p>You need a negative Vega position. This means you must be a net <strong>seller</strong> of options. The best delta-neutral* strategies for this are a <strong>Short Straddle</strong> or a <strong>Short Strangle</strong>. A Butterfly is also a short volatility trade because you are selling the ATM options where Vega is highest.</p>
               </li>
             </ul>
+
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-top: 0.75rem;"><em>*Why highlight delta-neutral strategies?</em> Buying or selling a single naked call/put also gives Vega exposure, but its P&amp;L is heavily polluted by directional spot moves (Delta). A delta-neutral structure (or a delta-hedged single option) cancels out first-order directional risk so you isolate <strong>pure volatility (Vega) exposure</strong> without betting on whether the underlying goes up or down.</p>
           </div>
         </details>
       </div>
@@ -1735,7 +1996,7 @@
             <p>A Digital (or Binary) Option pays a fixed, flat cash amount (e.g., $100) if the option finishes In-The-Money, and zero otherwise. It has a discontinuous step-function payoff at the strike.</p>
 
             <h4>Replication</h4>
-            <p>You successfully identified the replication strategy! You replicate a Digital Call using a very tight <strong>Bull Call Spread</strong>.</p>
+            <p>You replicate a Digital Call using a very tight <strong>Bull Call Spread</strong> (over-hedging in practice to cap pin risk near the strike):</p>
             <ul>
               <li>Buy a Call at strike <code>K - ε</code></li>
               <li>Sell a Call at strike <code>K + ε</code></li>
@@ -1759,7 +2020,7 @@
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
             <h4>Knock-In vs. Knock-Out</h4>
-            <p>You got the definitions perfectly! Barrier options are path-dependent exotics. They are cheaper than vanilla options because the barrier adds a strict condition that limits the probability of a payout.</p>
+            <p>Barrier options are path-dependent exotics. They are cheaper than vanilla options because the barrier adds a strict condition that limits the probability of a payout. A key no-arbitrage identity to state in interviews is <strong>In-Out Parity</strong>: <code>Knock-In + Knock-Out = Vanilla</code> (for the same strike <i>K</i>, maturity <i>T</i>, and barrier <i>H</i>).</p>
             <ul>
               <li><strong>Knock-In (Activation):</strong> The option is worthless <em>unless</em> the underlying spot price touches the barrier <code>H</code> during its life.</li>
               <li><strong>Knock-Out (Cancellation):</strong> The option behaves normally, but if the spot price touches the barrier <code>H</code>, it immediately dies and becomes worthless.</li>
@@ -1930,6 +2191,9 @@
               <li><strong>Foreign Exchange (FX) (Symmetrical):</strong> The curve is generally a symmetric "smile". 
                 <div style="margin-top: 10px;"><em>Why?</em> Currencies represent a relative pair. A crash in one is a surge in the other. There is no structural "crashophobia" biased to one direction, so OTM calls and puts are priced with similar fat-tail probabilities.</div>
               </li>
+              <li><strong>Commodities (Reverse / Right-Skewed):</strong> For many commodities (e.g., natural gas, power, agricultural goods, and oil during tight supply), the skew flips — <strong>OTM Calls</strong> trade at higher implied volatility than OTM Puts.
+                <div style="margin-top: 10px;"><em>Why?</em> Supply shocks, geopolitical disruptions, weather events, and low inventories cause violent <strong>upward</strong> price spikes (whereas downside is cushioned by marginal production costs). Consumers/airlines aggressively buy OTM calls to hedge price spikes.</div>
+              </li>
             </ul>
           </div>
         </details>
@@ -1998,8 +2262,13 @@
             <h4>What is GARCH?</h4>
             <p><strong>GARCH</strong> stands for <em>Generalized Autoregressive Conditional Heteroskedasticity</em>. It is a statistical time-series model used to forecast variance.</p>
             <ul>
-              <li><strong>Why do we use it?</strong> Financial markets exhibit two massive phenomena that Black-Scholes ignores: <strong>Volatility Clustering</strong> (large changes tend to be followed by large changes) and <strong>Mean Reversion</strong> (volatility eventually reverts to a long-term average). GARCH explicitly models both of these behaviors, making it incredibly powerful for simulating realistic future volatility paths for risk management (VaR) and pricing path-dependent exotics.</li>
+              <li><strong>Why do we use it?</strong> Financial markets exhibit two key empirical phenomena that Black-Scholes ignores: <strong>Volatility Clustering</strong> (large changes tend to be followed by large changes) and <strong>Mean Reversion</strong> (volatility eventually reverts to a long-term average). GARCH captures both, making it a workhorse for <strong>risk management (VaR) and realized volatility forecasting</strong> under the real-world (<i>ℙ</i>) measure.</li>
             </ul>
+
+            <div class="pro-tip-box">
+              <strong>Quant Distinction (ℙ vs. ℚ &amp; Local Vol Limitation):</strong><br>
+              GARCH is primarily a historical / real-world (<i>ℙ</i>-measure) forecasting model, whereas <strong>Local Vol (Dupire)</strong> and <strong>Stochastic Vol (Heston / SABR)</strong> are risk-neutral (<i>ℚ</i>-measure) models calibrated to market option prices for pricing and hedging. Note also Dupire Local Vol's famous flaw: it fits today's vanilla smile perfectly, but predicts that <em>future</em> smiles flatten out, which misprices forward-starting options (e.g., cliquets) and barrier dynamics.
+            </div>
           </div>
         </details>
       </div>
