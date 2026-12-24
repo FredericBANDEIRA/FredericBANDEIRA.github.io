@@ -44,12 +44,30 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Definition</h4>
-            <p>The delta (Δ) of an option represents the sensitivity of the option's price to a $1 change in the price of the underlying asset. It tells you how much the premium will move if the spot price moves by one unit.</p>
+            <h4>Definition &amp; Mathematical Formula</h4>
+            <p><strong>Delta (&Delta;)</strong> measures the first-order sensitivity of an option's price (<i>V</i>) to a small change in the underlying asset's spot price (<i>S</i>). It tells you how much the option value moves for a $1 move in the underlying.</p>
             
-            <h4>Mathematical Definition</h4>
-            <p>Mathematically, it is the first partial derivative of the option's price (V) with respect to the underlying asset's spot price (S):</p>
-            <p style="text-align: center; font-size: 1.1rem;"><code>Δ = ∂V / ∂S</code></p>
+            <div class="formula-box">
+              <div class="formula-line">
+                &Delta; =
+                <span class="frac"><span class="frac-num">&part;<i>V</i></span><span class="frac-den">&part;<i>S</i></span></span>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                Black-Scholes (no divs): &nbsp;
+                &Delta;<sub>Call</sub> = <i>N</i>(<i>d</i><sub>1</sub>), &nbsp;
+                &Delta;<sub>Put</sub> = <i>N</i>(<i>d</i><sub>1</sub>) − 1
+              </div>
+            </div>
+
+            <h4>The 3 Interpretations Interviewers Expect</h4>
+            <ol>
+              <li><strong>Price Sensitivity:</strong> Dollar change in option value per $1 move in spot (first-order slope of the option value curve).</li>
+              <li><strong>Hedge Ratio:</strong> Number of shares of the underlying needed to neutralize directional risk (short &Delta; shares per long call).</li>
+              <li><strong>Approximate ITM Probability:</strong> Rough proxy for the risk-neutral probability of expiring in-the-money — <em>technically</em>, the exact risk-neutral probability is <i>N</i>(<i>d</i><sub>2</sub>), whereas &Delta; = <i>N</i>(<i>d</i><sub>1</sub>) is the probability under the stock numéraire.</li>
+            </ol>
+
+            <div class="pro-tip-box">
+              <strong>Interview Pro-Tip:</strong> With continuous dividend yield <i>q</i>, Call Delta becomes <code>e<sup>−qT</sup> · N(d<sub>1</sub>)</code> and Put Delta becomes <code>e<sup>−qT</sup> · [N(d<sub>1</sub>) − 1]</code>. Mentioning all three interpretations (sensitivity, hedge ratio, and the <i>N(d<sub>1</sub>)</i> vs. <i>N(d<sub>2</sub>)</i> distinction) immediately elevates your answer.
+            </div>
           </div>
         </details>
       </div>
@@ -64,13 +82,46 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Delta Signs</h4>
-            <ul>
-              <li><strong>Long Call:</strong> <span style="color: #10B981; font-weight: bold;">Positive (+)</span> — As the stock goes up, your call gains value.</li>
-              <li><strong>Long Put:</strong> <span style="color: #EF4444; font-weight: bold;">Negative (-)</span> — As the stock goes up, your put loses value.</li>
-              <li><strong>Short Call:</strong> <span style="color: #EF4444; font-weight: bold;">Negative (-)</span> — You are short the call, so if the stock goes up, the liability increases (you lose money).</li>
-              <li><strong>Short Put:</strong> <span style="color: #10B981; font-weight: bold;">Positive (+)</span> — You are short the put, so if the stock goes up, the put loses value and your liability decreases (you make money).</li>
-            </ul>
+            <h4>Delta Signs Summary</h4>
+            <p>Delta sign simply matches your <strong>directional bias</strong>: positive if you profit when spot rises, negative if you profit when spot falls.</p>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Position</th>
+                    <th>Delta Sign</th>
+                    <th>Bounds</th>
+                    <th>Directional Intuition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Long Call</strong></td>
+                    <td style="color: var(--status-ok); font-weight: 700;">Positive (+)</td>
+                    <td><code>[0, +1]</code></td>
+                    <td>Bullish — spot &uarr; increases the call's value.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Long Put</strong></td>
+                    <td style="color: var(--status-pending); font-weight: 700;">Negative (−)</td>
+                    <td><code>[−1, 0]</code></td>
+                    <td>Bearish — spot &uarr; reduces the put's value.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Short Call</strong></td>
+                    <td style="color: var(--status-pending); font-weight: 700;">Negative (−)</td>
+                    <td><code>[−1, 0]</code></td>
+                    <td>Bearish — spot &uarr; increases your short liability.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Short Put</strong></td>
+                    <td style="color: var(--status-ok); font-weight: 700;">Positive (+)</td>
+                    <td><code>[0, +1]</code></td>
+                    <td>Bullish — spot &uarr; reduces your short put liability.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
       </div>
@@ -85,14 +136,28 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>ATM Delta</h4>
-            <p>The delta of an At-The-Money (ATM) Call is <strong>slightly above 0.5</strong> (e.g., ~0.52 to 0.55). It is not exactly 0.5 due to the log-normal distribution of stock prices in the Black-Scholes model, which slightly skews the probability. The delta of an ATM Put is <strong>slightly above -0.5</strong> (closer to zero, e.g., ~-0.48).</p>
+            <h4>ATM Delta (Not Exactly 0.50!)</h4>
+            <p>The delta of a spot At-The-Money (<i>S = K</i>) Call is <strong>slightly above 0.50</strong> (typically ~0.52 to 0.55 depending on maturity, vol, and rates). Why? In Black-Scholes:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>S</i> = <i>K</i> &nbsp;&rArr;&nbsp;
+                <i>d</i><sub>1</sub> =
+                <span class="frac"><span class="frac-num">(<i>r</i> − <i>q</i> + &frac12;&sigma;<sup>2</sup>)&radic;<i>T</i></span><span class="frac-den">&sigma;</span></span>
+                &gt; 0 &nbsp;&rArr;&nbsp; &Delta;<sub>Call</sub> = <i>N</i>(<i>d</i><sub>1</sub>) &gt; 0.50
+              </div>
+            </div>
+            <p>By Put-Call Parity (&Delta;<sub>Put</sub> = &Delta;<sub>Call</sub> − 1), an ATM Put has delta <strong>slightly above −0.50</strong> (i.e., closer to zero, e.g., ~−0.45 to −0.48).</p>
             
-            <h4>Fluctuations (Bounds)</h4>
+            <h4>Fluctuation Bounds (Vanilla Options)</h4>
             <ul>
-              <li><strong>Call Option Delta:</strong> Fluctuates between <strong>0</strong> (deep OTM) and <strong>1</strong> (deep ITM).</li>
-              <li><strong>Put Option Delta:</strong> Fluctuates between <strong>-1</strong> (deep ITM) and <strong>0</strong> (deep OTM).</li>
+              <li><strong>Call Delta:</strong> Fluctuates between <strong>0</strong> (deep OTM) and <strong>+1</strong> (deep ITM).</li>
+              <li><strong>Put Delta:</strong> Fluctuates between <strong>−1</strong> (deep ITM) and <strong>0</strong> (deep OTM).</li>
             </ul>
+
+            <div class="pro-tip-box">
+              <strong>Interview Follow-Up:</strong> <em>"Where is Call Delta equal to <strong>exact</strong> 0.50?"</em><br>
+              When <i>d<sub>1</sub> = 0</i>, which occurs at <code>K = F · e<sup>+½σ²T</sup></code> (slightly <em>above</em> the forward price — known as the <strong>50-delta strike</strong> or delta-neutral straddle strike).
+            </div>
           </div>
         </details>
       </div>
@@ -107,12 +172,12 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Evolution of Delta</h4>
-            <p>For a Call option, the delta evolves in an "S-curve" (sigmoid) shape as the underlying spot price increases. It starts near <strong>0</strong> (when deep OTM), accelerates as it approaches the strike (crossing ~0.5 at ATM), and flattens out near <strong>1</strong> (when deep ITM).</p>
+            <h4>Evolution of Delta (S-Curve)</h4>
+            <p>For a Call option, Delta traces a smooth <strong>sigmoid (S-curve)</strong> as spot increases: flat near <strong>0</strong> when deep OTM, steepest through strike <i>K</i> (crossing ~0.50+ at ATM, where Gamma peaks), and flattening out near <strong>1</strong> when deep ITM. <em>(A Put has the exact same S-curve shifted down by 1, running from −1 deep ITM to 0 deep OTM.)</em></p>
             
             <div class="chart-grid">
               <div class="chart-card">
-                <div class="chart-title" style="color: #60A5FA;">Call Delta vs Spot Price</div>
+                <div class="chart-title">Call Delta vs. Spot Price</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="185" x2="280" y2="185" stroke="#64748B" stroke-width="1.5"/>
@@ -131,11 +196,9 @@
                   <line x1="50" y1="20" x2="280" y2="20" stroke="#475569" stroke-width="1" stroke-dasharray="2,4"/>
                   
                   <!-- Delta at Maturity (Step Function) -->
-                  <!-- 0 up to K, then jumps to 1 -->
                   <polyline points="50,185 150,185 150,20 280,20" fill="none" stroke="#F43F5E" stroke-width="2" stroke-dasharray="4,4"/>
                   
                   <!-- Delta Before Maturity (S-Curve) -->
-                  <!-- Q is quadratic bezier: start, control, end. T is smooth continuation -->
                   <path d="M 50 185 Q 120 185 150 102.5 T 280 20" fill="none" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
                   
                   <!-- Annotations -->
@@ -145,8 +208,8 @@
               </div>
             </div>
             
-            <h4>Note on Maturity</h4>
-            <p>As the option gets closer and closer to maturity, this S-curve becomes steeper and steeper, eventually converging into a strict <strong>step-function</strong> exactly at maturity (Delta is exactly 0 if OTM, and exactly 1 if ITM).</p>
+            <h4>Effect of Maturity &amp; Volatility on the Slope</h4>
+            <p>As maturity approaches (<i>T &rarr; 0</i>) or volatility drops (<i>&sigma; &rarr; 0</i>), the S-curve becomes steeper and converges to a vertical <strong>Heaviside step function</strong> at expiration (0 if OTM, 1 if ITM). Higher maturity or higher volatility flattens the S-curve.</p>
           </div>
         </details>
       </div>
@@ -161,9 +224,19 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Vanilla Options vs Exotics</h4>
-            <p>For a standard <strong>vanilla option</strong> (Call or Put), the answer is <strong>No</strong>. The absolute value of delta is strictly bounded between 0 and 1. The option cannot move more than 1-for-1 with the underlying asset.</p>
-            <p>However, for <strong>exotic options</strong> (like Digital / Binary options or Barrier options), the answer is <strong>Yes</strong>! For a digital option right at the strike price moments before expiration, the payoff jumps discontinuously from 0 to 1. This means an infinitesimally small change in the spot price causes a massive change in the option's value. The delta approaches infinity (Δ &gt; 1) at that specific point.</p>
+            <h4>Vanilla Options: No — Exotic Options: Yes!</h4>
+            <ul>
+              <li><strong>Vanilla Options (No):</strong> For a standard European/American Call or Put, <code>|&Delta;| &le; 1</code> strictly (100% of notional). The option cannot gain or lose more than $1 for a $1 move in spot.</li>
+              <li><strong>Exotic Options (Yes — Delta Can Exceed 100%):</strong> Whenever an option has a <strong>discontinuous payoff</strong>, Delta can massively exceed 100% of notional (and even diverge to &plusmn;&infin; near expiry):
+                <ul>
+                  <li><strong>Digital / Binary Options:</strong> Near strike <i>K</i> and close to expiry, a tiny $0.01 move flips the payout from 0% to 100% of notional, sending <code>&Delta; = (S/K)&middot;&Gamma;<sub>vanilla</sub> &gg; 1</code>.</li>
+                  <li><strong>Knock-Out / Knock-In Barrier Options:</strong> Approaching a Knock-Out barrier (e.g., an Up-and-Out Call that is deeply ITM right below barrier <i>H</i>), a tiny upward move destroys the entire intrinsic value, creating a massive <strong>negative</strong> Delta exceeding −100% of notional!</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Interview Pro-Tip:</strong> Mentioning the <strong>Up-and-Out Call</strong> right below its barrier (where a <em>Call</em> actually has a huge <em>negative</em> Delta &lt; −1!) is a classic structuring/exotics desk flex.
+            </div>
           </div>
         </details>
       </div>
@@ -178,11 +251,21 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Delta Hedging</h4>
-            <p>Delta hedging is the process of neutralizing the directional risk of an options position by taking an offsetting position in the underlying asset. The goal is to make the total portfolio delta zero (<code>Δ = 0</code>), ensuring the portfolio's value doesn't change for small moves in the underlying spot price.</p>
+            <h4>Delta Hedging (Neutralizing First-Order Risk)</h4>
+            <p>Delta hedging neutralizes the directional exposure of an option book by taking an offsetting position in the underlying (spot or futures) so that net portfolio <code>&Delta; = 0</code>. For infinitesimal spot moves, the hedged portfolio's P&amp;L is unaffected by market direction.</p>
             
-            <h4>Why Continuous Readjustment? (Dynamic Hedging)</h4>
-            <p>Because delta is not constant! As the underlying spot price moves, the delta of the option changes (this rate of change is called <strong>Gamma</strong>). Therefore, a hedge ratio that is perfectly delta-neutral today will no longer be neutral tomorrow if the stock price has moved. To remain perfectly delta-neutral, a trader must constantly buy or sell the underlying asset to readjust the hedge.</p>
+            <h4>Why Dynamic Rebalancing Is Required</h4>
+            <p>Delta is only a <em>local linear approximation</em> — it changes continuously due to three effects:</p>
+            <ul>
+              <li><strong>Spot moves (Gamma, &Gamma;):</strong> As spot moves, Delta shifts by <code>&Delta;<sub>new</sub> &approx; &Delta;<sub>old</sub> + &Gamma;&middot;dS</code>.</li>
+              <li><strong>Time passing (Charm, &part;&Delta;/&part;t):</strong> Even if spot never moves, OTM deltas bleed toward 0 and ITM deltas drift toward 1 as expiry nears.</li>
+              <li><strong>Volatility moves (Vanna, &part;&Delta;/&part;&sigma;):</strong> Changes in implied vol pull deltas toward or away from 0.50.</li>
+            </ul>
+
+            <div class="pro-tip-box">
+              <strong>The Real-World Trade-Off (Gamma vs. Transaction Costs):</strong><br>
+              In Black-Scholes theory, you rebalance continuously (zero friction). On a real trading desk, continuous rebalancing would bleed you dry in bid-ask spreads and commissions. Traders therefore rebalance at discrete intervals or when Delta breaches a tolerance band — balancing <strong>hedging error (variance of P&amp;L)</strong> against <strong>transaction costs</strong>.
+            </div>
           </div>
         </details>
       </div>
@@ -197,12 +280,16 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Calculation</h4>
-            <p>Your position is short calls, so your delta is negative. Specifically:<br>
-            <code>-100 (calls) × 0.50 (delta) = -50</code> total delta.</p>
-            
-            <h4>The Hedge</h4>
-            <p>To hedge a negative 50 delta, you need to add a positive 50 delta to your portfolio. Since 1 share of stock always has exactly 1 delta (it moves 1-for-1 with itself), you simply <strong>buy 50 shares</strong> of Apple stock.</p>
+            <h4>Step-by-Step Hedge</h4>
+            <div class="formula-box">
+              Position Delta = −100 calls × (+0.50) = −50 shares equivalent<br>
+              Required Hedge = <strong>Buy 50 shares</strong> of Apple (Delta = +50) &rArr; Net &Delta; = 0
+            </div>
+            <div class="pro-tip-box">
+              <strong>Standard US Listed Option Contract Multiplier Trap:</strong><br>
+              Always clarify in an interview: <em>"Assuming 1 call = 1 share, I buy 50 shares. If these are standard US listed equity option contracts (where 1 contract = 100 shares), then 100 contracts cover 10,000 shares, so I buy <strong>5,000 shares</strong>."</em><br>
+              Also note the dynamic follow-up: because you are <strong>Short Gamma</strong>, if Apple rallies your call delta rises (say to 0.60), so you must <strong>buy more shares high</strong>; if Apple falls (delta drops to 0.40), you must <strong>sell shares low</strong> — locking in negative gamma losses!
+            </div>
           </div>
         </details>
       </div>
@@ -217,13 +304,15 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Calculation</h4>
-            <p>Because gamma is flat (zero), the delta does not change as the underlying moves. The price of the underlying increased by <strong>2 units</strong> (from 125 to 127).</p>
-            <ul>
-              <li>Change in Option Price = Change in Spot × Delta</li>
-              <li>Change in Option Price = 2 × 0.4 = <strong>+0.8</strong></li>
-            </ul>
-            <p>The new premium is the old premium plus the change: <code>8 + 0.8 = 8.8</code>.</p>
+            <h4>Taylor Expansion (First-Order)</h4>
+            <p>Using the Delta-Gamma approximation with <code>dS = 127 − 125 = +2</code> and <code>&Gamma; = 0</code> (flat):</p>
+            <div class="formula-box">
+              &Delta;V &approx; &Delta;&middot;dS + &frac12;&Gamma;&middot;(dS)<sup>2</sup> = (0.4 × 2) + 0 = +0.80<br>
+              New Premium = 8 + 0.80 = <strong>8.80</strong>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Sanity Check &amp; Follow-Up:</strong> In reality, a long OTM call (<i>S = 125, K = 140</i>) has <strong>positive Gamma (&Gamma; &gt; 0)</strong>, so as spot rises from 125 to 127, its delta increases above 0.40 and the true new premium would be <em>strictly slightly higher than 8.80</em>.
+            </div>
           </div>
         </details>
       </div>
@@ -238,9 +327,25 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The "Anchor" Point</h4>
-            <p>The delta of an At-The-Money (ATM) call is anchored near <strong>0.5</strong>. As time to maturity decreases, the ATM delta does not move away from this anchor. It stays roughly at 0.5.</p>
-            <p><em>Note:</em> What <em>does</em> change is the slope of the curve around the ATM point. As maturity approaches, the transition from 0 (OTM) to 1 (ITM) becomes much steeper, eventually becoming a vertical step function at expiration. But the midpoint (ATM) stays anchored at ~0.5.</p>
+            <h4>It Decreases Slightly Toward 0.50 (Charm Effect)</h4>
+            <p>For a spot-ATM Call (<i>S = K</i>), remember from Black-Scholes that:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>d</i><sub>1</sub> =
+                <span class="frac"><span class="frac-num">(<i>r</i> − <i>q</i> + &frac12;&sigma;<sup>2</sup>)&radic;<i>T</i></span><span class="frac-den">&sigma;</span></span>
+                &nbsp;&rArr;&nbsp; As <i>T</i> &rarr; 0, &nbsp; <i>d</i><sub>1</sub> &rarr; 0<sup>+</sup> &nbsp;&rArr;&nbsp; &Delta; = <i>N</i>(<i>d</i><sub>1</sub>) &darr; 0.50
+              </div>
+            </div>
+            <ul>
+              <li><strong>Long-dated ATM Call:</strong> Delta starts noticeably <em>above</em> 0.50 (e.g., ~0.58–0.62) due to positive drift <i>r − q</i> and lognormal right-skew (<i>+&frac12;&sigma;<sup>2</sup></i>).</li>
+              <li><strong>As <i>T &rarr; 0</i>:</strong> That drift/skew term shrinks proportionally to <i>&radic;T</i>, so the ATM Call delta <strong>drifts downward toward 0.50</strong> (while the S-curve around <i>K</i> steepens into a vertical step function).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Compare ITM vs. OTM as <i>T &rarr; 0</i> (Charm):</strong><br>
+              • <strong>ITM Call:</strong> Delta drifts <strong>up toward 1.0</strong> (near certainty of exercise).<br>
+              • <strong>OTM Call:</strong> Delta drifts <strong>down toward 0.0</strong> (near certainty of expiring worthless).<br>
+              • <strong>Spot-ATM Call:</strong> Delta drifts slightly <strong>down toward 0.50</strong> (assuming <i>r − q + &frac12;&sigma;<sup>2</sup> &gt; 0</i>).
+            </div>
           </div>
         </details>
       </div>
@@ -255,12 +360,23 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Decreasing Delta</h4>
-            <p>The delta of an ITM call will <strong>decrease</strong> (move away from 1 and closer to 0.5) if implied volatility increases.</p>
+            <h4>It Decreases Toward 0.50 (Vanna Effect)</h4>
+            <p>The delta of an In-The-Money (ITM) Call <strong>decreases</strong> (moves away from 1.0 and closer to 0.50) when implied volatility increases.</p>
             
-            <h4>Why?</h4>
-            <p>Higher volatility means wider price swings. If an option is currently deeply ITM (delta near 1, very high probability of expiring ITM), an increase in volatility means there is now a higher chance that a massive swing could push the underlying spot price all the way down, causing the option to expire OTM. Because the probability of expiring ITM is now less "certain", the delta drops towards 0.5.</p>
-            <p><em>(Conversely, for an OTM option, higher volatility increases the chance it might swing into the money, so its delta increases towards 0.5. In short: high vol pulls all deltas towards 0.5).</em></p>
+            <h4>Economic &amp; Mathematical Intuition</h4>
+            <ul>
+              <li><strong>Economic Intuition:</strong> Higher volatility widens the distribution of future spot prices. An ITM call that previously looked "safe" to finish in-the-money now faces a higher probability of a large downward swing pushing it OTM — reducing its certainty (Delta drops toward 0.50).</li>
+              <li><strong>General Rule of Thumb:</strong> Increasing volatility pulls <strong>both ITM and OTM deltas toward 0.50</strong> (flattening the S-curve):
+                <ul>
+                  <li><strong>ITM Call:</strong> &Delta; decreases (1 &rarr; 0.50) &rArr; <strong>Negative Vanna</strong> (&part;&Delta;/&part;&sigma; &lt; 0).</li>
+                  <li><strong>OTM Call:</strong> &Delta; increases (0 &rarr; 0.50) &rArr; <strong>Positive Vanna</strong> (&part;&Delta;/&part;&sigma; &gt; 0).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <div class="pro-tip-box">
+              <strong>Subtle Quant Edge Case:</strong> At exact ATM (<i>S = K</i>) with <i>r = q = 0</i>, <code>d<sub>1</sub> = &frac12;&sigma;&radic;T</code> — so if &sigma; increases to extreme levels, ATM Call Delta actually rises <em>above</em> 0.50 toward 1.0 (because lognormal skewness pushes the stock's conditional expectation up). For any meaningfully ITM call (<i>d<sub>2</sub> &gt; 0</i>), however, <code>Vanna = −n(d<sub>1</sub>)d<sub>2</sub>/&sigma; &lt; 0</code>, so Delta strictly falls!
+            </div>
           </div>
         </details>
       </div>
@@ -280,11 +396,24 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Definition</h4>
-            <p>Gamma (Γ) measures the rate of change of an option's Delta with respect to a $1 change in the underlying asset's price. Mathematically, it is the second partial derivative of the option's price with respect to the spot price: <code>Γ = ∂²V / ∂S² = ∂Δ / ∂S</code>. It represents the <strong>convexity</strong> of the option's value relative to the underlying.</p>
+            <h4>Definition &amp; Black-Scholes Formula</h4>
+            <p><strong>Gamma (&Gamma;)</strong> measures the rate of change of an option's Delta for a $1 move in the underlying spot price — i.e., the <strong>convexity (curvature)</strong> of the option's value with respect to spot.</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                &Gamma; =
+                <span class="frac"><span class="frac-num">&part;<sup>2</sup><i>V</i></span><span class="frac-den">&part;<i>S</i><sup>2</sup></span></span>
+                =
+                <span class="frac"><span class="frac-num">&part;&Delta;</span><span class="frac-den">&part;<i>S</i></span></span>
+                =
+                <span class="frac"><span class="frac-num"><i>e</i><sup>−<i>qT</i></sup> &middot; <i>n</i>(<i>d</i><sub>1</sub>)</span><span class="frac-den"><i>S</i> &middot; &sigma;&radic;<i>T</i></span></span>
+              </div>
+            </div>
             
-            <h4>Sign of Gamma</h4>
-            <p>Gamma is always <strong>positive</strong> for any long option position (whether it is a Long Call or a Long Put). Being long an option means you benefit from large moves in the underlying asset, which is what positive gamma represents.</p>
+            <h4>Sign &amp; Call vs. Put Identity</h4>
+            <ul>
+              <li><strong>Always Positive for Long Vanilla Options:</strong> Both a <strong>Long Call</strong> and a <strong>Long Put</strong> have <strong>strictly positive Gamma (&Gamma; &gt; 0)</strong>; short options have negative Gamma (&Gamma; &lt; 0).</li>
+              <li><strong>Exact Equality:</strong> For a European Call and Put with the same strike <i>K</i> and maturity <i>T</i>, <strong>&Gamma;<sub>Call</sub> = &Gamma;<sub>Put</sub></strong> identically! (Proof: differentiate Put-Call Parity <code>C − P = S·e<sup>−qT</sup> − K·e<sup>−rT</sup></code> twice with respect to <i>S</i> &rArr; <code>&Gamma;<sub>C</sub> − &Gamma;<sub>P</sub> = 0</code>.)</li>
+            </ul>
           </div>
         </details>
       </div>
@@ -299,9 +428,15 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Maximum at ATM</h4>
-            <p>Gamma represents how fast the delta is changing. Delta changes the most aggressively exactly when the option transitions from being Out-of-the-Money to In-the-Money (the ATM point). Think of the delta S-curve: it is steepest right in the middle.</p>
-            <p>Economically, ATM options have the highest uncertainty regarding whether they will expire worthless or with intrinsic value. A small move in the spot price drastically shifts that probability, resulting in the highest convexity (gamma).</p>
+            <h4>Peak Convexity at the Kink (ATM)</h4>
+            <p>Gamma measures how fast Delta changes — graphically, it is the <strong>slope of the Delta S-curve</strong> (and the curvature of the option's price curve):</p>
+            <ul>
+              <li><strong>Deep OTM / Deep ITM:</strong> The payoff is nearly flat (Delta &approx; 0) or nearly linear like the stock (Delta &approx; 1). Small spot moves barely change the probability of exercise, so curvature (&Gamma;) is near zero.</li>
+              <li><strong>At-The-Money (ATM):</strong> The option sits directly over the <strong>kink</strong> of <code>max(0, S<sub>T</sub> − K)</code>. Uncertainty about expiring ITM vs. OTM is maximized, so the Delta S-curve is steepest right at <i>S &approx; K</i> — meaning Gamma reaches its global maximum.</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Formula Check:</strong> In <code>&Gamma; = n(d<sub>1</sub>) / (S&sigma;&radic;T)</code>, the standard normal PDF <i>n</i>(<i>d</i><sub>1</sub>) peaks at <i>d</i><sub>1</sub> = 0 (ATM), confirming why Gamma is maximized right around the strike!
+            </div>
           </div>
         </details>
       </div>
@@ -316,12 +451,17 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Gamma vs Maturity</h4>
-            <p>Gamma looks like a bell curve centered at the strike price (ATM). As maturity approaches, this bell curve becomes taller and narrower. Exactly at maturity, it collapses into a spike (a Dirac delta function) at the strike, because the delta shifts instantly from 0 to 1.</p>
+            <h4>Gamma vs. Spot &amp; Maturity (Pin Risk)</h4>
+            <p>Gamma forms a bell curve centered at strike <i>K</i> (ATM). Because <code>&Gamma;<sub>ATM</sub> &prop; 1 / (&sigma;&radic;T)</code>, as maturity <i>T</i> shrinks:</p>
+            <ul>
+              <li><strong>ATM Gamma explodes</strong> toward <strong>+&infin;</strong> (the peak gets dramatically taller and narrower).</li>
+              <li><strong>OTM / ITM Gamma collapses</strong> toward <strong>0</strong> (less time left for spot to cross the strike).</li>
+              <li>At exact expiry (<i>T &rarr; 0</i>), Gamma converges to a <strong>Dirac delta spike</strong> at <i>S = K</i>.</li>
+            </ul>
             
             <div class="chart-grid">
               <div class="chart-card">
-                <div class="chart-title" style="color: #A78BFA;">Gamma vs Spot Price (Maturity Effect)</div>
+                <div class="chart-title">Gamma vs. Spot Price (Maturity Effect)</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="185" x2="280" y2="185" stroke="#64748B" stroke-width="1.5"/>
@@ -354,6 +494,11 @@
                 </svg>
               </div>
             </div>
+
+            <div class="pro-tip-box">
+              <strong>Gamma vs. Vega Maturity Contrast (Interview Favorite):</strong><br>
+              Notice the exact opposite behavior with maturity <i>T</i>: <strong>short-dated ATM options have the highest Gamma</strong> (<code>&Gamma; &prop; 1/&radic;T</code>), whereas <strong>long-dated ATM options have the highest Vega</strong> (<code>&nu; &prop; &radic;T</code>).
+            </div>
           </div>
         </details>
       </div>
@@ -368,14 +513,20 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Long Gamma</h4>
-            <p>If you expect a massive directional move (volatility breakout) but don't know which direction, you want to be <strong>Long Gamma</strong> while remaining Delta Neutral. Being long gamma means your delta becomes positive as the market rallies (getting you long), and negative as the market crashes (getting you short). You make money dynamically as long as the move is large enough.</p>
+            <h4>Position: Long Gamma (+&Gamma;) &amp; Delta Neutral (&Delta; = 0)</h4>
+            <p>When you expect a large realized move without knowing the direction, you want to be <strong>Long Gamma</strong>. Because <code>P&amp;L &approx; &frac12;&Gamma;(dS)<sup>2</sup> + &Theta;&middot;dt</code>, a large move in <em>either</em> direction creates a positive quadratic gain <code>(dS)<sup>2</sup> &gt; 0</code> — automatically turning you long as the market rallies and short as it falls.</p>
             
-            <h4>Strategies</h4>
+            <h4>Strategies That Reproduce This</h4>
             <ul>
-              <li><strong>Long Straddle:</strong> Buy a Call and Buy a Put at the same ATM strike. (High cost, highest gamma).</li>
-              <li><strong>Long Strangle:</strong> Buy an OTM Call and Buy an OTM Put. (Cheaper, but requires an even larger move to become profitable).</li>
+              <li><strong>Long ATM Straddle:</strong> Buy ATM Call + Buy ATM Put (same strike <i>K</i>). Maximum Gamma per notional, highest upfront premium / Theta cost.</li>
+              <li><strong>Long OTM Strangle:</strong> Buy OTM Call + Buy OTM Put. Lower upfront cost and Theta bleed, but requires a larger move before Gamma kicks in.</li>
+              <li><strong>Short Butterfly / Short Iron Condor:</strong> Sell 2 ATM options, buy 2 wings — wait: <em>selling</em> the butterfly gives positive Gamma right around ATM while capping tail exposure!</li>
+              <li><strong>Delta-Hedged Single Option:</strong> Buy a Call (or Put) and hedge its initial Delta with shares/futures.</li>
             </ul>
+
+            <div class="pro-tip-box">
+              <strong>Maturity Choice:</strong> If you expect the big move <em>soon</em> (e.g., earnings, FOMC, CPI), use a <strong>short-dated</strong> straddle to maximize Gamma per dollar of Vega/notional — just remember you must realize enough movement to outpace the steep daily Theta decay!
+            </div>
           </div>
         </details>
       </div>
@@ -390,17 +541,26 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Evolution of Delta</h4>
-            <p>Gamma is the change in Delta. Assuming Gamma is quoted in cash terms per 1% move:<br>
-            <code>New Delta = Old Delta + (Gamma × Move)</code><br>
-            <code>New Delta = 300M + (100M × 5) = 800M€</code></p>
+            <h4>Desk Convention: Cash Delta &amp; 1% Cash Gamma</h4>
+            <p>On an equity/FX trading desk, a position quoted as <strong>Delta = 300M€</strong> means you hold 300M€ of underlying cash-equivalent exposure (so a +1% move makes 3M€), and <strong>Gamma = 100M€</strong> (1% Cash Gamma) means your Cash Delta increases by 100M€ for every +1% move in spot.</p>
+
+            <h4>1. Evolution of Cash Delta</h4>
+            <div class="formula-box">
+              &Delta;<sub>new</sub> = &Delta;<sub>old</sub> + (&Gamma;<sub>1%</sub> × move in %) = 300M€ + (100M€ × 5) = <strong>800M€</strong>
+            </div>
             
-            <h4>Evolution of P&amp;L (Taylor Expansion)</h4>
-            <p>Your total P&amp;L comes from both the linear Delta component and the convex Gamma component (which is squared):<br>
-            <code>P&amp;L ≈ (Delta × Move) + 0.5 × Gamma × (Move)²</code><br>
-            <em>*Assuming the move is expressed as units of 1% (so move = 5).</em><br>
-            <code>P&amp;L ≈ (300M × 5) + 0.5 × 100M × (5)²</code><br>
-            <code>P&amp;L ≈ 1,500M + 1,250M = +2.75 Billion €</code></p>
+            <h4>2. Evolution of P&amp;L (Delta-Gamma Taylor Expansion)</h4>
+            <p>Notice the critical <strong>1% scaling factor</strong> (since a 5% move is <code>0.05</code>, not <code>5</code>!):</p>
+            <div class="formula-box">
+              Delta P&amp;L = 300M€ × 5% = <strong>+15.0M€</strong><br>
+              Gamma P&amp;L = &frac12; × (Change in &Delta;) × (% Move) = &frac12; × (500M€) × 5% = <strong>+12.5M€</strong><br>
+              Total P&amp;L &approx; 15.0M€ + 12.5M€ = <strong>+27.5M€</strong>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Sanity Check (Average Delta Trick):</strong><br>
+              Your Cash Delta started at 300M€ and ended at 800M€, so your <strong>average Delta</strong> over the +5% rally was <code>(300M + 800M) / 2 = 550M€</code>. Multiply <code>550M€ × 5% = 27.5M€</code>! This mental-math check instantly prevents the classic 100× decimal mistake (saying 2.75B€ instead of 27.5M€).
+            </div>
           </div>
         </details>
       </div>
@@ -415,11 +575,16 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Short Gamma: High Frequency</h4>
-            <p>When you are short gamma, you lose money on large moves. You are "bleeding" convexity. Therefore, you must hedge <strong>as frequently as possible (continuously)</strong> to lock in small losses before they compound into massive ones.</p>
+            <h4>Short Gamma: Hedge Frequently (Tight Bands)</h4>
+            <p>When you are <strong>short Gamma</strong>, convexity works <em>against</em> you — losses accelerate quadratically as spot moves away from your hedge point. You hedge <strong>frequently</strong> (tight delta-tolerance bands) to cut off tail losses before they snowball, accepting small, controlled hedging friction in exchange for keeping your Theta income intact.</p>
             
-            <h4>Long Gamma: Low Frequency</h4>
-            <p>When you are long gamma, you make money on large moves. You are gaining convexity. You want to let the profits "run" as the market moves away from your strike, so you hedge <strong>less frequently</strong> (e.g., at the end of the day or only after a large threshold is breached) before resetting your delta to zero.</p>
+            <h4>Long Gamma: Hedge Less Frequently (Wider Bands — Unless Choppy!)</h4>
+            <p>When you are <strong>long Gamma</strong>, convexity works <em>for</em> you — as the market trends, your Delta naturally moves in the winning direction. You hedge <strong>less frequently</strong> (wider bands) so you don't pay unnecessary bid-ask spreads and can let directional moves accumulate before locking in the profit ("gamma scalping").</p>
+
+            <div class="pro-tip-box">
+              <strong>Market Regime Nuance (How to Impress a Trader):</strong><br>
+              The optimal frequency for a <strong>Long Gamma</strong> trader also depends on <em>market microstructure</em>: in a <strong>trending</strong> market, hedge less often (let the convex P&amp;L run); in a <strong>mean-reverting / choppy</strong> market, you actually want to scalp swings before spot reverts back to your strike — otherwise you pay Theta all day and end up with zero realized P&amp;L!
+            </div>
           </div>
         </details>
       </div>
@@ -434,11 +599,27 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The Black-Scholes PDE</h4>
-            <p>Gamma and Theta are mathematically tied together via the Black-Scholes PDE. For a delta-neutral portfolio (<code>Δ = 0</code>), the equation simplifies to:</p>
-            <p style="text-align: center; font-size: 1.1rem;"><code>Θ + ½ σ² S² Γ = rV</code></p>
-            <p>Assuming interest rates (r) are zero or negligible, <code>Θ ≈ -½ σ² S² Γ</code>. Because variance (σ²) and price squared (S²) are always strictly positive, <strong>Theta and Gamma must always have opposite signs</strong>.</p>
-            <p>You either pay Theta (time decay) to hold Gamma (long options), or you collect Theta by taking on Gamma risk (short options). You cannot neutralize both simultaneously without flattening your entire position.</p>
+            <h4>The Black-Scholes PDE Link</h4>
+            <p>For any delta-neutral portfolio (<code>&Delta; = 0</code>), the Black-Scholes Partial Differential Equation directly links Theta and Gamma:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                &Theta; + &frac12;&sigma;<sup>2</sup><i>S</i><sup>2</sup>&Gamma; = <i>rV</i>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                <span class="formula-note">(if <i>r</i> &approx; 0)</span>
+                &Theta; &approx; −&frac12;&sigma;<sup>2</sup><i>S</i><sup>2</sup>&Gamma;
+              </div>
+            </div>
+            <p>Because <code>&frac12;&sigma;<sup>2</sup><i>S</i><sup>2</sup> &gt; 0</code> strictly, <strong>Theta and Gamma are exact mirror images with opposite signs</strong>:</p>
+            <ul>
+              <li><strong>Long Gamma (&Gamma; &gt; 0) &rArr; Negative Theta (&Theta; &lt; 0):</strong> You pay time decay as the "rent" for owning convexity.</li>
+              <li><strong>Short Gamma (&Gamma; &lt; 0) &rArr; Positive Theta (&Theta; &gt; 0):</strong> You earn time decay as compensation for bearing convexity risk.</li>
+            </ul>
+            <p>Therefore, setting <code>&Gamma; = 0</code> automatically forces <code>&Theta; = 0</code> (assuming <i>r = 0</i> and flat vol) — you cannot hold an active single-vol Gamma position without paying/receiving the corresponding Theta.</p>
+
+            <div class="pro-tip-box">
+              <strong>Quant Caveat (Calendar Spreads &amp; Term Structure):</strong><br>
+              Strictly speaking, <code>&Theta; = −&frac12;&sigma;<sup>2</sup>S<sup>2</sup>&Gamma;</code> holds only when all options in the portfolio share the <strong>same implied volatility &sigma;</strong>! If you trade a <strong>Calendar Spread</strong> across two maturities with <em>different</em> implied vols (&sigma;<sub>1</sub> &ne; &sigma;<sub>2</sub>), you can briefly have <code>&Gamma; = 0</code> with non-zero &Theta; (driven by the vol term-structure spread <code>&sigma;<sub>1</sub><sup>2</sup> − &sigma;<sub>2</sub><sup>2</sup></code>).
+            </div>
           </div>
         </details>
       </div>
@@ -453,9 +634,13 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>It Flattens Out</h4>
-            <p>When implied volatility increases, the gamma bell curve <strong>flattens and widens</strong>. The peak at ATM decreases, but the "wings" (deep ITM and OTM) slightly increase.</p>
-            <p><em>Why?</em> Higher volatility spreads the probability distribution over a much wider range of strikes. Because the stock is now expected to swing wildly, the delta transitions from 0 to 1 much more gradually over a wider price range, meaning the rate of change of delta (Gamma) is lower near the strike but non-zero further away.</p>
+            <h4>The Bell Curve Flattens and Widens</h4>
+            <p>Look directly at the Black-Scholes Gamma formula <code>&Gamma; = n(d<sub>1</sub>) / (S&sigma;&radic;T)</code>:</p>
+            <ul>
+              <li><strong>At-The-Money (ATM):</strong> Since &sigma; sits in the denominator, higher implied volatility <strong>decreases ATM Gamma</strong> (the peak drops).</li>
+              <li><strong>In the Wings (OTM / ITM):</strong> Higher volatility increases the probability of spot reaching far strikes, so <strong>wing Gamma increases</strong> (the tails widen).</li>
+            </ul>
+            <p><em>Intuition:</em> Higher implied volatility has the exact same visual effect on Gamma as <strong>longer maturity</strong> (since both enter through total volatility <code>&sigma;&radic;T</code>) — it flattens the Delta S-curve and spreads Gamma out over a wider range of strikes.</p>
           </div>
         </details>
       </div>
@@ -470,12 +655,17 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Two Peaks (One Positive, One Negative)</h4>
-            <p>A Call Spread involves going Long a Call at strike K₁ and Short a Call at strike K₂. Because long calls have positive gamma and short calls have negative gamma, the overall gamma profile has <strong>two peaks</strong>.</p>
+            <h4>Sign-Flipping Gamma (Positive Around K<sub>1</sub>, Negative Around K<sub>2</sub>)</h4>
+            <p>A Bull Call Spread is <strong>Long Call(K<sub>1</sub>) + Short Call(K<sub>2</sub>)</strong> with <i>K<sub>1</sub> &lt; K<sub>2</sub></i>. Unlike a single long call (whose Gamma is strictly positive everywhere), a Call Spread's Gamma <strong>changes sign</strong> across strikes:</p>
+            <ul>
+              <li><strong>Near <i>K<sub>1</sub></i> (Long strike):</strong> Dominated by the long call &rArr; <strong>Positive Gamma (+&Gamma;)</strong>.</li>
+              <li><strong>Halfway between <i>K<sub>1</sub></i> and <i>K<sub>2</sub></i>:</strong> Long Gamma and Short Gamma cancel &rArr; <strong>Zero Gamma (&Gamma; = 0)</strong>, which is where the spread's Delta hits its maximum.</li>
+              <li><strong>Near <i>K<sub>2</sub></i> (Short strike):</strong> Dominated by the short call &rArr; <strong>Negative Gamma (−&Gamma;)</strong>.</li>
+            </ul>
             
             <div class="chart-grid">
               <div class="chart-card">
-                <div class="chart-title" style="color: #60A5FA;">Call Spread Gamma vs Spot</div>
+                <div class="chart-title">Call Spread Gamma vs. Spot</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
@@ -499,7 +689,9 @@
               </div>
             </div>
             
-            <p>Unlike a single call (which always has positive gamma everywhere), the call spread's gamma flips from positive to negative depending on where the spot price is relative to the two strikes.</p>
+            <div class="pro-tip-box">
+              <strong>Same Pattern for Vega &amp; Theta:</strong> Because a Bull Call Spread is long <i>K<sub>1</sub></i> and short <i>K<sub>2</sub></i>, its <strong>Vega</strong> follows the exact same sign-flipping curve (+&nu; near <i>K<sub>1</sub></i>, 0 at midpoint, −&nu; near <i>K<sub>2</sub></i>), and its <strong>Theta</strong> is the exact opposite (−&Theta; near <i>K<sub>1</sub></i>, +&Theta; near <i>K<sub>2</sub></i>)!
+            </div>
           </div>
         </details>
       </div>
@@ -519,14 +711,26 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Definition</h4>
-            <p>Vega measures the sensitivity of an option's price to a 1% change in implied volatility. Mathematically, it is the first derivative of the option price with respect to volatility: <code>ν = ∂V / ∂σ</code>.</p>
+            <h4>Definition &amp; Black-Scholes Formula</h4>
+            <p><strong>Vega (&nu;)</strong> measures the sensitivity of an option's price to a <strong>1-percentage-point (+1% = +0.01)</strong> increase in implied volatility (&sigma;).</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                &nu; =
+                <span class="frac"><span class="frac-num">&part;<i>V</i></span><span class="frac-den">&part;&sigma;</span></span>
+                = <i>S</i> &middot; <i>e</i><sup>−<i>qT</i></sup> &middot; <i>n</i>(<i>d</i><sub>1</sub>) &middot; &radic;<i>T</i>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                ATM Approx: &nu;<sub>ATM</sub> &approx; 0.4 &middot; <i>S</i> &middot; &radic;<i>T</i>
+              </div>
+            </div>
             
-            <h4>Not a Greek Letter!</h4>
-            <p><strong>Vega is not a real Greek letter!</strong> The actual Greek letter is <em>Nu</em> (ν). However, traders wanted a term that sounded similar to Delta, Gamma, and Theta, so "Vega" became the industry standard. Sometimes you'll see it called Kappa.</p>
+            <h4>Is "Vega" a Greek Letter?</h4>
+            <p><strong>No!</strong> Vega is a star (in the Lyra constellation), not a Greek letter — the symbol typically used is the Greek letter <em>Nu</em> (&nu;) or sometimes <em>Kappa</em> (&kappa;).</p>
             
-            <h4>Sign</h4>
-            <p>If you are <strong>long</strong> an option (Call or Put), your Vega is always <strong>positive</strong>. Higher volatility increases the probability of the option finishing deep ITM, making it more valuable.</p>
+            <h4>Sign &amp; Call vs. Put Identity</h4>
+            <ul>
+              <li><strong>Long Vanilla Option (Call or Put):</strong> Vega is always <strong>strictly positive (&nu; &gt; 0)</strong> because higher volatility increases the asymmetric upside of optionality while losses stay floored at 0.</li>
+              <li><strong>Exact Equality:</strong> By Put-Call Parity (differentiating <code>C − P = S·e<sup>−qT</sup> − K·e<sup>−rT</sup></code> with respect to &sigma;), <strong>&nu;<sub>Call</sub> = &nu;<sub>Put</sub></strong> identically for the same strike and maturity!</li>
+            </ul>
           </div>
         </details>
       </div>
@@ -541,9 +745,43 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Higher for Long Maturity</h4>
-            <p>Vega is much larger for <strong>longer maturity</strong> options.</p>
-            <p><em>Why?</em> Because volatility is scaled by the square root of time (<code>σ√T</code>). A 1% increase in volatility matters a lot more when there are 10 years left for the stock to swing wildly, compared to if there is only 1 day left before expiration.</p>
+            <h4>Higher for Long Maturity Options (&nu; &prop; &radic;<i>T</i>)</h4>
+            <p>Vega is <strong>strictly higher for longer-maturity options</strong>. From the Black-Scholes formula <code>&nu; = S · n(d<sub>1</sub>) · &radic;T</code> (and the ATM rule of thumb <code>C<sub>ATM</sub> &approx; 0.4 · S · &sigma; · &radic;T</code>), Vega grows proportionally to <strong>&radic;<i>T</i></strong>.</p>
+            <p><em>Economic intuition:</em> A +1% jump in implied volatility applies to every remaining day until expiry. Over 2 years, a 1% vol move drastically widens the terminal price distribution; with 2 days left, there is almost no time for volatility to compound.</p>
+
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Vega vs. Spot Price (Maturity Effect)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="170" x2="280" y2="170" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="175" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,167 287,170 280,173" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <text x="266" y="187" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">Vega</text>
+                  <text x="34" y="174" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <!-- Strike K -->
+                  <line x1="155" y1="167" x2="155" y2="173" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="142" y="187" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">K (ATM)</text>
+                  <line x1="155" y1="170" x2="155" y2="25" stroke="#475569" stroke-width="1" stroke-dasharray="2,4"/>
+                  <!-- Long T (Tall & Wide) -->
+                  <path d="M 55 162 C 95 155, 118 35, 155 35 C 192 35, 215 155, 272 162" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Short T (Low & Narrow) -->
+                  <path d="M 55 169 C 115 169, 132 108, 155 108 C 178 108, 195 169, 272 169" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>
+                  <!-- Legend -->
+                  <line x1="200" y1="28" x2="218" y2="28" stroke="#60A5FA" stroke-width="2.5"/>
+                  <text x="223" y="31" fill="#CBD5E1" font-size="9" font-family="sans-serif">Long T</text>
+                  <line x1="200" y1="43" x2="218" y2="43" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4,2"/>
+                  <text x="223" y="46" fill="#CBD5E1" font-size="9" font-family="sans-serif">Short T</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Real-World Desk Nuance (Weighted Vega):</strong><br>
+              Even though a 2-year option has much higher raw Vega than a 1-month option, <strong>short-term implied volatility moves much more violently</strong> than long-term implied volatility (roughly scaling as <code>1/&radic;T</code>). Desks therefore track <strong>Weighted Vega</strong> (often scaled by <code>1/&radic;T</code>) to compare vol risk fairly across maturities!
+            </div>
           </div>
         </details>
       </div>
@@ -558,8 +796,12 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>At-The-Money (ATM)</h4>
-            <p>Vega is highest exactly <strong>At-The-Money (ATM)</strong>. This is because ATM options consist entirely of extrinsic (time/volatility) value and have the highest uncertainty about whether they will expire ITM or OTM. Therefore, they are the most sensitive to changes in implied volatility.</p>
+            <h4>At-The-Money (Specifically ATM-Forward)</h4>
+            <p>Vega peaks right around <strong>At-The-Money (ATM)</strong> because ATM options consist almost purely of <strong>extrinsic (time/volatility) value</strong> and carry the highest uncertainty about finishing ITM vs. OTM.</p>
+            <p>Mathematically, in <code>&nu; = S · e<sup>−qT</sup> · n(d<sub>1</sub>) · &radic;T</code>, the normal density <i>n</i>(<i>d</i><sub>1</sub>) is maximized at <code>d<sub>1</sub> = 0</code> (i.e., <code>K = F · e<sup>+½σ²T</sup></code>, slightly above the forward price).</p>
+            <div class="pro-tip-box">
+              <strong>Remember:</strong> Both <strong>Gamma</strong> and <strong>Vega</strong> peak at ATM — the key difference is maturity: Gamma peaks for <strong>short-dated ATM</strong> options, while Vega peaks for <strong>long-dated ATM</strong> options.
+            </div>
           </div>
         </details>
       </div>
@@ -575,11 +817,14 @@
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
             <h4>Calculation</h4>
-            <p>Vega is traditionally quoted as the P&amp;L change for a <strong>1-point (1%)</strong> move in implied volatility.</p>
-            <ul>
-              <li>Change in P&amp;L = Vega × Change in Volatility (in points)</li>
-              <li>Change in P&amp;L = 500,000 × 3 = <strong>+1,500,000</strong></li>
-            </ul>
+            <p>On a trading desk, Vega is quoted as the P&amp;L change for a <strong>+1 volatility point (+1% absolute)</strong> move in implied volatility (e.g., from 20% to 21%).</p>
+            <div class="formula-box">
+              P&amp;L &approx; &nu; × &Delta;&sigma;<sub>pts</sub> = 500,000 × (+3) = <strong>+1,500,000</strong>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Clarification Trap (Absolute vs. Relative Vol Move):</strong><br>
+              Always verify in an interview: <em>"Assuming volatility moved +3 vol points (e.g. 20% &rarr; 23%), P&amp;L is +1.5M. If it was a +3% <strong>relative</strong> move on 20% vol (i.e., +0.60 vol points to 20.6%), P&amp;L would be 500K × 0.6 = +300K."</em> Also note that for a large vol jump, second-order <strong>Volga (&frac12;·Volga·&Delta;&sigma;<sup>2</sup>)</strong> adds a small convexity adjustment for OTM options.
+            </div>
           </div>
         </details>
       </div>
@@ -594,9 +839,9 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Vega Approaches Zero</h4>
-            <p>Technically, yes, it is infinitesimally positive. But practically, you are <strong>Vega Neutral</strong> (Vega ≈ 0).</p>
-            <p>A deep ITM option acts almost exactly like the underlying stock itself (Delta ≈ 1). It consists almost entirely of intrinsic value, with virtually zero extrinsic (time/volatility) value. Therefore, changes in implied volatility will not affect its price in any meaningful way.</p>
+            <h4>Technically Positive, Practically Zero (&nu; &approx; 0)</h4>
+            <p>Mathematically, <code>&nu; = S · n(d<sub>1</sub>) · &radic;T &gt; 0</code> strictly for any finite spot and <i>T &gt; 0</i>. However, for a deep ITM call, <i>d<sub>1</sub></i> is very large, so <code>n(d<sub>1</sub>) &rarr; 0</code> and <strong>Vega collapses to ~0</strong>.</p>
+            <p><em>Intuition:</em> A deep ITM call behaves like a linear delta-one forward on the stock (&Delta; &approx; 1) — its price is almost 100% intrinsic value with virtually zero optionality left, so implied volatility changes barely move its price.</p>
           </div>
         </details>
       </div>
@@ -611,8 +856,17 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Zero</h4>
-            <p>A swap is a <strong>linear</strong> instrument (its payoff profile is a straight line, not a curve). It does not have any optionality or convexity embedded in it. Therefore, it is completely immune to changes in implied volatility. The vega of a swap is exactly <strong>0</strong>.</p>
+            <h4>Zero for a Vanilla Swap</h4>
+            <p>A standard vanilla Interest Rate Swap (IRS) is a <strong>linear</strong> instrument — its payoff is a straight line with zero optionality and zero convexity. Its price depends only on the discount / forward yield curve, not on implied volatility. Therefore, <strong>Vega = 0</strong>.</p>
+
+            <div class="pro-tip-box">
+              <strong>Rates Desk Follow-Up (When DOES a Swap Have Vega?):</strong><br>
+              While a vanilla IRS has zero Vega, two common structured swaps <em>do</em> have non-zero Vega:
+              <ul>
+                <li><strong>CMS (Constant Maturity Swap):</strong> Pays a long-term swap rate (e.g., 10Y CMS) on a short-term schedule, creating a <strong>convexity adjustment</strong> that depends directly on swaption implied volatility!</li>
+                <li><strong>Cancellable / Bermudan Swap or Capped/Floored Swap:</strong> Contains an embedded swaption or cap/floor, giving it explicit Vega exposure.</li>
+              </ul>
+            </div>
           </div>
         </details>
       </div>
@@ -632,11 +886,48 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Definition</h4>
-            <p>Theta (Θ) measures the sensitivity of an option's price to the passage of time. It is the first derivative of the option price with respect to time: <code>Θ = ∂V / ∂t</code> (often called "time decay").</p>
+            <h4>Definition &amp; Square-Root Decay</h4>
+            <p><strong>Theta (&Theta;)</strong> measures the sensitivity of an option's price to the passage of time (time decay), typically quoted as dollar loss per calendar day:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                &Theta; =
+                <span class="frac"><span class="frac-num">&part;<i>V</i></span><span class="frac-den">&part;<i>t</i></span></span>
+                = −
+                <span class="frac"><span class="frac-num">&part;<i>V</i></span><span class="frac-den">&part;<i>T</i></span></span>
+                &nbsp;&nbsp;|&nbsp;&nbsp;
+                ATM Approx: <i>V</i><sub>ATM</sub> &prop; &radic;<i>T</i> &rArr; |&Theta;<sub>ATM</sub>| &prop;
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den">2&radic;<i>T</i></span></span>
+              </div>
+            </div>
             
-            <h4>Sign & Acceleration</h4>
-            <p>For a long call (or any long option), theta is <strong>negative</strong>. You lose money every day you hold the option, assuming nothing else changes. Theta increases in magnitude (the bleeding speeds up) as you approach maturity because the "extrinsic value" of an ATM option drops off a cliff in the final days. The remaining uncertainty collapses rapidly.</p>
+            <h4>Sign &amp; Why Decay Accelerates Near Expiry</h4>
+            <p>For a long Call (and almost all long options), Theta is <strong>negative (&Theta; &lt; 0)</strong> — each passing day erodes extrinsic value. Because ATM option value scales with <strong>&radic;<i>T</i></strong> rather than linearly with <i>T</i>, its time derivative scales with <strong>1 / &radic;<i>T</i></strong>: time decay starts slow when maturity is far away and <strong>accelerates sharply</strong> in the final weeks/days as expiry approaches.</p>
+
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">ATM Time Value Decay (&prop; &radic;T)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="50" y1="170" x2="275" y2="170" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="50" y1="175" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="275,167 282,170 275,173" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <text x="230" y="188" fill="#94A3B8" font-size="10" font-family="sans-serif">Time &rarr; Expiry</text>
+                  <text x="10" y="20" fill="#94A3B8" font-size="10" font-family="sans-serif">Value</text>
+                  <text x="255" y="162" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">T = 0</text>
+                  <!-- Concave sqrt(T) decay curve -->
+                  <path d="M 55 35 C 145 45, 225 75, 260 170" fill="none" stroke="#C8A24A" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Annotations -->
+                  <text x="72" y="68" fill="#94A3B8" font-size="9" font-family="sans-serif">Slow decay (small |&Theta;|)</text>
+                  <text x="152" y="138" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">Steep bleed (|&Theta;| &rarr; &infin;)</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Classic Interview Trap (Can a Long Option Have POSITIVE Theta?):</strong><br>
+              <strong>Yes!</strong> A <strong>deep ITM European Put</strong> (when interest rates <i>r &gt; 0</i> are high) has <strong>positive Theta (&Theta; &gt; 0)</strong>! Because it trades <em>below</em> intrinsic value (<code>P &approx; K·e<sup>−rT</sup> − S</code>), as time passes toward maturity the discounting shrinks, so the put's price actually <em>rises</em> every day toward <i>K − S</i>!
+            </div>
           </div>
         </details>
       </div>
@@ -651,8 +942,15 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>You Lost Money</h4>
-            <p>An ATM straddle consists of being <strong>Long</strong> a Call and <strong>Long</strong> a Put. Both legs of the trade are long options, meaning both legs have <strong>negative theta</strong>. You paid premium for both, and since a day passed with zero movement, the time value of both options decayed. Your total position lost money (theta bleed).</p>
+            <h4>You Lost Money (Double Theta Bleed)</h4>
+            <p>An ATM straddle is <strong>Long ATM Call + Long ATM Put</strong>. Both legs are long ATM options — the exact strike where extrinsic value and <strong>negative Theta</strong> are maximized. With zero spot move (<code>dS = 0</code>) and zero vol move (<code>d&sigma; = 0</code>), you collect zero Gamma/Vega P&amp;L and suffer the full daily Theta decay on <em>both</em> options:</p>
+            <div class="formula-box">
+              Daily P&amp;L = &Theta;<sub>Call</sub>&middot;dt + &Theta;<sub>Put</sub>&middot;dt &approx; −&frac12;&sigma;<sub>imp</sub><sup>2</sup><i>S</i><sup>2</sup>&Gamma;<sub>straddle</sub>&middot;dt &lt; 0
+            </div>
+            <div class="pro-tip-box">
+              <strong>Breakeven Daily Move (Quant Rule of Thumb):</strong><br>
+              To break even on a long ATM straddle over 1 day, the underlying must move by roughly the <strong>1-day implied standard deviation</strong>: <code>|&Delta;S / S| &ge; &sigma;<sub>imp</sub> / &radic;252 &approx; &sigma;<sub>imp</sub> / 16</code> (e.g., at 16% implied vol, the stock needs to move at least <strong>&plusmn;1%</strong> per day just to pay for your Theta!).
+            </div>
           </div>
         </details>
       </div>
@@ -667,12 +965,23 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Buying Low, Selling High</h4>
-            <p>When you are gamma positive (and delta hedging), the convexity works in your favor. As the stock rallies, your delta becomes positive, meaning you must <strong>sell</strong> stock to return to delta zero. As the stock crashes, your delta becomes negative, meaning you must <strong>buy</strong> stock to return to delta zero. You are continuously "buying low and selling high" without even predicting the market direction!</p>
-            <p>Traders prefer it because it allows them to harvest volatility and make directional-independent profits, provided the actual realized volatility of the stock outpaces the daily theta decay (which is the fixed cost of holding that positive gamma).</p>
+            <h4>1. Automatic "Buy Low, Sell High" (Gamma Scalping)</h4>
+            <p>When you are <strong>long Gamma (+&Gamma;)</strong> and delta-hedged, convexity works in your favor regardless of market direction:</p>
+            <ul>
+              <li>If spot <strong>rallies</strong>, your option Delta turns positive &rArr; you <strong>sell</strong> shares high to re-flatten Delta.</li>
+              <li>If spot <strong>falls</strong>, your option Delta turns negative &rArr; you <strong>buy</strong> shares low to re-flatten Delta.</li>
+            </ul>
+            <p>Combining the Gamma P&amp;L and Theta cost via the Black-Scholes PDE yields the fundamental <strong>Volatility Trading P&amp;L Equation</strong>:</p>
+            <div class="formula-box">
+              Daily Hedged P&amp;L &approx; &frac12;&Gamma;<i>S</i><sup>2</sup> &middot; (&sigma;<sub>realized</sub><sup>2</sup> − &sigma;<sub>implied</sub><sup>2</sup>) &middot; <i>dt</i>
+            </div>
+            <p>As long as <strong>realized volatility beats implied volatility</strong> (the vol you paid for in Theta), you make money purely from market movement.</p>
             
-            <h4>Tail Risk Asymmetry (Why prefer Gamma over Theta?)</h4>
-            <p>Traders strongly prefer to be Gamma positive (paying Theta) rather than Theta positive (receiving Theta) because of <strong>tail risk</strong>. If you are Gamma positive, your downside is strictly capped (you only lose your fixed daily theta bleed), but your upside is theoretically unlimited in the event of a market crash or massive rally. If you are Theta positive (short options), your upside is capped to the premium collected, but your downside is theoretically unlimited—a single "black swan" tail event can wipe out months of collected theta in a single day.</p>
+            <h4>2. Tail Risk Asymmetry (Why Traders Prefer Long Gamma Over Short Gamma)</h4>
+            <ul>
+              <li><strong>Long Gamma (Pay Theta):</strong> Losses are <strong>bounded and predictable</strong> (capped at your daily Theta bleed), while upside is <strong>convex / unlimited</strong> in a market shock or crash.</li>
+              <li><strong>Short Gamma (Collect Theta):</strong> Gains are <strong>capped</strong> at small daily Theta coupons ("picking up pennies in front of a steamroller"), while a single gap move or black-swan event can wipe out months of accumulated Theta in one session.</li>
+            </ul>
           </div>
         </details>
       </div>
@@ -687,12 +996,22 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Definition & Economics</h4>
-            <p>Rho (ρ) measures the sensitivity of the option's price to a 1% change in the risk-free interest rate (<code>ρ = ∂V / ∂r</code>).</p>
+            <h4>Definition &amp; Black-Scholes Formula</h4>
+            <p><strong>Rho (&rho;)</strong> measures the sensitivity of an option's price to a <strong>+1% (+100 bps)</strong> increase in the risk-free interest rate (<i>r</i>):</p>
+            <div class="formula-box">
+              &rho;<sub>Call</sub> = +<i>K</i> &middot; <i>T</i> &middot; <i>e</i><sup>−<i>rT</i></sup> &middot; <i>N</i>(<i>d</i><sub>2</sub>) &gt; 0
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              &rho;<sub>Put</sub> = −<i>K</i> &middot; <i>T</i> &middot; <i>e</i><sup>−<i>rT</i></sup> &middot; <i>N</i>(−<i>d</i><sub>2</sub>) &lt; 0
+            </div>
+
+            <h4>Economic Intuition (Financing &amp; Forward Channel)</h4>
             <ul>
-              <li><strong>Call (Positive Rho):</strong> Buying a call means you have the right to buy the stock later, deferring the payment of the strike price until maturity. If interest rates rise, the cash you kept in the bank (instead of buying the stock today) earns more interest. Therefore, higher rates make calls more valuable.</li>
-              <li><strong>Put (Negative Rho):</strong> Buying a put means you have the right to sell the stock and receive cash later. If interest rates rise, you are losing out on the higher interest you could have earned if you received the cash today. Therefore, higher rates make puts less valuable.</li>
+              <li><strong>Call (&rho; &gt; 0):</strong> A call lets you control the upside of a stock while <strong>deferring payment of strike <i>K</i></strong> until maturity. Higher rates mean (1) the cash you hold in the bank earns more interest, and (2) the present value of the future strike payment <code>K·e<sup>−rT</sup></code> drops (equivalently, the forward price <code>F = S·e<sup>(r−q)T</sup></code> rises). Both make Calls more valuable.</li>
+              <li><strong>Put (&rho; &lt; 0):</strong> A put delays your receipt of cash <i>K</i> until maturity. Higher rates discount that future cash inflow more heavily and push the forward price higher, making Puts less valuable.</li>
             </ul>
+            <div class="pro-tip-box">
+              <strong>Where Rho Actually Matters:</strong> Because Rho scales linearly with maturity <i>T</i>, it is negligible on 1-month equity options, but becomes a <strong>major P&amp;L driver</strong> on multi-year structured products, LEAPS, FX options (which have <em>two</em> Rhos: domestic &rho;<sub>d</sub> and foreign &rho;<sub>f</sub>), and interest rate options.
+            </div>
           </div>
         </details>
       </div>
@@ -707,8 +1026,18 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The Price Increases</h4>
-            <p>A Call Spread consists of being <strong>Long K₁</strong> (lower strike) and <strong>Short K₂</strong> (higher strike). Rho is generally higher for lower strike/ITM calls because there is a higher probability that the deferred cash (the strike price) will actually exchange hands. Therefore, the positive Rho of the Long K₁ call outweighs the negative Rho of the Short K₂ call. The net position has a <strong>positive Rho</strong>, meaning an increase in interest rates increases the price of the spread.</p>
+            <h4>It Depends on Moneyness! (Classic Quant Trick)</h4>
+            <p>For a Bull Call Spread (<strong>Long Call(K<sub>1</sub>) − Short Call(K<sub>2</sub>)</strong> with <i>K<sub>1</sub> &lt; K<sub>2</sub></i>), the net Rho is:</p>
+            <div class="formula-box">
+              &rho;<sub>Spread</sub> = <i>T</i> &middot; <i>e</i><sup>−<i>rT</i></sup> &middot; [ <i>K</i><sub>1</sub><i>N</i>(<i>d</i><sub>2</sub>(<i>K</i><sub>1</sub>)) − <i>K</i><sub>2</sub><i>N</i>(<i>d</i><sub>2</sub>(<i>K</i><sub>2</sub>)) ]
+            </div>
+            <ul>
+              <li><strong>When OTM / ATM (Price Increases, &rho; &gt; 0):</strong> <i>N</i>(<i>d</i><sub>2</sub>(<i>K</i><sub>1</sub>)) is much larger than <i>N</i>(<i>d</i><sub>2</sub>(<i>K</i><sub>2</sub>)). The long lower-strike call dominates, so the spread behaves like a call — higher rates raise the forward and <strong>increase</strong> the spread's price.</li>
+              <li><strong>When Deep ITM (Price DECREASES, &rho; &lt; 0!):</strong> Both options are almost certain to be exercised (<code>N(d<sub>2</sub>) &approx; 1</code>), so the spread is practically a <strong>zero-coupon bond</strong> paying the fixed cash amount <code>K<sub>2</sub> − K<sub>1</sub></code> at maturity! Its PV is <code>(K<sub>2</sub> − K<sub>1</sub>)·e<sup>−rT</sup></code> — when interest rates rise, the PV of that fixed payout <strong>falls</strong>!</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Interview Edge:</strong> Most candidates reflexively say <em>"it's bullish like a call, so price goes up."</em> Pointing out the <strong>deep-ITM zero-coupon bond regime</strong> (where a Bull Call Spread flips to <strong>negative Rho</strong>!) immediately separates you from the pack.
+            </div>
           </div>
         </details>
       </div>
@@ -728,13 +1057,51 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Second-Order Greeks</h4>
-            <ul>
-              <li><strong>Vanna (∂Δ / ∂σ or ∂ν / ∂S):</strong> Measures how much Delta changes when Implied Volatility changes (or how Vega changes when Spot changes). It captures the skew risk.</li>
-              <li><strong>Volga / Vomma (∂ν / ∂σ or ∂²V / ∂σ²):</strong> Measures how much Vega changes when Implied Volatility changes. It represents the convexity of the option price with respect to volatility.</li>
-              <li><strong>Charm / Delta Decay (∂Δ / ∂t):</strong> Measures how much Delta changes as time passes (getting closer to expiration).</li>
-              <li><strong>Color (∂Γ / ∂t):</strong> Measures how much Gamma changes as time passes (the "charm" of gamma).</li>
-            </ul>
+            <h4>Second-Order (and Cross) Greeks Matrix</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Greek</th>
+                    <th>Derivative</th>
+                    <th>What It Measures</th>
+                    <th>Trading / Desk Intuition</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Vanna</strong></td>
+                    <td><code>&part;&Delta;/&part;&sigma; = &part;&nu;/&part;S</code></td>
+                    <td>Sensitivity of Delta to Vol (or Vega to Spot).</td>
+                    <td><strong>Skew risk:</strong> determines how your Delta shifts when implied vol moves (and how Vega moves as spot rallies/crashes). Peaks near 25-delta wings; ~0 at ATM.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Volga (Vomma)</strong></td>
+                    <td><code>&part;&nu;/&part;&sigma; = &part;<sup>2</sup>V/&part;&sigma;<sup>2</sup></code></td>
+                    <td>Convexity of option price with respect to Vol.</td>
+                    <td><strong>Vol-of-vol / Smile risk:</strong> highest for OTM options (wings), near 0 at ATM. Long OTM options are long Volga (profit from volatile implied vol).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Charm</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">(Delta Decay)</span></td>
+                    <td><code>&part;&Delta;/&part;t</code></td>
+                    <td>Sensitivity of Delta to the passage of time.</td>
+                    <td><strong>Weekend / overnight drift:</strong> tells you how your Delta hedge will drift overnight even if spot doesn't move (OTM &rarr; 0, ITM &rarr; 1).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Color</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">(Gamma Decay)</span></td>
+                    <td><code>&part;&Gamma;/&part;t</code></td>
+                    <td>Sensitivity of Gamma to the passage of time.</td>
+                    <td>Crucial near expiry for managing explosive ATM Gamma (pin risk) on short-dated books.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Speed</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">(3rd-order)</span></td>
+                    <td><code>&part;&Gamma;/&part;S = &part;<sup>3</sup>V/&part;S<sup>3</sup></code></td>
+                    <td>Rate of change of Gamma with respect to Spot.</td>
+                    <td>Measures how fast your Gamma changes on large spot moves (critical for barriers and digitals).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
       </div>
@@ -749,12 +1116,20 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Neutralization Sequence</h4>
-            <p>You must neutralize from the highest order to the lowest order, because lower-order instruments won't mess up higher-order Greeks:</p>
+            <h4>Hierarchical Neutralization Sequence (Always Hedge Delta LAST!)</h4>
+            <p>Because the underlying asset (spot/futures) has <strong>Delta = 1</strong> and <strong>zero Gamma / zero Vega</strong>, you always neutralize nonlinear Greeks with options <em>first</em>, then flatten the leftover Delta with the underlying <em>last</em>:</p>
             <ol>
-              <li><strong>Vega &amp; Gamma Neutrality:</strong> You <em>must</em> use options to neutralize Vega and Gamma (since the underlying asset has 0 Vega and 0 Gamma). Because options have different Vega/Gamma ratios across strikes and maturities, you generally need to trade at least <strong>two different options</strong> to neutralize both simultaneously.</li>
-              <li><strong>Delta Neutrality:</strong> Once your Vega and Gamma are neutralized using options, your Delta will have changed. You then buy or sell the <strong>underlying asset</strong> (shares/futures) to bring the new net Delta to zero. Since the underlying has no Vega or Gamma, doing this won't ruin your previous work!</li>
+              <li><strong>Neutralize Gamma &amp; Vega Simultaneously (2 Equations, 2 Options):</strong> Since you have two constraints (<code>&Gamma;<sub>net</sub> = 0</code> and <code>&nu;<sub>net</sub> = 0</code>), you must trade <strong>two distinct options</strong> (e.g., different maturities — a short-dated option is Gamma-heavy, a long-dated option is Vega-heavy) and solve the 2×2 linear system:
+                <div class="formula-box">
+                  &Gamma;<sub>port</sub> + w<sub>1</sub>&Gamma;<sub>1</sub> + w<sub>2</sub>&Gamma;<sub>2</sub> = 0<br>
+                  &nu;<sub>port</sub> + w<sub>1</sub>&nu;<sub>1</sub> + w<sub>2</sub>&nu;<sub>2</sub> = 0
+                </div>
+              </li>
+              <li><strong>Neutralize Residual Delta with the Underlying:</strong> Adding those two options will change your portfolio's Delta. Finally, buy or sell <code>−&Delta;<sub>new</sub></code> units of the underlying stock/future to bring <code>&Delta;<sub>net</sub> = 0</code> without touching your already-zero Gamma and Vega!</li>
             </ol>
+            <div class="pro-tip-box">
+              <strong>What About Theta?</strong> Remember from <strong>Q-GS-17</strong>: once your portfolio is Delta-neutral and Gamma-neutral (under flat vol and <i>r &approx; 0</i>), the Black-Scholes PDE guarantees <strong>Theta is automatically neutralized too</strong>!
+            </div>
           </div>
         </details>
       </div>
@@ -769,9 +1144,34 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Short Vanna (Short Skew)</h4>
-            <p>The sensitivity of Delta to Volatility is called <strong>Vanna</strong>. If Vol increases and Delta becomes negative (short), then your Vanna is negative (<code>∂Δ / ∂σ &lt; 0</code>).</p>
-            <p>In equity markets, downside Puts have the highest implied volatility (the "Skew"). A long downside Put has positive Vanna. If your Vanna is negative, it means you are likely <strong>short downside Puts</strong>. Therefore, your position in the skew is <strong>Short Skew</strong>.</p>
+            <h4>Negative Vanna &rArr; Long Equity Skew!</h4>
+            <p>Let's trace the sign carefully — this is one of the most frequently flipped traps in equity derivatives interviews:</p>
+            <ol>
+              <li><strong>Identify the Vanna Sign:</strong> Vol increases (+1%) &rArr; your Delta becomes negative (short). Therefore, your book has <strong>Negative Vanna</strong>: <code>&part;&Delta;/&part;&sigma; &lt; 0</code>.</li>
+              <li><strong>Check Which Options Have Negative Vanna:</strong>
+                <ul>
+                  <li><strong>Long OTM Put (downside strike <i>K &lt; S</i>):</strong> Starts with negative Delta (e.g., −0.25). When vol rises, the put is more likely to end ITM, so its Delta moves toward −0.50 (becomes <em>more negative</em>) &rArr; <strong>Negative Vanna (&part;&Delta;/&part;&sigma; &lt; 0)</strong>!</li>
+                  <li><strong>Short OTM Call (upside strike <i>K &gt; S</i>):</strong> A long OTM call has positive Vanna (Delta rises from +0.25 toward +0.50 when vol rises), so a <em>short</em> OTM call also has <strong>Negative Vanna (&part;&Delta;/&part;&sigma; &lt; 0)</strong>!</li>
+                </ul>
+              </li>
+              <li><strong>Conclusion (Skew Position):</strong> Having Negative Vanna means your book behaves like <strong>Long Downside Puts / Short Upside Calls</strong> (a bearish Risk Reversal). Since equity skew is defined as <code>IV(OTM Put) − IV(OTM Call)</code>, you are <strong>LONG SKEW</strong>!</li>
+            </ol>
+
+            <div class="formula-box">
+              <div class="formula-line">
+                Vanna =
+                <span class="frac"><span class="frac-num">&part;&Delta;</span><span class="frac-den">&part;&sigma;</span></span>
+                = −
+                <span class="frac"><span class="frac-num"><i>n</i>(<i>d</i><sub>1</sub>) &middot; <i>d</i><sub>2</sub></span><span class="frac-den">&sigma;</span></span>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                Downside strike (<i>K &lt; S</i> &rArr; <i>d</i><sub>2</sub> &gt; 0) &rArr; Long Put has Vanna &lt; 0
+              </div>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Cross-Check via Vega-Spot (Symmetry of Mixed Partials):</strong><br>
+              Since <code>&part;&Delta;/&part;&sigma; = &part;&nu;/&part;S &lt; 0</code>, as spot <em>falls</em>, your Vega <em>increases</em> (you gain Vega on the downside, right where skew lives and vol spikes in crashes!). That confirms 100% that you are <strong>Long Skew</strong> (long downside puts / short upside calls).
+            </div>
           </div>
         </details>
       </div>
@@ -786,16 +1186,26 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Black-Scholes PDE</h4>
-            <p>Assuming delta neutrality and zero interest rates, the PDE states: <code>Θ + ½ σ² S² Γ = 0</code></p>
-            <p>If we rearrange for the "Cash Gamma" (which is <code>½ S² Γ</code>):</p>
-            <ul>
-              <li>Cash Gamma = <code>-Θ / σ²</code></li>
-              <li>Assuming the option is long, Theta is negative (-20K).</li>
-              <li>Cash Gamma = <code>-(-20,000) / (0.25)²</code></li>
-              <li>Cash Gamma = <code>20,000 / 0.0625 = 320,000</code></li>
-            </ul>
-            <p>The total cash gamma of the position is roughly <strong>320K</strong>.</p>
+            <h4>Using the Black-Scholes Gamma–Theta PDE</h4>
+            <p>Assuming delta neutrality and zero rates (<i>r = 0</i>), the PDE gives <code>&Theta; = −&frac12;&sigma;<sup>2</sup>S<sup>2</sup>&Gamma;</code>. Always clarify whether the quoted <strong>20K Theta</strong> is <strong>annualized</strong> or <strong>daily</strong> (trading desk standard):</p>
+
+            <h4>Case 1: Daily Theta = −20K / day (Standard Trading Desk Convention)</h4>
+            <p>First convert 25% annual vol to daily vol (using <code>&radic;252 &approx; 16</code>):</p>
+            <div class="formula-box">
+              &sigma;<sub>daily</sub> &approx; 25% / 16 &approx; 1.5625% &nbsp;&nbsp;(exact: 25% / &radic;252 &approx; 1.575%)<br>
+              Daily &Theta; = −&frac12; &middot; &Gamma;<sub>1%</sub> &middot; (&sigma;<sub>daily in %</sub>)<sup>2</sup> / 100 &nbsp;&nbsp;[or directly: &frac12; &middot; (&Gamma;<sub>1%</sub> / 100) &middot; (1.575)<sup>2</sup> = 20,000]<br>
+              &rArr; <strong>1% Cash Gamma (&Gamma;<sub>1%</sub> = 0.01 &middot; S<sup>2</sup>&Gamma;) &approx; 2 × 20,000 / (0.01575 × 1.575) &approx; 1.61M</strong>
+            </div>
+
+            <h4>Case 2: Annualized Theta = −20K / year (Textbook PDE)</h4>
+            <div class="formula-box">
+              &frac12;<i>S</i><sup>2</sup>&Gamma; = −&Theta; / &sigma;<sup>2</sup> = 20,000 / (0.25)<sup>2</sup> = 20,000 / 0.0625 = <strong>320,000</strong><br>
+              &rArr; Full Dollar Gamma (<i>S</i><sup>2</sup>&Gamma;) = <strong>640,000</strong> &nbsp;|&nbsp; 1% Cash Gamma = <strong>6,400</strong>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Interview Pro-Tip:</strong> Notice that the <em>1-year maturity</em> is actually a distractor once Theta and Vol are already given — the Gamma–Theta PDE has no explicit <i>T</i>! Asking <em>"Is the 20K Theta daily or annualized?"</em> immediately signals real desk fluency.
+            </div>
           </div>
         </details>
       </div>
@@ -810,13 +1220,22 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Independent P&amp;L Contributions</h4>
-            <p>Assuming a delta-neutral book, your P&amp;L comes from the Volatility move (Vega) and the Spot move (Gamma):</p>
+            <h4>P&amp;L Attribution (Delta-Neutral Book)</h4>
+            <p>Assuming the portfolio starts delta-neutral (<code>&Delta; = 0</code>), total P&amp;L is the sum of Vega P&amp;L and Gamma P&amp;L. First state the <strong>desk Gamma convention</strong> clearly:</p>
+
             <ul>
-              <li><strong>Vega P&amp;L:</strong> <code>Vega × dVol = 100K × 1 = +100K</code></li>
-              <li><strong>Gamma P&amp;L:</strong> <code>½ × Gamma × (dSpot)² = 0.5 × 1M × (3)² = 4.5M</code></li>
-              <li><strong>Total P&amp;L:</strong> <code>100K + 4.5M = +4.6 Million</code></li>
+              <li><strong>Vega P&amp;L:</strong> <code>100K × (+1 vol pt) = <strong>+100K</strong></code></li>
+              <li><strong>Gamma P&amp;L (Standard 1% Cash Gamma Convention):</strong> "1M Gamma" means Cash Delta increases by 1M per +1% spot move. Over a +3% rally, Delta goes from 0 to +3M (average Delta = +1.5M):
+                <div class="formula-box">
+                  Gamma P&amp;L = &frac12; × (1M per 1%) × 3 × 3% = 1.5M × 3% = <strong>+45K</strong><br>
+                  <strong>Total P&amp;L = 100K + 45K = +145K</strong>
+                </div>
+              </li>
             </ul>
+
+            <div class="pro-tip-box">
+              <strong>Check the Quoting Convention:</strong> Always state your convention out loud. Under the standard equity-desk <strong>1% Cash Gamma</strong> convention (where Cash Delta moves by 1M per 1%), the answer is <strong>+145K</strong>. (Only if "1M Gamma" meant P&amp;L-per-1%² directly — i.e., 100M Cash Gamma — would Gamma P&amp;L be <code>&frac12; × 1M × 3² = 4.5M</code> for a total of +4.6M.)
+            </div>
           </div>
         </details>
       </div>
