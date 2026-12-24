@@ -498,7 +498,7 @@
           <div class="answer-content">
             <h4>The Fundamental Value Equation</h4>
             <p>The total market price (premium) of any option is always decomposed into two distinct components:</p>
-            <div style="font-family: monospace; font-size: 0.95rem; color: var(--accent-blue); background: rgba(15, 23, 42, 0.85); padding: 10px; border-radius: var(--radius-sm); border-left: 3px solid var(--accent-blue); margin: 8px 0;">Total Option Value = Intrinsic Value (IV) + Time Value (Extrinsic Value, TV)</div>
+            <div class="formula-box">Total Option Value = Intrinsic Value (IV) + Time Value (Extrinsic Value, TV)</div>
 
             <h4>1. Intrinsic Value (IV) — Immediate Exercise Payoff</h4>
             <p>The value you would capture if you exercised the option <strong>right now at the current spot price <i>S</i></strong>. Intrinsic value is strictly non-negative (<i>IV ≥ 0</i>; it can never be less than zero because you are never forced to exercise).</p>
@@ -572,8 +572,8 @@
                   </tr>
                   <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
                     <td style="padding: 8px; font-weight: bold;">4. Time to Expiration (<i>T</i> ↑)</td>
-                    <td style="padding: 8px; color: #10B981; font-weight: bold;">Increase ↑ (+Θ)*</td>
-                    <td style="padding: 8px; color: #10B981; font-weight: bold;">Increase ↑ (+Θ)*</td>
+                    <td style="padding: 8px; color: #10B981; font-weight: bold;">Increase ↑ (Long −Θ)*</td>
+                    <td style="padding: 8px; color: #10B981; font-weight: bold;">Increase ↑ (Long −Θ)*</td>
                     <td style="padding: 8px;">More time allows greater probability for the stock to make a large favorable move. (*Nuance: Deep ITM European Puts or high-dividend options can lose value with more time due to discounting/carry).</td>
                   </tr>
                   <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
@@ -613,7 +613,7 @@
             <p>When interest rates increase, the price of a Call option <strong>increases</strong> (&uarr;, positive Rho <i>&rho; &gt; 0</i>) while the price of a Put option <strong>decreases</strong> (&darr;, negative Rho <i>&rho; &lt; 0</i>).</p>
             <p>Instead of just reciting the Black-Scholes formula or discounting the strike price, the cleanest economic framework to explain <em>why</em> to an interviewer is via <strong>Spot-Forward Parity</strong>:</p>
             
-            <div style="font-family: monospace; font-size: 0.95rem; color: var(--accent-blue); background: rgba(15, 23, 42, 0.85); padding: 10px; border-radius: var(--radius-sm); border-left: 3px solid var(--accent-blue); margin: 8px 0;">Forward Price: F<sub>T</sub> = S<sub>0</sub> · e<sup>(r − q)T</sup></div>
+            <div class="formula-box">Forward Price: <i>F<sub>T</sub></i> = <i>S</i><sub>0</sub> · <i>e</i><sup>(<i>r</i> − <i>q</i>)<i>T</i></sup></div>
 
             <ul>
               <li><strong>The Forward Channel:</strong> When interest rate <i>r</i> increases, the expected forward price of the stock (<i>F<sub>T</sub></i>) strictly rises!</li>
@@ -788,9 +788,9 @@
             <h4>The Core Equation of Option Pricing</h4>
             <p>Put-Call Parity defines the strict mathematical relationship between the price of a European Call and a European Put with the exact same strike <i>K</i> and maturity <i>T</i>. It prevents arbitrage between the options market and the spot market.</p>
             
-            <div style="font-family: monospace; font-size: 1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
-              <strong>Without Dividends:</strong> C + K · e<sup>−rT</sup> = P + S<br>
-              <strong>With Dividends:</strong> C + K · e<sup>−rT</sup> = P + S · e<sup>−qT</sup>
+            <div class="formula-box">
+              <strong>Without Dividends:</strong> <i>C</i> + <i>K</i> · <i>e</i><sup>−<i>rT</i></sup> = <i>P</i> + <i>S</i><br>
+              <strong>With Dividends:</strong> <i>C</i> + <i>K</i> · <i>e</i><sup>−<i>rT</i></sup> = <i>P</i> + <i>S</i> · <i>e</i><sup>−<i>qT</i></sup>
             </div>
 
             <h4>Economic Explanation (The Replicating Portfolios)</h4>
@@ -985,8 +985,8 @@
           <div class="answer-content">
             <h4>The Formula</h4>
             <p>For a non-dividend paying stock, the Black-Scholes formula for a European Call is:</p>
-            <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
-              C = S<sub>0</sub> · N(d<sub>1</sub>) − K · e<sup>−rT</sup> · N(d<sub>2</sub>)
+            <div class="formula-box">
+              <i>C</i> = <i>S</i><sub>0</sub> · <i>N</i>(<i>d</i><sub>1</sub>) − <i>K</i> · <i>e</i><sup>−<i>rT</i></sup> · <i>N</i>(<i>d</i><sub>2</sub>)
             </div>
 
             <h4>What do N(d1) and N(d2) actually mean?</h4>
@@ -1043,8 +1043,8 @@
           <div class="answer-content">
             <h4>The "Trader's Rule of Thumb" Pricing</h4>
             <p>Using the Brenner-Subrahmanyam (1988) approximation formula for an ATM option:</p>
-            <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
-              Call &approx; Put &approx; 0.4 · S<sub>0</sub> · &sigma; · &radic;T
+            <div class="formula-box">
+              Call &approx; Put &approx; 0.4 · <i>S</i><sub>0</sub> · &sigma; · &radic;<i>T</i>
             </div>
             <p>Plugging in the numbers (<i>S<sub>0</sub> = 100, &sigma; = 0.20, T = 1</i>):<br>
             <strong>Price = 0.4 × 100 × 0.20 × 1 = 8.00</strong></p>
@@ -1206,8 +1206,8 @@
             <h4>The Cost of Carry Model</h4>
             <p>The price of a forward contract is entirely determined by arbitrage against the spot market. It has absolutely nothing to do with where traders "predict" the price will go. The formula is:</p>
             
-            <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
-              Forward = Spot × e<sup>(Cost of Carry) × T</sup>
+            <div class="formula-box">
+              Forward = Spot × <i>e</i><sup>(Cost of Carry) × <i>T</i></sup>
             </div>
 
             <h4>The Components of Carry:</h4>
@@ -1299,8 +1299,8 @@
             <h4>FX Forward Pricing (Covered Interest Parity)</h4>
             <p>An FX forward is priced entirely based on the interest rate differential between the two currencies. The concept relies on the fact that holding cash in Currency A yields a different interest rate than holding cash in Currency B.</p>
             
-            <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
-              F = S<sub>0</sub> · e<sup>(r<sub>domestic</sub> − r<sub>foreign</sub>)T</sup>
+            <div class="formula-box">
+              <i>F</i> = <i>S</i><sub>0</sub> · <i>e</i><sup>(<i>r</i><sub>domestic</sub> − <i>r</i><sub>foreign</sub>)<i>T</i></sup>
             </div>
             <p><em>(Note: In actual banking practice, FX forwards are often priced using simple money-market rates: F = S × [1 + r<sub>d</sub>(T)] / [1 + r<sub>f</sub>(T)])</em></p>
 
@@ -1898,7 +1898,7 @@
             <h4>Does it cost money? (Convexity)</h4>
             <p>Yes! You always <strong>pay a net premium</strong> to enter a long butterfly. But why?</p>
             <p>It comes down to the mathematical <strong>convexity</strong> of option prices with respect to strikes. Option prices decrease as strikes increase, but they do so at a decreasing rate (i.e., the price difference between the 110 and 120 calls is smaller than the price difference between the 100 and 110 calls: <code>Call(110) − Call(120) &lt; Call(100) − Call(110)</code>). Because of this convexity:</p>
-            <div style="font-family: monospace; font-size: 1.1rem; color: #10B981; background: rgba(15, 23, 42, 0.85); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid #10B981; margin: 12px 0;">
+            <div class="formula-box">
               0.5 × [Call(100) + Call(120)] &gt; Call(110)
             </div>
             <p>Multiply by 2, and you get: <code>Call(100) + Call(120) &gt; 2 × Call(110)</code>. The cost of buying the wings is strictly greater than the premium received from selling the two ATM options. <em>(You can also argue this logically: the payoff of a butterfly is strictly ≥ 0 at expiration. By no-arbitrage, anything that guarantees a non-negative payoff must cost money today).</em></p>
