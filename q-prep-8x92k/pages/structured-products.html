@@ -25,9 +25,9 @@
     <div class="page-stats">
       <div class="stat"><span class="stat-num">30</span> questions</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">23</span> answered</div>
+      <div class="stat"><span class="stat-num">30</span> answered</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">7</span> remaining</div>
+      <div class="stat"><span class="stat-num">0</span> remaining</div>
     </div>
 
     <!-- BASICS -->
@@ -45,13 +45,17 @@
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
             <h4>Definition</h4>
-            <p>A structured product is a pre-packaged investment strategy wrapped into a single security (usually an EMTN - Euro Medium Term Note). It is designed to facilitate highly customized risk-return objectives that cannot be met by standard financial instruments.</p>
+            <p>A <strong>structured product</strong> is a pre-packaged investment solution wrapped into a single transferable security (typically an <strong>EMTN</strong> — Euro Medium Term Note, certificate, or warrant) issued by a bank. It combines fixed-income and derivative building blocks to deliver a tailored risk–return payoff that cannot be achieved with cash stocks or bonds alone.</p>
             
-            <h4>Basic Components</h4>
+            <h4>The Two Core Building Blocks</h4>
             <ul>
-              <li><strong>Zero-Coupon Bond (Fixed Income):</strong> The bond component provides the capital protection and guarantees the return of principal at maturity.</li>
-              <li><strong>Derivative / Option Component:</strong> The option component provides the performance linked to the underlying asset (equity index, FX, commodity, etc.).</li>
+              <li><strong>Fixed-Income / Funding Leg (Zero-Coupon Bond):</strong> Issued by the structuring bank; provides capital protection (full or partial) and embeds the bank's <strong>funding spread / issuer credit risk</strong>.</li>
+              <li><strong>Derivative / Option Leg:</strong> One or more vanilla or exotic options (Calls, Puts, Barriers, Digitals, Swaps) linked to an underlying (equity index, single stock, basket, rates, FX, or credit) that generate the tailored payoff or enhanced coupon.</li>
             </ul>
+            <div class="pro-tip-box">
+              <strong>The 3 Client Objectives (Always Mention in Structuring Interviews):</strong><br>
+              Every structured product fits one of three buckets: (1) <strong>Capital Protection</strong> (ZCB + Long Call), (2) <strong>Yield Enhancement</strong> (ZCB + Short Put / Autocalls), or (3) <strong>Participation / Leverage</strong> (Trackers, Airbags, Outperformers).
+            </div>
           </div>
         </details>
       </div>
@@ -66,12 +70,23 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Construction & Pricing</h4>
-            <p>You construct it by buying a Zero-Coupon Bond to guarantee the principal (100%), and using the remaining discount (the money left over) to buy Call options for upside participation.</p>
-            <p>If interest rates are 5% and maturity is 5 years, the present value (PV) of the bond is: <br>
-            <code>PV = 100 / (1.05)⁵ ≈ 78.35%</code></p>
-            <p>Since the client pays you 100% upfront, and you only need to lock away 78.35% to guarantee their capital in 5 years, you have <strong>21.65%</strong> left over to spend on the option component (and the bank's margin).</p>
-            <p><em>(An easy approximation for interviews: 5 years × 5% = ~25% budget).</em></p>
+            <h4>Construction &amp; Option Budget Calculation</h4>
+            <p>You split the client's 100% upfront notional into two legs: buy a <strong>Zero-Coupon Bond (ZCB)</strong> that matures at 100% in 5 years, and use the remaining discount to buy <strong>ATM Call options</strong> (and cover the bank's structuring/sales margin).</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                ZCB Price =
+                <span class="frac"><span class="frac-num">100%</span><span class="frac-den">(1 + 0.05)<sup>5</sup></span></span>
+                &approx; <strong>78.35%</strong>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                Option Budget (+ Margin) = 100% − 78.35% = <strong>21.65%</strong>
+              </div>
+            </div>
+            <p>If a 5Y ATM Call costs, say, <strong>18%</strong> and the bank takes a <strong>1.65%</strong> margin, the remaining <strong>20%</strong> buys <code>20% / 18% &approx; 111%</code> upside participation!</p>
+            <div class="pro-tip-box">
+              <strong>Mental Math &amp; Funding Spread Nuance:</strong><br>
+              1. <strong>Quick Interview Approximation:</strong> <code>Budget &approx; r &times; T</code> (here <code>5% &times; 5 = 25%</code>; compound discounting lowers it slightly to ~21.65%).<br>
+              2. <strong>Issuer Funding Spread:</strong> In practice, the ZCB is discounted at <code>r + bank credit spread</code> (e.g., 5% + 1% = 6%), making the ZCB even cheaper (<code>100 / 1.06<sup>5</sup> &approx; 74.7%</code>) and expanding the option budget to ~25.3%!
+            </div>
           </div>
         </details>
       </div>
@@ -86,13 +101,20 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>4 Ways to Improve Participation</h4>
-            <p>To increase participation, you need to either increase your option budget, or make the option cheaper:</p>
+            <h4>Two Levers: Increase Option Budget OR Make the Option Cheaper</h4>
+            <div class="formula-box">
+              <div class="formula-line">
+                Participation Rate =
+                <span class="frac"><span class="frac-num">Option Budget (100% − ZCB − Margin)</span><span class="frac-den">Option Price</span></span>
+              </div>
+            </div>
             <ol>
-              <li><strong>Introduce a Cap (Sell an Option):</strong> Sell an Out-of-the-Money (OTM) Call option. This generates premium, which you can use to buy <em>more</em> ATM Calls, increasing participation (converting the option leg into a Call Spread).</li>
-              <li><strong>Increase Maturity:</strong> A longer maturity means a lower present value for the zero-coupon bond, freeing up more upfront cash (budget) to buy options.</li>
-              <li><strong>Select a Higher Dividend / Lower Volatility Underlying:</strong> Higher expected dividends and lower implied volatility both make Call options cheaper, allowing your fixed budget to buy more participation.</li>
-              <li><strong>Reduce Capital Protection:</strong> Guarantee 90% instead of 100%. The bond costs much less, giving you a massive option budget.</li>
+              <li><strong>Cap the Upside (Call Spread):</strong> Sell an OTM Call (e.g., at 140%) to turn the Long Call into a cheaper Call Spread, boosting participation on the first +40%.</li>
+              <li><strong>Add an Asian Tail (Averaging):</strong> Replace the vanilla Call with an <strong>Asian Call</strong> (averaging over the last 6–12 months), which lowers effective volatility and cheapens the option.</li>
+              <li><strong>Add a Knock-Out Barrier (Up-and-Out Call):</strong> Cheaper than a vanilla Call (with a rebate if knocked out).</li>
+              <li><strong>Increase Maturity (<i>T</i> &uarr;):</strong> Lowers the ZCB price faster than the Call price grows (since ZCB drops ~linearly with <i>T</i> while ATM Call grows only as <i>&radic;T</i>), expanding participation.</li>
+              <li><strong>Reduce Capital Guarantee (e.g., 90% instead of 100%):</strong> Cuts the ZCB cost dramatically, freeing up ~8–10% extra option budget.</li>
+              <li><strong>Use a Higher-Dividend / Lower-Vol Underlying (or Decrement Index):</strong> Both make Call options strictly cheaper.</li>
             </ol>
           </div>
         </details>
@@ -108,10 +130,15 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Much more attractive in EUR</h4>
-            <p>It is vastly more attractive in currencies with <strong>high interest rates</strong> (like EUR historically, or USD).</p>
-            <p>High interest rates mean the zero-coupon bond is heavily discounted, meaning you pay much less upfront to guarantee the capital. This leaves a massive cash budget to buy options and offer high upside participation to the client.</p>
-            <p>In JPY (which has had zero or negative interest rates for decades), a zero-coupon bond costs essentially 100%. Therefore, there is zero budget left to buy options, making capital-guaranteed products mathematically impossible to structure with any meaningful participation.</p>
+            <h4>Much More Attractive in EUR (Higher Interest Rate Currency)</h4>
+            <p>Capital-guaranteed products thrive in <strong>higher-rate currencies</strong> (USD, EUR) and struggle in ultra-low-rate currencies (JPY, CHF):</p>
+            <ul>
+              <li><strong>Higher Rates (EUR / USD):</strong> The Zero-Coupon Bond trades at a deep discount (e.g., ~80–85%), leaving a large upfront option budget (15–20%) to buy strong upside participation.</li>
+              <li><strong>Near-Zero Rates (JPY):</strong> A 5Y ZCB costs ~97–100%, leaving virtually zero budget for the Call option (and after the bank's margin, participation collapses or becomes impossible without extending maturity to 10+ years or capping upside heavily).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Real-World Macro Context:</strong> This is exactly why <strong>capital-guaranteed notes disappeared in Europe during 2015–2021</strong> (negative ECB rates forced clients into capital-at-risk Autocalls/Phoenixes) and made a massive comeback once EUR/USD rates jumped back to 3%–5% in 2022–2024!
+            </div>
           </div>
         </details>
       </div>
@@ -126,11 +153,40 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Funding & Usage</h4>
-            <ul>
-              <li><strong>Structured Product:</strong> Fully funded. The client pays 100% of the nominal upfront. It acts as an investment vehicle (a security, like a bond) wrapped with specific payout rules.</li>
-              <li><strong>Derivative Product:</strong> Unfunded or partially funded (via margin). Instruments like futures, swaps, or standalone options are pure risk-transfer mechanisms, not investment wrappers.</li>
-            </ul>
+            <h4>Funded Investment Wrapper vs. Unfunded Risk-Transfer Contract</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Structured Product (e.g., EMTN)</th>
+                    <th>Derivative (e.g., Option / Swap)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Funding</strong></td>
+                    <td><strong>Fully funded</strong> (client pays 100% notional upfront).</td>
+                    <td><strong>Unfunded / partially funded</strong> (premium or margin only).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Legal Form</strong></td>
+                    <td>Transferable <strong>security</strong> with an ISIN (bond/note wrapper).</td>
+                    <td>Bilateral OTC contract (ISDA) or exchange contract.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Credit Risk</strong></td>
+                    <td>Unilateral: investor bears <strong>100% issuer default risk</strong> (bank credit).</td>
+                    <td>Bilateral (mitigated via daily CSA collateral / clearinghouse).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Typical Users</strong></td>
+                    <td>Private banks, wealth managers, retail, insurance, asset managers.</td>
+                    <td>Hedge funds, corporate treasuries, bank trading desks.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
       </div>
@@ -145,9 +201,18 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The "Hidden" Spread</h4>
-            <p>The margin comes from the difference between the <strong>issue price</strong> (what the client pays) and the <strong>manufacturing cost</strong> (the wholesale price of the components).</p>
-            <p>The client pays 100% upfront. The structuring desk goes to the interbank market and buys the Zero-Coupon Bond for 78% and the required options for 20%. The total cost is 98%. The remaining <strong>2%</strong> is kept as the bank's upfront margin (which is split between the structuring desk and the sales team as commission).</p>
+            <h4>Upfront Structuring &amp; Sales Margin (Issue Price vs. Manufacturing Cost)</h4>
+            <p>The bank's margin is embedded directly into the issue price — the spread between what the client pays (<strong>100%</strong>) and the bank's wholesale cost to hedge/manufacture the note (e.g., <strong>97.5%</strong>):</p>
+            <div class="formula-box">
+              Issue Price (100%) = ZCB Cost (78%) + Option Hedge Cost (19.5%) + <strong>Upfront Margin (2.5%)</strong>
+            </div>
+            <ul>
+              <li><strong>Day-1 P&amp;L Split:</strong> That 2.5% upfront margin is booked as Day-1 revenue and split between the <strong>Sales desk</strong> (distribution fee / retrocession) and the <strong>Trading / Structuring desk</strong> (hedging reserve + execution spread).</li>
+              <li><strong>Secondary Market Spread:</strong> If the client sells the note back before maturity, the bank also earns a typical ~0.5%–1.0% bid-ask spread.</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Regulatory Transparency (PRIIPs / MiFID II):</strong> In Europe, banks must now explicitly disclose these embedded costs in the <strong>KID (Key Information Document)</strong> as Reduction in Yield (RIY) — so never describe the margin as "secret" in an interview!
+            </div>
           </div>
         </details>
       </div>
@@ -162,16 +227,16 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Athena & Phoenix</h4>
+            <h4>Athena vs. Phoenix</h4>
             <ul>
-              <li><strong>Athena (Pure Autocall / Growth):</strong> No periodic coupons are paid. If the product autocalls, it pays a large accumulated snowball coupon at that time. If it doesn't autocall, you get nothing until maturity.</li>
-              <li><strong>Phoenix (Yield Enhancement / Income):</strong> Pays regular periodic coupons (e.g., quarterly) unconditionally or conditionally, independent of the autocall mechanism. It is designed for income generation.</li>
+              <li><strong>Athena (Growth / Snowball Autocall):</strong> Pays <strong>no periodic coupons</strong> during its life. If the underlying closes at or above the autocall barrier on an observation date, it redeems early and pays <code>100% + (Coupon × Elapsed Periods)</code> all at once. Because coupons are only paid upon autocall, an Athena offers a <strong>higher headline coupon</strong> than a Phoenix for the same risk!</li>
+              <li><strong>Phoenix (Income / Yield Enhancement Autocall):</strong> Pays <strong>periodic conditional coupons</strong> (quarterly/semi-annually/annually) whenever the underlying closes above a lower <em>coupon barrier</em> (e.g., 70%–80%), independent of whether it autocalls (usually at 100%). Most Phoenixes include a <strong>Memory feature</strong> (catching up any previously missed coupons).</li>
             </ul>
 
-            <div class="tip-box" style="margin-top: 15px; padding: 12px; background: rgba(59, 130, 246, 0.1); border-left: 4px solid #3B82F6; border-radius: 4px;">
+            <div class="pro-tip-box">
               <strong>Mythological Memory Trick:</strong><br>
-              <strong>Athena:</strong> Sprang fully grown from the head of Zeus. The product pays nothing while waiting, but "springs to life" fully formed (paying the massive snowball coupon all at once) if the autocall condition is met.<br>
-              <strong>Phoenix:</strong> Dies in flames but is reborn from its ashes. If the market crashes, you miss your coupon (the bird dies). But if the market recovers, you get the current coupon <em>plus all previously missed coupons</em> (the bird rises from its ashes with its "memory" feature).
+              • <strong>Athena:</strong> Sprang fully grown from the head of Zeus — pays nothing while waiting, then pays the entire accumulated snowball coupon at once upon autocall.<br>
+              • <strong>Phoenix:</strong> Dies in flames and rises from its ashes — if the market dips below the coupon barrier you miss the coupon, but when it recovers above the barrier, the memory feature pays the current coupon <em>plus all missed coupons</em>.
             </div>
           </div>
         </details>
@@ -192,32 +257,39 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Decomposition & Purpose</h4>
-            <p>A reverse convertible is a yield-enhancement product. It pays a fixed, high coupon regardless of market conditions, but places the principal at risk if the underlying drops below a certain strike level (resulting in physical delivery of the shares or a cash equivalent loss).</p>
-            <p><strong>Decomposition:</strong> <code>Zero-Coupon Bond + Short Put Option</code></p>
-            <p><strong>Why a short put?</strong> You sell a Put option to the bank to generate a large upfront premium. This premium is what allows the issuer to pay you an artificially high, fixed coupon. In exchange for the premium, you accept the downside risk of the market.</p>
+            <h4>Decomposition &amp; Mechanism</h4>
+            <p>A <strong>Reverse Convertible (RC)</strong> is the foundational yield-enhancement product. It pays a high, <strong>unconditional fixed coupon</strong> regardless of market performance, in exchange for bearing full downside risk below strike <i>K</i> (typically 100% ATM, or 70%–80% for a <em>Barrier</em> Reverse Convertible with a Put Down-and-In).</p>
+            <div class="formula-box">
+              Reverse Convertible = Zero-Coupon Bond + <strong>Short Put Option</strong> (Vanilla for RC, Down-and-In for BRC)
+            </div>
+            <p><strong>Why sell a Put?</strong> Selling the Put generates a large upfront option premium, which the bank combines with the ZCB interest to pay an enhanced fixed coupon. In exchange, if <i>S<sub>T</sub> &lt; K</i>, the investor suffers 1-for-1 capital losses (via physical share delivery or cash settlement).</p>
             
             <div class="chart-grid">
               <div class="chart-card">
-                <div class="chart-title" style="color: #60A5FA;">Reverse Convertible Payoff</div>
+                <div class="chart-title">Reverse Convertible Payoff at Maturity</div>
                 <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
                   <!-- Axes -->
                   <line x1="50" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
                   <line x1="50" y1="185" x2="50" y2="15" stroke="#64748B" stroke-width="1.5"/>
-                  <text x="268" y="113" fill="#94A3B8" font-size="12" font-family="sans-serif">Spot</text>
-                  <text x="10" y="20" fill="#94A3B8" font-size="12" font-family="sans-serif">Payoff</text>
-                  <text x="35" y="100" fill="#94A3B8" font-size="12" font-family="sans-serif">0</text>
-                  
+                  <polygon points="280,97 287,100 280,103" fill="#64748B"/>
+                  <polygon points="47,15 50,8 53,15" fill="#64748B"/>
+                  <text x="266" y="116" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="12" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">P&amp;L</text>
+                  <text x="34" y="104" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
                   <!-- Strike -->
-                  <line x1="165" y1="97" x2="165" y2="103" stroke="#94A3B8" stroke-width="1.5"/>
-                  <text x="155" y="115" fill="#EF4444" font-size="11" font-weight="bold" font-family="sans-serif">Strike</text>
+                  <line x1="165" y1="97" x2="165" y2="103" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="150" y="118" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">Strike K</text>
                   <line x1="165" y1="100" x2="165" y2="50" stroke="#475569" stroke-width="1" stroke-dasharray="2,4"/>
-                  
                   <!-- Payoff Curve -->
-                  <path d="M 50 165 L 165 50 L 280 50" fill="none" stroke="#60A5FA" stroke-width="3"/>
-                  <text x="230" y="45" fill="#60A5FA" font-size="11" font-weight="bold" font-family="sans-serif">Max Return = Coupon</text>
+                  <path d="M 55 160 L 165 50 L 275 50" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="180" y="42" fill="#42A67A" font-size="10" font-weight="bold" font-family="sans-serif">Max = 100% + Coupon</text>
+                  <text x="64" y="168" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">1-for-1 Loss (Short Put)</text>
                 </svg>
               </div>
+            </div>
+
+            <div class="pro-tip-box">
+              <strong>Ideal Market View:</strong> Mildly bullish, flat, or slightly bearish (as long as the stock finishes above strike/barrier). You are <strong>Short Vega</strong> and <strong>Short Gamma</strong>, harvesting yield in calm markets.
             </div>
           </div>
         </details>
@@ -233,44 +305,50 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Decomposition & Memory Effect</h4>
-            <p>A Phoenix is an autocallable product that focuses on <strong>Yield Enhancement</strong>. It pays conditional periodic coupons and puts capital at risk only if a severe downside barrier is breached.</p>
-            <p><strong>Decomposition:</strong></p>
+            <h4>Decomposition &amp; Memory Effect</h4>
+            <p>A <strong>Phoenix</strong> is an income-oriented autocallable note paying periodic conditional coupons (e.g., quarterly/annually if Spot &ge; Coupon Barrier, typically 70%–80%) with early redemption if Spot &ge; Autocall Barrier (typically 100%), and downside capital protection down to a Knock-In barrier (typically 60%).</p>
+            <div class="formula-box">
+              Phoenix = ZCB + <strong>Short Put Down-and-In (KI)</strong> + <strong>Long Strip of Knock-Out Digital Calls</strong> (Coupons) + <strong>Autocall Feature</strong>
+            </div>
             <ul>
-              <li><code>Zero-Coupon Bond</code> (Provides the capital protection)</li>
-              <li><code>+ Short Put Down-and-In (KI)</code> (Generates premium, puts capital at risk if barrier is breached)</li>
-              <li><code>+ Long a strip of Digital Options</code> (To pay the conditional periodic coupons)</li>
-              <li><code>+ Long Autocall Options</code> (To trigger early redemption if the spot is above the autocall barrier)</li>
+              <li><strong>Short Put Down-and-In (e.g., K = 100%, KI = 60%):</strong> Generates the option premium that funds the coupons; exposes capital 1-for-1 only if the KI barrier is breached.</li>
+              <li><strong>Long Strip of Autocallable (Up-and-Out) Digital Calls:</strong> Pays each periodic coupon if Spot &ge; Coupon Barrier (and the product has not already autocalled).</li>
+              <li><strong>"Rising from its ashes" (Memory Effect):</strong> If Spot dips below the coupon barrier on an observation date, the coupon is missed — <em>but stored in memory</em>. On any later observation date when Spot closes back above the coupon barrier, the note pays the current coupon <strong>plus all previously missed coupons</strong>.</li>
             </ul>
-            <p><strong>Rising from its ashes:</strong> It features a "Memory Effect." If the market crashes below the coupon barrier, you miss your coupon (the bird dies). If the market later recovers above the barrier, the product pays the current coupon <strong>plus all previously missed coupons</strong> (the bird rises from its ashes).</p>
             
-            <svg viewBox="0 0 320 170" style="width:100%; height:auto; background:linear-gradient(180deg,#fef2f2 0%,#f8fafc 100%); border-radius:12px; margin-top:15px; padding:10px;" xmlns="http://www.w3.org/2000/svg">
-                <line x1="30" y1="140" x2="300" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                <line x1="30" y1="15" x2="30" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                
-                <line x1="30" y1="90" x2="300" y2="90" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
-                <text x="5" y="93" font-size="8" fill="#64748b">100%</text>
-                
-                <line x1="120" y1="140" x2="120" y2="50" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
-                <text x="110" y="152" font-size="8" fill="#ef4444">KI (60%)</text>
-                <line x1="200" y1="140" x2="200" y2="50" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,2"/>
-                <text x="180" y="152" font-size="8" fill="#3b82f6">Autocall (100%)</text>
-                
-                <line x1="30" y1="132.5" x2="120" y2="110" stroke="#ef4444" stroke-width="3"/>
-                <line x1="120" y1="90" x2="200" y2="90" stroke="#f59e0b" stroke-width="3"/>
-                <circle cx="120" cy="90" r="3" fill="#f59e0b"/>
-                <circle cx="120" cy="110" r="3" fill="white" stroke="#ef4444" stroke-width="2"/>
-                
-                <line x1="200" y1="90" x2="300" y2="90" stroke="#10b981" stroke-width="3"/>
-                <circle cx="200" cy="90" r="3" fill="#10b981"/>
-                
-                <text x="40" y="115" font-size="8" fill="#ef4444">Capital Loss</text>
-                <text x="145" y="85" font-size="8" fill="#f59e0b">Capital Protected</text>
-                <text x="220" y="85" font-size="8" fill="#10b981">Autocalled (100%)</text>
-                
-                <rect x="50" y="20" width="220" height="20" fill="#f1f5f9" rx="4"/>
-                <text x="160" y="33" font-size="8" fill="#334155" text-anchor="middle">+ Periodic Coupons (if Spot > Coupon Barrier)</text>
-            </svg>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Phoenix Redemption Payoff at Maturity (Excl. Coupons)</div>
+                <svg viewBox="0 0 320 180" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="40" y1="150" x2="300" y2="150" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="40" y1="155" x2="40" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="300,147 307,150 300,153" fill="#64748B"/>
+                  <polygon points="37,15 40,8 43,15" fill="#64748B"/>
+                  <!-- 100% Par line -->
+                  <line x1="40" y1="75" x2="295" y2="75" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <text x="8" y="79" font-size="9" fill="#94A3B8" font-family="sans-serif">100%</text>
+                  <!-- KI & Autocall barriers -->
+                  <line x1="130" y1="150" x2="130" y2="42" stroke="#C45B67" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="112" y="165" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">KI (60%)</text>
+                  <line x1="210" y1="150" x2="210" y2="42" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="186" y="165" font-size="9" fill="#60A5FA" font-weight="bold" font-family="sans-serif">Autocall (100%)</text>
+                  <!-- Payoff lines -->
+                  <line x1="45" y1="142" x2="130" y2="108" stroke="#C45B67" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="130" y1="75" x2="210" y2="75" stroke="#C8A24A" stroke-width="2.5"/>
+                  <line x1="210" y1="75" x2="295" y2="75" stroke="#42A67A" stroke-width="2.5"/>
+                  <circle cx="130" cy="75" r="3.5" fill="#C8A24A"/>
+                  <circle cx="130" cy="108" r="3.5" fill="#0B0D11" stroke="#C45B67" stroke-width="2"/>
+                  <circle cx="210" cy="75" r="3.5" fill="#42A67A"/>
+                  <!-- Labels -->
+                  <text x="48" y="122" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">Capital Loss</text>
+                  <text x="138" y="67" font-size="9" fill="#C8A24A" font-weight="bold" font-family="sans-serif">Par Protected</text>
+                  <text x="218" y="67" font-size="9" fill="#42A67A" font-weight="bold" font-family="sans-serif">Autocall (100%)</text>
+                  <rect x="62" y="18" width="216" height="20" fill="#171B24" stroke="#2E3545" rx="2"/>
+                  <text x="170" y="31" font-size="8.5" fill="#C8A24A" text-anchor="middle" font-family="sans-serif">+ Periodic Memory Coupons if Spot &ge; Coupon Barrier</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -285,42 +363,48 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Decomposition & Outcomes</h4>
-            <p>An Athena is a pure "growth" autocallable. It pays <strong>no periodic coupons</strong>. Instead, it pays a massive accumulated "snowball" coupon if, and only if, the product autocalls or matures above its barrier.</p>
-            <p><strong>Decomposition:</strong> <code>ZCB + Short Put Down-and-In + Long Autocall Options (Snowball)</code></p>
-            
-            <h4>The 3 Possible Outcomes</h4>
+            <h4>Decomposition &amp; The 3 Possible Outcomes</h4>
+            <p>An <strong>Athena</strong> is a pure "snowball" autocallable with <strong>no periodic coupons</strong>. It pays a single accumulated coupon <em>only</em> upon early autocall or at maturity above the redemption barrier.</p>
+            <div class="formula-box">
+              Athena = ZCB + <strong>Short Put Down-and-In (KI)</strong> + <strong>Long Strip of Snowball Autocall Digitals</strong>
+            </div>
             <ol>
-              <li><strong>Autocall (Bullish/Flat):</strong> On an observation date, the Spot is above the Autocall Barrier. The product immediately matures and pays back 100% of Capital + the Snowball Coupon (e.g. 10% × Years elapsed).</li>
-              <li><strong>Safe Haven (Bearish but above KI):</strong> The product never autocalls. At final maturity, the Spot is below the Autocall Barrier, but above the Knock-In barrier (e.g. 60%). The product pays back exactly 100% of Capital, with 0% coupon. (You earned 0%).</li>
-              <li><strong>Capital Loss (Severe Bearish):</strong> At final maturity, the Spot is below the Knock-In barrier. Capital protection vanishes. You suffer 1-for-1 losses with the underlying index (e.g., if the index is down 45%, you lose 45% of your capital).</li>
+              <li><strong>Early Autocall / Positive Maturity (Spot &ge; Autocall Barrier, e.g. 100%):</strong> Note redeems early (or at maturity) paying <strong>100% + (Coupon × Elapsed Years)</strong>.</li>
+              <li><strong>Safe Haven / Neutral Maturity (KI Barrier &le; Spot &lt; Autocall Barrier):</strong> Never autocalled, finishes between e.g. 60% and 100% &rArr; returns <strong>100% of capital, 0% coupon</strong>.</li>
+              <li><strong>Capital Loss (Spot &lt; KI Barrier, e.g. 60%):</strong> Capital protection disappears &rArr; 1-for-1 loss from initial strike 100% (e.g., if index finishes at 55%, you receive 55%).</li>
             </ol>
             
-            <svg viewBox="0 0 320 170" style="width:100%; height:auto; background:linear-gradient(180deg,#eff6ff 0%,#f8fafc 100%); border-radius:12px; margin-top:15px; padding:10px;" xmlns="http://www.w3.org/2000/svg">
-                <line x1="30" y1="140" x2="300" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                <line x1="30" y1="15" x2="30" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                
-                <line x1="30" y1="90" x2="300" y2="90" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
-                <text x="5" y="93" font-size="8" fill="#64748b">100%</text>
-                
-                <line x1="120" y1="140" x2="120" y2="50" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
-                <text x="110" y="152" font-size="8" fill="#ef4444">KI (60%)</text>
-                <line x1="200" y1="140" x2="200" y2="50" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,2"/>
-                <text x="180" y="152" font-size="8" fill="#3b82f6">Autocall (100%)</text>
-                
-                <line x1="30" y1="132.5" x2="120" y2="110" stroke="#ef4444" stroke-width="3"/>
-                <line x1="120" y1="90" x2="200" y2="90" stroke="#f59e0b" stroke-width="3"/>
-                <circle cx="120" cy="90" r="3" fill="#f59e0b"/>
-                <circle cx="120" cy="110" r="3" fill="white" stroke="#ef4444" stroke-width="2"/>
-                
-                <line x1="200" y1="65" x2="300" y2="65" stroke="#10b981" stroke-width="3"/>
-                <circle cx="200" cy="65" r="3" fill="#10b981"/>
-                <circle cx="200" cy="90" r="3" fill="white" stroke="#f59e0b" stroke-width="2"/>
-                
-                <text x="40" y="115" font-size="8" fill="#ef4444">Capital Loss</text>
-                <text x="135" y="85" font-size="8" fill="#f59e0b">Safe Haven</text>
-                <text x="220" y="60" font-size="8" fill="#10b981">Autocall + Snowball</text>
-            </svg>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Athena Payoff at Maturity</div>
+                <svg viewBox="0 0 320 180" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="40" y1="150" x2="300" y2="150" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="40" y1="155" x2="40" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="300,147 307,150 300,153" fill="#64748B"/>
+                  <polygon points="37,15 40,8 43,15" fill="#64748B"/>
+                  <line x1="40" y1="85" x2="295" y2="85" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <text x="8" y="89" font-size="9" fill="#94A3B8" font-family="sans-serif">100%</text>
+                  <!-- Barriers -->
+                  <line x1="130" y1="150" x2="130" y2="35" stroke="#C45B67" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="112" y="165" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">KI (60%)</text>
+                  <line x1="210" y1="150" x2="210" y2="35" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="186" y="165" font-size="9" fill="#60A5FA" font-weight="bold" font-family="sans-serif">Autocall (100%)</text>
+                  <!-- Payoff lines -->
+                  <line x1="45" y1="142" x2="130" y2="112" stroke="#C45B67" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="130" y1="85" x2="210" y2="85" stroke="#C8A24A" stroke-width="2.5"/>
+                  <line x1="210" y1="52" x2="295" y2="52" stroke="#42A67A" stroke-width="2.5"/>
+                  <circle cx="130" cy="85" r="3.5" fill="#C8A24A"/>
+                  <circle cx="130" cy="112" r="3.5" fill="#0B0D11" stroke="#C45B67" stroke-width="2"/>
+                  <circle cx="210" cy="52" r="3.5" fill="#42A67A"/>
+                  <circle cx="210" cy="85" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <!-- Labels -->
+                  <text x="48" y="122" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">Capital Loss</text>
+                  <text x="140" y="77" font-size="9" fill="#C8A24A" font-weight="bold" font-family="sans-serif">Safe Haven</text>
+                  <text x="216" y="44" font-size="9" fill="#42A67A" font-weight="bold" font-family="sans-serif">100% + Snowball</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -335,35 +419,46 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The Downside Buffer</h4>
-            <p>An Airbag certificate provides upside participation in an index, while offering a "buffer" against downside risk (e.g., the first 20% of losses are absorbed by the airbag). However, if the index falls <em>beyond</em> the buffer, the investor starts taking losses.</p>
-            <p><strong>Structure:</strong> <code>Long Underlying + Long Put Spread (Long ATM Put + Short OTM Put)</code></p>
+            <h4>The Downside Buffer (Cushioned Participation)</h4>
+            <p>An <strong>Airbag certificate</strong> offers upside participation in an underlying while absorbing the first <i>(1 − B)</i> of downside losses (e.g., a 20% buffer down to <i>B = 80%</i>). Unlike a Knock-In barrier (which jumps abruptly to a −20% loss the instant 80% is breached), an Airbag loses money <em>gradually from the buffer level</em> — though often with <strong>gearing (1 / B)</strong> below <i>B</i> so that zero spot still equals zero payoff.</p>
+            <div class="formula-box">
+              Standard Geared Airbag = ZCB + <strong>Long ATM Call (K = 100%)</strong> − <strong>(1 / B) × Short OTM Put (K = B)</strong>
+            </div>
+            <p><em>(Equivalently, an ungeared buffer note is <code>Long Underlying + Long ATM Put(100%) − Short OTM Put(B)</code>, i.e., Long Stock + Long Put Spread.)</em></p>
+
+            <h4>Vega Exposure (Sign Flips With Spot!)</h4>
             <ul>
-              <li>The <strong>Long ATM Put</strong> protects your capital completely.</li>
-              <li>The <strong>Short OTM Put</strong> (e.g. at 80%) removes the protection below that barrier, cheapening the structure.</li>
+              <li><strong>At Issuance / Near ATM (100%):</strong> You are <strong>Vega Positive (&nu; &gt; 0)</strong> because the Long ATM Call (or Long ATM Put) has much higher Vega than the Short OTM Put at 80%.</li>
+              <li><strong>If Spot Drops Toward the Buffer (80%):</strong> The Short OTM Put becomes ATM and dominates &rArr; your Vega <strong>flips Negative (&nu; &lt; 0)</strong>!</li>
             </ul>
-            <p><strong>Vega Exposure:</strong> You are strictly <strong>Vega Positive</strong>. Because you are Long an ATM Put (which has very high Vega) and Short an OTM Put (which has much lower Vega), your net position is heavily Long Vega. You want volatility to increase.</p>
             
-            <svg viewBox="0 0 320 170" style="width:100%; height:auto; background:linear-gradient(180deg,#f5f3ff 0%,#f8fafc 100%); border-radius:12px; margin-top:15px; padding:10px;" xmlns="http://www.w3.org/2000/svg">
-                <line x1="30" y1="140" x2="300" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                <line x1="30" y1="15" x2="30" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                
-                <line x1="30" y1="90" x2="300" y2="90" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,4"/>
-                <text x="5" y="93" font-size="8" fill="#64748b">100%</text>
-                
-                <line x1="160" y1="140" x2="160" y2="50" stroke="#8b5cf6" stroke-width="1" stroke-dasharray="2,2"/>
-                <text x="145" y="152" font-size="8" fill="#8b5cf6">Buffer (80%)</text>
-                <line x1="200" y1="140" x2="200" y2="50" stroke="#3b82f6" stroke-width="1" stroke-dasharray="2,2"/>
-                <text x="190" y="152" font-size="8" fill="#3b82f6">Initial (100%)</text>
-                
-                <line x1="30" y1="130.6" x2="160" y2="90" stroke="#ef4444" stroke-width="3"/>
-                <line x1="160" y1="90" x2="200" y2="90" stroke="#8b5cf6" stroke-width="3"/>
-                <line x1="200" y1="90" x2="300" y2="65" stroke="#10b981" stroke-width="3"/>
-                
-                <text x="70" y="110" font-size="8" fill="#ef4444">Geared Loss</text>
-                <text x="165" y="85" font-size="8" fill="#8b5cf6">Airbag</text>
-                <text x="240" y="70" font-size="8" fill="#10b981">Upside</text>
-            </svg>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Airbag Certificate Payoff (80% Buffer)</div>
+                <svg viewBox="0 0 320 180" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="40" y1="150" x2="300" y2="150" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="40" y1="155" x2="40" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="300,147 307,150 300,153" fill="#64748B"/>
+                  <polygon points="37,15 40,8 43,15" fill="#64748B"/>
+                  <line x1="40" y1="85" x2="295" y2="85" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <text x="8" y="89" font-size="9" fill="#94A3B8" font-family="sans-serif">100%</text>
+                  <!-- Buffer & Initial -->
+                  <line x1="155" y1="150" x2="155" y2="45" stroke="#A78BFA" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="132" y="165" font-size="9" fill="#A78BFA" font-weight="bold" font-family="sans-serif">Buffer (80%)</text>
+                  <line x1="205" y1="150" x2="205" y2="45" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="190" y="165" font-size="9" fill="#60A5FA" font-weight="bold" font-family="sans-serif">100%</text>
+                  <!-- Payoff -->
+                  <line x1="45" y1="145" x2="155" y2="85" stroke="#C45B67" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="155" y1="85" x2="205" y2="85" stroke="#A78BFA" stroke-width="2.5"/>
+                  <line x1="205" y1="85" x2="295" y2="35" stroke="#42A67A" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Labels -->
+                  <text x="58" y="114" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">Geared Loss (1/B)</text>
+                  <text x="160" y="77" font-size="9" fill="#A78BFA" font-weight="bold" font-family="sans-serif">Airbag</text>
+                  <text x="235" y="55" font-size="9" fill="#42A67A" font-weight="bold" font-family="sans-serif">Upside</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -378,11 +473,19 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Credit Exposure</h4>
-            <p>A Credit Linked Note (CLN) is a structured product where the performance is linked to the <strong>credit risk</strong> (risk of default) of a reference entity (e.g., a company like Air France, or a sovereign State), rather than an equity index.</p>
-            <p><strong>Structure:</strong> <code>Zero-Coupon Bond + Short CDS (Credit Default Swap)</code></p>
-            <p>The investor acts as an insurer. They sell a CDS to the bank, collecting premium which boosts their yield. In exchange, if a "Credit Event" (bankruptcy, restructuring, default) occurs on the reference entity, the product terminates and the investor loses capital (they only recover the default Recovery Rate, e.g., 40%).</p>
-            <p><strong>Main Risks:</strong> Credit Risk of the reference entity, Credit Risk of the issuer of the note, and Interest Rate Risk (since it behaves largely like a bond).</p>
+            <h4>Definition &amp; Structure</h4>
+            <p>A <strong>Credit Linked Note (CLN)</strong> is a funded debt security whose redemption and coupons depend on the <strong>creditworthiness of a reference entity</strong> (a corporate, sovereign, or credit index like iTraxx / CDX).</p>
+            <div class="formula-box">
+              CLN = Bank Bond (Risk-Free / Funding Rate) + <strong>Short CDS (Sell Credit Protection)</strong> on Reference Entity
+            </div>
+            <p>The investor receives an enhanced coupon equal to <code>Issuer Funding Rate + Reference CDS Spread</code>. If <strong>no credit event</strong> occurs before maturity, the note redeems at 100%. If a <strong>Credit Event</strong> occurs (bankruptcy, failure to pay, restructuring), the note terminates early and pays only the <strong>Recovery Rate</strong> (typically ~40% for senior unsecured debt).</p>
+
+            <h4>Main Risks</h4>
+            <ul>
+              <li><strong>Reference Entity Credit Risk:</strong> Default or credit spread widening (mark-to-market loss).</li>
+              <li><strong>Double-Default / Issuer Credit Risk:</strong> The investor is exposed to <em>both</em> the reference entity AND the issuing bank (plus <strong>Wrong-Way Risk</strong> if both are correlated, e.g., a French bank issuing a CLN on another French bank!).</li>
+              <li><strong>Interest Rate (Duration) &amp; Liquidity Risk:</strong> Fixed-rate CLNs lose value when rates rise, and secondary liquidity is thinner than cash bonds.</li>
+            </ul>
           </div>
         </details>
       </div>
@@ -397,32 +500,48 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Profiting from Both Directions</h4>
-            <p>A Twin-Win allows the investor to gain absolute returns whether the market goes up OR down. If the market goes up 20%, you gain 20%. If the market drops 20%, you <em>still gain 20%</em> (the negative performance is transformed into a positive payoff). This "magic" only holds as long as the spot does not breach a downside barrier.</p>
-            <p><strong>Structure:</strong> <code>Zero-Coupon Bond + Long Call (for upside) + Long Put Down-and-Out (for downside)</code></p>
-            <p>The long Put Down-and-Out is what converts the falling market into positive returns. But because it is "Out", if the market crashes and hits the barrier, the Put instantly deactivates and becomes worthless, exposing you to the pure capital loss.</p>
+            <h4>Profiting From Both Up and Down Markets</h4>
+            <p>A <strong>Twin-Win</strong> converts <em>moderate negative performance</em> into a <strong>positive return</strong>: if the underlying rises +20% you make +20%, and if it falls −20% you <em>also</em> make +20% — provided a downside barrier (e.g., 60%) is never breached. If the barrier is breached, the downside bonus disappears and you suffer 1-for-1 capital loss.</p>
+            <div class="formula-box">
+              Capital-at-Risk Twin-Win = ZCB + <strong>Long Call (100%)</strong> + <strong>Long Put Down-and-Out (K=100%, H=60%)</strong> − <strong>Short Put Down-and-In (K=100%, H=60%)</strong>
+            </div>
+            <ul>
+              <li><strong>Long Call (100%):</strong> Captures upside performance above 100%.</li>
+              <li><strong>Long Put Down-and-Out (H = 60%):</strong> Generates positive return on downside moves between 100% and 60%, then knocks out if 60% is hit.</li>
+              <li><strong>Short Put Down-and-In (H = 60%):</strong> Finances the structure; activates if 60% is breached, causing 1-for-1 capital loss below 100%. <em>(Note: a 100% Capital-Guaranteed Twin-Win simply omits the Short Put DI.)</em></li>
+            </ul>
             
-            <svg viewBox="0 0 320 170" style="width:100%; height:auto; background:linear-gradient(180deg,#ecfdf5 0%,#f8fafc 100%); border-radius:12px; margin-top:15px; padding:10px;" xmlns="http://www.w3.org/2000/svg">
-                <defs><linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981" stop-opacity="0.2"/><stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/></linearGradient></defs>
-                <line x1="30" y1="140" x2="300" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                <line x1="30" y1="15" x2="30" y2="140" stroke="#94a3b8" stroke-width="1.5"/>
-                <polygon points="85,140 85,50 165,95 300,20 300,140" fill="url(#tw)"/>
-                <line x1="30" y1="95" x2="300" y2="95" stroke="#10b981" stroke-width="1" stroke-dasharray="5,3"/>
-                <text x="260" y="90" font-size="8" fill="#10b981" font-weight="600">100%</text>
-                <rect x="83" y="20" width="2" height="120" fill="#ef4444" opacity="0.3" rx="1"/>
-                <text x="55" y="135" font-size="8" fill="#ef4444" font-weight="600">Barrier</text>
-                <rect x="163" y="20" width="2" height="120" fill="#3b82f6" opacity="0.2" rx="1"/>
-                <text x="170" y="135" font-size="8" fill="#3b82f6">Initial</text>
-                <polyline points="30,140 85,140 85,50 165,95 300,20" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="165" cy="95" r="5" fill="white" stroke="#10b981" stroke-width="2"/>
-                <circle cx="85" cy="50" r="4" fill="white" stroke="#ef4444" stroke-width="2"/>
-                <text x="90" y="45" font-size="7" fill="#059669">Gain ↑</text>
-                <text x="240" y="18" font-size="7" fill="#059669">Gain ↑</text>
-                <text x="35" y="125" font-size="7" fill="#ef4444">Loss ↓</text>
-                <text x="100" y="75" font-size="7" fill="#64748b" transform="rotate(-40,100,75)">Drop = Gain!</text>
-                <text x="220" y="55" font-size="7" fill="#64748b" transform="rotate(-25,220,55)">Rise = Gain</text>
-                <text x="160" y="160" font-size="9" fill="#64748b" text-anchor="middle">Underlying Performance →</text>
-            </svg>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Twin-Win Payoff at Maturity (Barrier = 60%)</div>
+                <svg viewBox="0 0 320 180" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="40" y1="150" x2="300" y2="150" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="40" y1="155" x2="40" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="300,147 307,150 300,153" fill="#64748B"/>
+                  <polygon points="37,15 40,8 43,15" fill="#64748B"/>
+                  <!-- 100% Par line -->
+                  <line x1="40" y1="95" x2="295" y2="95" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <text x="8" y="99" font-size="9" fill="#94A3B8" font-family="sans-serif">100%</text>
+                  <!-- Barrier & Initial -->
+                  <line x1="110" y1="150" x2="110" y2="30" stroke="#C45B67" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="90" y="165" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">Barrier (60%)</text>
+                  <line x1="185" y1="150" x2="185" y2="30" stroke="#60A5FA" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="172" y="165" font-size="9" fill="#60A5FA" font-weight="bold" font-family="sans-serif">100%</text>
+                  <!-- Payoff: Loss below 60%, V-gain above 60% -->
+                  <line x1="45" y1="145" x2="110" y2="122" stroke="#C45B67" stroke-width="2.5" stroke-linecap="round"/>
+                  <line x1="110" y1="122" x2="110" y2="52" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
+                  <polyline points="110,52 185,95 292,32" fill="none" stroke="#42A67A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="110" cy="52" r="3.5" fill="#42A67A"/>
+                  <circle cx="110" cy="122" r="3.5" fill="#0B0D11" stroke="#C45B67" stroke-width="2"/>
+                  <circle cx="185" cy="95" r="3.5" fill="#C8A24A"/>
+                  <!-- Labels -->
+                  <text x="48" y="128" font-size="9" fill="#C45B67" font-weight="bold" font-family="sans-serif">Loss</text>
+                  <text x="116" y="45" font-size="8.5" fill="#42A67A" font-weight="bold" font-family="sans-serif">Drop = Gain (+40%)</text>
+                  <text x="232" y="45" font-size="8.5" fill="#42A67A" font-weight="bold" font-family="sans-serif">Rise = Gain</text>
+                </svg>
+              </div>
+            </div>
           </div>
         </details>
       </div>
@@ -437,10 +556,17 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Barrier Mechanics & Hedging</h4>
-            <p>A Put Down-and-In (Knock-In Put) is an exotic option that pays nothing unless the underlying asset drops and hits a specific barrier, at which point it activates ("knocks in") and becomes a standard Vanilla Put.</p>
-            <p><strong>Delta Behavior:</strong> You correctly noted the discontinuity. As the spot approaches the barrier from above, the Delta of the Knock-In Put explodes (massive Gamma). The moment the barrier is touched, the option activates, instantly becoming a deep In-The-Money Vanilla Put, meaning its Delta jumps instantly to near -100%.</p>
-            <p><strong>Hedging a Short KI Put:</strong> If the bank is short the KI Put (which they are when selling Phoenix/Athena), their delta drops off a cliff as the spot approaches the barrier. To remain delta-neutral, the trader must <strong>aggressively sell the underlying asset</strong> as it falls towards the barrier. This massive selling often pushes the asset down into the barrier, creating what is known in trading as the "Pinning" or "Magnet" effect.</p>
+            <h4>Barrier Mechanics &amp; Delta Spike</h4>
+            <p>A <strong>Put Down-and-In (KI Put)</strong> with strike <i>K = 100%</i> and barrier <i>H = 60%</i> pays nothing unless spot touches or falls below <i>H</i>, at which point it activates into a deep ITM Vanilla Put (already worth ~40% of notional!).</p>
+            <ul>
+              <li><strong>Delta Behavior Near the Barrier:</strong> As spot approaches <i>H = 60%</i> from above (especially close to maturity), a tiny downward move drastically raises the probability of activating a huge ~40% payout. Thus the <strong>Long KI Put's Delta plunges far below −100%</strong> (e.g., −200% to −300%!), then <strong>snaps back to −100%</strong> the instant <i>H</i> is crossed (because it is now a standard deep-ITM Vanilla Put).</li>
+              <li><strong>Hedging a Short KI Put:</strong> If you are <strong>short</strong> the KI Put, your Delta is <em>strongly positive</em> (e.g., +200%) just above <i>H</i> and drops abruptly to +100% once breached. As spot falls toward <i>H</i>, your positive Delta grows (you are <strong>Short Gamma</strong>), forcing you to <strong>aggressively sell shares</strong> into a falling market — which can push spot straight into the barrier (<strong>Pinning / Barrier-Pushing Effect</strong>). Once breached, your Delta drops back to +100%, forcing you to buy back the excess short shares.</li>
+            </ul>
+
+            <div class="pro-tip-box">
+              <strong>Practical Desk Hedge (Barrier Shift / Over-Hedging):</strong><br>
+              Because dynamic delta-hedging a short KI Put near expiry has explosive Gamma/gap risk, desks <strong>over-hedge statically</strong> by pricing/hedging the barrier slightly higher (a conservative <em>barrier shift</em>, e.g., pricing at 62% when the client barrier is 60%) or using tight <strong>Put Spreads</strong> to cap the maximum Delta jump!
+            </div>
           </div>
         </details>
       </div>
@@ -460,15 +586,19 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Coupon Optimization Strategies</h4>
-            <p>To pay a higher coupon, the structuring desk needs to collect more premium from the embedded options. You must convince the client to take on more risk in exchange for yield:</p>
+            <h4>Structuring Levers to Boost the Coupon</h4>
+            <p>To increase the coupon, you must either <strong>collect more option premium</strong> (client takes more risk), <strong>reduce the cost of the coupons</strong>, or <strong>increase the funding/dividend carry</strong>:</p>
             <ol>
-              <li><strong>Raise the Capital Knock-In Barrier (e.g., from 60% to 80%):</strong> Selling a Put with a closer barrier means a much higher probability of taking a loss, so the premium collected is vastly higher.</li>
-              <li><strong>Lower the Autocall Barrier (e.g., from 100% to 90%):</strong> Makes it easier for the product to be called away early. The bank prices in a shorter lifespan and less coupon payouts, increasing the annual coupon rate.</li>
-              <li><strong>Pick a Riskier Underlying (Higher Volatility):</strong> Higher implied volatility makes the Put D&I you are selling much more expensive, generating more premium to fund the coupon.</li>
-              <li><strong>Pick an Underlying with High Dividends:</strong> Dividends lower the forward price of the asset, making the Put you sell more expensive. Also, structured products usually do not pass dividends to the client—the bank keeps them to fund the structure.</li>
-              <li><strong>Increase Maturity:</strong> More time = higher option premium collected.</li>
+              <li><strong>Raise the Capital KI Barrier (e.g., 60% &rarr; 75%) or Switch European &rarr; American Barrier:</strong> Makes the Short Put Down-and-In much more likely to trigger &rArr; more premium collected.</li>
+              <li><strong>Raise the Coupon Barrier (e.g., 60% &rarr; 80%) or Remove the Memory Feature:</strong> Makes the strip of coupon digitals cheaper to buy, allowing a higher headline coupon rate.</li>
+              <li><strong>Switch to a Worst-Of Basket (e.g., 3 stocks with low correlation):</strong> Dramatically increases the Short Put premium (dispersion risk).</li>
+              <li><strong>Pick a Higher-Volatility or Higher-Dividend Underlying (or a Decrement Index):</strong> Higher vol and higher dividends both make the Short Put more expensive; a fixed-dividend decrement index also removes bank dividend risk.</li>
+              <li><strong>Extend Maturity (e.g., 3Y &rarr; 5Y) or Lower the Autocall Barrier (Step-Down):</strong> Gives more ZCB discount and higher option premium.</li>
+              <li><strong>Switch from Phoenix to Athena:</strong> Removing periodic coupons concentrates the entire budget into a larger snowball coupon.</li>
             </ol>
+            <div class="pro-tip-box">
+              <strong>Sales Etiquette:</strong> Always frame these as a <strong>risk–reward trade-off</strong> with the client — ask <em>which</em> risk they are willing to take (more downside barrier risk, stock-specific risk, or fewer guaranteed coupons) rather than blindly cranking up risk!
+            </div>
           </div>
         </details>
       </div>
@@ -483,13 +613,16 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Maximizing the Put Premium</h4>
-            <p>To make the Put Down-and-In more expensive (meaning the bank pays the client more premium, funding a higher coupon), you must increase the probability that it knocks in and creates a loss:</p>
+            <h4>Maximizing the Put Down-and-In Value</h4>
+            <p>Anything that increases the probability of hitting the downside barrier <i>H</i> or increases the severity of loss below strike <i>K</i> makes the Put D&amp;I more expensive:</p>
             <ul>
-              <li><strong>Raise the Barrier:</strong> Moving it from 50% to 80% makes it much more likely to be hit. A higher barrier is riskier, and therefore more expensive.</li>
-              <li><strong>Increase Implied Volatility:</strong> Higher volatility means a higher chance of large downswings hitting the barrier.</li>
-              <li><strong>Increase Maturity:</strong> More time for the market to crash.</li>
-              <li><strong>Increase Dividends:</strong> High expected dividends lower the forward price of the underlying, bringing it closer to the downside barrier.</li>
+              <li><strong>Raise the Barrier Level (<i>H</i> &uarr;):</strong> Moving <i>H</i> closer to spot (e.g., 60% &rarr; 80%) sharply raises knock-in probability.</li>
+              <li><strong>Switch Observation from European to American (Continuous):</strong> Continuous monitoring is far easier to breach than a single maturity observation (<code>American KI &gt; European KI</code>).</li>
+              <li><strong>Increase Implied Volatility (<i>&sigma;</i> &uarr;) &amp; Downside Skew:</strong> Fatter left tails raise both barrier-touch probability and expected put payout.</li>
+              <li><strong>Increase Maturity (<i>T</i> &uarr;):</strong> More time for the underlying to drop below <i>H</i>.</li>
+              <li><strong>Increase Expected Dividends (<i>q</i> &uarr;):</strong> Lowers the forward price <code>F = S·e<sup>(r−q)T</sup></code>, drifting spot closer to the downside barrier.</li>
+              <li><strong>Lower Interest Rates (<i>r</i> &darr;):</strong> Also lowers the forward price (and reduces discounting of the put payout).</li>
+              <li><strong>Add Worst-Of Underlyings with Lower Correlation (<i>&rho;</i> &darr;):</strong> More independent stocks = much higher chance at least one breaches <i>H</i>.</li>
             </ul>
           </div>
         </details>
@@ -505,20 +638,40 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Client Profiling</h4>
-            <p><strong>Risk-Averse Client:</strong></p>
-            <ul>
-              <li>100% Capital Guaranteed (using a ZCB).</li>
-              <li>Broad, diversified underlyings (e.g., S&P 500, EuroStoxx 50).</li>
-              <li>Shorter maturities (less time exposure).</li>
-              <li>Participation (Growth) rather than Yield Enhancement.</li>
-            </ul>
-            <p><strong>Risk-Seeking Client:</strong></p>
-            <ul>
-              <li>Yield Enhancement (Phoenix, Reverse Convertibles) with Capital at Risk.</li>
-              <li>Worst-Of baskets (e.g., Worst-Of 3 volatile single stocks) to maximize correlation and volatility premium.</li>
-              <li>High capital Knock-In barriers (e.g., 80%) to squeeze out massive double-digit coupons.</li>
-            </ul>
+            <h4>Client Profiling Comparison</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Risk-Averse Client</th>
+                    <th>Risk-Seeking Client</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Product Family</strong></td>
+                    <td>Capital-Guaranteed Participation (ZCB + Call / Call Spread) or Deep-Buffer Airbag.</td>
+                    <td>Yield Enhancement (Phoenix, Athena, BRC) with Capital at Risk.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Capital Protection</strong></td>
+                    <td>95%–100% guaranteed at maturity.</td>
+                    <td>Conditional KI barrier (e.g., 60%–75%, European or American).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Underlying</strong></td>
+                    <td>Broad diversified index (EuroStoxx 50, S&amp;P 500) or low-vol blue chips.</td>
+                    <td>Worst-Of basket of 3 volatile single stocks (low correlation) for high coupons.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Issuer Credit</strong></td>
+                    <td>High-grade / AA-rated bank or collateralized note.</td>
+                    <td>Willing to accept higher funding spread for extra yield.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </details>
       </div>
@@ -533,13 +686,13 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The Core Sensitivities</h4>
-            <p>While <i>Δ</i> (Spot) always matters, the two structural drivers of an autocall's price are <strong>Vega (<i>ν</i>)</strong> and <strong>Rho (<i>ρ</i>)</strong>.</p>
+            <h4>The 5 Core Drivers of Autocall Pricing</h4>
             <ul>
-              <li><strong>Vega (Volatility):</strong> Volatility dictates whether we hit the autocall barrier or the downside barrier. An autocall is essentially a massive strip of options (Put D&I, Digital Calls). Vega determines their price.</li>
-              <li><strong>Rho (Interest Rates):</strong> Rates determine the discount factor of the Zero-Coupon Bond. Higher rates = cheaper bond = more budget to buy options = much better product terms.</li>
-              <li><strong>Dividends (<i>q</i>):</strong> Extremely important, as the bank uses the forfeited implied dividends to fund the structure.</li>
-              <li><strong>Correlation:</strong> If it's a "Worst-Of" product, correlation is arguably the single most important Greek.</li>
+              <li><strong>Vega (<i>&nu;</i>) &amp; Downside Skew:</strong> Dominates the embedded Short Put Down-and-In and the autocall/coupon digitals. Higher vol &amp; steeper left skew make the short Put worth more (funding a higher coupon at issuance, but hurting mark-to-market once live).</li>
+              <li><strong>Dividends (<i>q</i>) &amp; Forward Price:</strong> Dividends directly shift the forward curve (<code>F = S·e<sup>(r−q)T</sup></code>), simultaneously affecting both the downside KI Put and the probability of hitting the autocall barrier.</li>
+              <li><strong>Rho (<i>&rho;</i>) / Funding Spread:</strong> Determines the discount of the Zero-Coupon Bond and the forward drift. Higher rates/funding spreads dramatically improve terms.</li>
+              <li><strong>Delta (<i>&Delta;</i>) &amp; Barrier Gamma (<i>&Gamma;</i>):</strong> Drives day-to-day mark-to-market — especially explosive near the KI barrier (pin risk) and just before autocall observation dates.</li>
+              <li><strong>Correlation (<i>&rho;<sub>ij</sub></i>) [for Worst-Of Autocalls]:</strong> Often the #1 exotic risk on a structuring desk — lower correlation raises the Worst-Of Put value and widens dispersion.</li>
             </ul>
           </div>
         </details>
@@ -555,11 +708,19 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Client vs Bank Exposure</h4>
-            <p><strong>You are SHORT Vega (<i>ν</i> &lt; 0)</strong></p>
-            <p>When you buy an autocall (Phoenix/Athena), you are inherently selling options to the bank. You sell a Put Down-and-In (taking the downside risk), and you sell Call options above the autocall barrier (capping your upside). Because you are a net seller of options, you are Short Vega. You want volatility to decrease (so you don't hit the downside barrier, and the product autocalls smoothly).</p>
-            <p><strong>You are SHORT Dividends</strong></p>
-            <p>When you hold a structured product on an index, you do not receive the dividends that the index pays. You forfeit them to the bank. The bank uses those expected future dividends to construct the product. Therefore, you are short dividends (if companies suddenly cut their dividends, the product performs worse than holding the stock).</p>
+            <h4>Investor's Live Mark-to-Market Exposure</h4>
+            <ul>
+              <li><strong>Short Vega (<i>&nu; &lt; 0</i>):</strong> By buying an autocall (Phoenix/Athena), you are a net <strong>seller of optionality</strong> — you sold a Put Down-and-In to the bank and capped your upside at the autocall barrier. Once live, you want implied volatility to <strong>fall</strong> so the downside KI barrier isn't threatened and the note redeems smoothly. <em>(Advanced nuance: if spot is deep below par and far from expiry on a high-coupon Athena, Vega can locally flip slightly positive near the autocall barrier — "autocall vega flip" — because you need vol to bounce back above 100%!)</em></li>
+              <li><strong>Short Dividends:</strong> You do not receive the stock's dividends (you forfeit them to the bank), AND higher expected dividends lower the forward price (<code>F = S·e<sup>(r−q)T</sup></code>). Therefore, once you hold a live autocall:
+                <ul>
+                  <li>If companies <strong>increase</strong> dividends &rArr; forward drops &rArr; the Put you sold becomes more expensive &amp; autocall becomes less likely &rArr; <strong>your autocall loses value</strong>.</li>
+                  <li>If companies <strong>cut</strong> dividends &rArr; forward rises &rArr; <strong>your autocall gains value</strong>!</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="warning-box">
+              <strong>Common Sign Flip Trap:</strong> Do not confuse <em>issuance pricing</em> with <em>live mark-to-market</em>! At issuance, higher dividends let the bank offer a higher coupon (good for a new buyer). Once you already <strong>own</strong> the autocall, you are <strong>Short Dividends</strong> — unexpected dividend <em>increases</em> hurt your mark-to-market, while dividend <em>cuts</em> help it!
+            </div>
           </div>
         </details>
       </div>
@@ -574,11 +735,14 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Higher Volatility = Higher Coupon</h4>
-            <p>If implied volatility (<i>σ</i>) is higher at emission, the coupon will be <strong>higher</strong>.</p>
-            <p><strong>Why?</strong> An autocallable product (like a Phoenix) involves the investor <strong>selling</strong> options to the bank (e.g., selling a Put Down-and-In). When market volatility is high, the premiums on all options increase. Because the investor is a net seller of options, they collect more premium upfront from the bank. The bank distributes this extra premium to the investor in the form of a higher annual coupon.</p>
+            <h4>Higher Volatility at Emission = Higher Coupon</h4>
+            <p>If implied volatility (<i>&sigma;</i>) is higher at the time of issuance, the coupon will be <strong>higher</strong>.</p>
+            <p><strong>Why?</strong> In a yield-enhancement autocall (Phoenix / Athena / BRC), the investor is <strong>selling</strong> a Put Down-and-In to the bank. Higher implied volatility increases the upfront premium of that short Put, giving the structuring desk a larger budget to pay a higher annual coupon.</p>
             <div class="formula-box">
-              Vol (<i>σ</i>) ↑ &nbsp;&nbsp;→&nbsp;&nbsp; Option Premium ↑ &nbsp;&nbsp;→&nbsp;&nbsp; Budget to pay Coupon ↑
+              Implied Vol (<i>&sigma;</i>) &uarr; &nbsp;&rArr;&nbsp; Short Put D&amp;I Premium &uarr; &nbsp;&rArr;&nbsp; Coupon Budget &uarr;
+            </div>
+            <div class="pro-tip-box">
+              <strong>Contrast With Capital-Guaranteed Notes:</strong> For a <strong>Capital-Guaranteed</strong> product (ZCB + <em>Long</em> Call), higher volatility makes the Call you <em>buy</em> more expensive &rArr; <strong>lower participation</strong>! Always check whether the client is net <em>short vol</em> (Autocall/BRC) or net <em>long vol</em> (Capital-Guaranteed).
             </div>
           </div>
         </details>
@@ -594,17 +758,17 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>The "Barrier Effect" on Greeks</h4>
-            <p>When the spot (<i>S</i>) approaches a Knock-In (KI) or Knock-Out (KO) barrier, the option's value undergoes a drastic discontinuity, causing the Greeks to explode:</p>
+            <h4>The "Barrier Effect" on Greeks (Discontinuity &amp; Sign Flips)</h4>
+            <p>Approaching a Knock-In (KI) or Knock-Out (KO) barrier — especially near expiry or when the option is deeply ITM at the barrier (e.g., Up-and-Out Call or Down-and-In Put with <i>H &lt; K</i>) — causes violent Greek behavior:</p>
             <ul>
-              <li><strong>Delta (<i>Δ</i>):</strong> Discontinuous (acts like a Dirac delta function). It jumps instantly from near 0 to near 1 (or -1) the moment the barrier is crossed.</li>
-              <li><strong>Gamma (<i>Γ</i>):</strong> Explodes to +∞ or -∞ just before the barrier, then violently flips sign once the barrier is breached.</li>
-              <li><strong>Vega (<i>ν</i>):</strong> Explodes. Near the barrier, a tiny change in volatility massively changes the probability of hitting the barrier.</li>
-              <li><strong>Theta (<i>θ</i>):</strong> Explodes. Time decay is extreme near the barrier because every passing day heavily impacts whether the option will survive or die.</li>
+              <li><strong>Price &amp; Delta (<i>&Delta;</i>):</strong> For a discontinuous payoff (like an ITM Knock-Out Call or a Digital), the price approaches a <strong>Heaviside step function</strong> at the barrier, so <strong>Delta spikes massively</strong> (exceeding &plusmn;100% of notional, behaving like a Dirac-delta spike at expiry) and then snaps discontinuously once the barrier is crossed.</li>
+              <li><strong>Gamma (<i>&Gamma;</i>):</strong> <strong>Explodes</strong> toward +&infin; or −&infin; just before the barrier, and <strong>violently flips sign</strong> across the barrier (e.g., a long KO option goes from huge negative Gamma just before knock-out to 0 after dying).</li>
+              <li><strong>Vega (<i>&nu;</i>):</strong> Explodes and can flip sign — near a KO barrier, higher vol increases the chance of dying (turning a long KO option <strong>Short Vega</strong>!).</li>
+              <li><strong>Theta (<i>&Theta;</i>):</strong> Explodes — every passing day dramatically shifts survival vs. breach probability (a long KO option right near the barrier can even have <strong>positive Theta</strong> because less time means less chance of knocking out!).</li>
             </ul>
             <div class="pro-tip-box">
-              <strong>Interview Trap & Follow-Up:</strong><br>
-              Mention <strong>Pinning Risk</strong>! Because <i>Γ</i> and <i>Δ</i> explode, banks hedging a short KI Put must aggressively sell the underlying as it approaches the barrier, often artificially pushing the spot directly into the barrier.
+              <strong>Desk Risk Management (Pinning &amp; Over-Hedging):</strong><br>
+              Dynamic delta-hedging fails near a barrier because of gap risk and exploding Gamma. Desks manage this via <strong>barrier shifting</strong> (conservative pricing/hedging buffer) and static <strong>Call/Put Spread over-hedges</strong> to cap maximum Delta.
             </div>
           </div>
         </details>
@@ -626,9 +790,21 @@
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
             <h4>The Worst-Of Mechanism</h4>
-            <p>A "Worst-Of" structure links the product's payoff entirely to the <strong>worst performing</strong> asset in a basket (e.g., Total, AXA, Sanofi). If Total is +10%, AXA is +5%, and Sanofi is -45%, the entire product's return is calculated based on Sanofi (-45%).</p>
-            <p><strong>Pricing comparison:</strong> The BRC with a Worst-Of 3 basket is <strong>much more expensive</strong> (meaning it pays a much higher coupon to the investor) than a single-underlying BRC.</p>
-            <p><strong>Why?</strong> The probability of <em>at least one</em> out of three stocks crashing and hitting the downside barrier is significantly higher than the probability of one specific stock hitting it. The investor takes on much more risk, so they demand a higher yield.</p>
+            <p>A <strong>Worst-Of</strong> structure links the product's redemption (and autocall/coupon barriers) strictly to the <strong>worst-performing asset</strong> in a basket (e.g., Total +10%, AXA +5%, Sanofi −45% &rArr; payoff is determined solely by Sanofi at −45%).</p>
+
+            <h4>Pricing Comparison (Distinguish the Put vs. the BRC Note!)</h4>
+            <ul>
+              <li><strong>The Embedded Put Option:</strong> The <strong>Worst-Of 3 Down-and-In Put is MUCH MORE EXPENSIVE</strong> than a single-underlying Put, because the probability that <em>at least one</em> of 3 stocks crashes below the barrier is far higher than for 1 stock alone.</li>
+              <li><strong>The BRC Note Itself (Since the Client SELLS the Put):</strong>
+                <ul>
+                  <li>For the <strong>same fixed coupon</strong>, the Worst-Of 3 BRC note is <strong>CHEAPER</strong> to buy (e.g., 92% vs. 100%).</li>
+                  <li>Equivalently, issued at <strong>par (100%)</strong>, the Worst-Of 3 BRC pays a <strong>MUCH HIGHER COUPON</strong> to compensate the investor for taking on the extra downside risk.</li>
+                </ul>
+              </li>
+            </ul>
+            <div class="warning-box">
+              <strong>Precision Trap:</strong> Never loosely say <em>"the Worst-Of BRC is more expensive"</em> — a structurer will immediately push back! State clearly: <strong>the Short Put is more expensive &rArr; the BRC note is cheaper for a fixed coupon (or pays a higher coupon at par).</strong>
+            </div>
           </div>
         </details>
       </div>
@@ -643,45 +819,231 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>Correlation Risk</h4>
-            <p>As the investor in a Worst-Of product, you are <strong>LONG correlation</strong>.</p>
-            <p><strong>Why?</strong> You want all the assets to move together (high correlation ≈ 1). If they move together, they act like a single asset. However, if correlation is low (they move independently), it is highly likely that while some stocks go up, <em>at least one</em> stock will crash and hit your downside barrier, ruining your capital protection.</p>
+            <h4>As the Investor: You Are LONG Correlation (Bank Is SHORT Correlation)</h4>
+            <p>When you buy a Worst-Of Autocall / BRC, you are <strong>selling a Worst-Of Put</strong> to the bank. Therefore, as the investor, you are <strong>LONG correlation (&rho; &uarr; helps your note)</strong>:</p>
+            <ul>
+              <li><strong>High Correlation (&rho; &rarr; +1):</strong> All stocks move together like a single stock — minimum dispersion, lowest probability that one outlier crashes alone and breaches your KI barrier. The Worst-Of Put is <em>cheapest</em>, so your BRC/Autocall is worth <em>more</em>.</li>
+              <li><strong>Low Correlation (&rho; &rarr; 0 or negative):</strong> Stocks move independently — high dispersion makes it much more likely that <em>at least one</em> stock crashes while others rally, triggering your downside loss. The Worst-Of Put becomes <em>very expensive</em>, hurting your note's value.</li>
+            </ul>
             <div class="formula-box">
-              Correlation ↓ &nbsp;&nbsp;→&nbsp;&nbsp; Probability of a single crash ↑ &nbsp;&nbsp;→&nbsp;&nbsp; Put value ↑
+              Correlation (<i>&rho;</i>) &uarr; &nbsp;&rArr;&nbsp; Dispersion &darr; &nbsp;&rArr;&nbsp; Worst-Of Put Price &darr; &nbsp;&rArr;&nbsp; Investor's Worst-Of Note Value &uarr;
             </div>
             <div class="pro-tip-box">
-              <strong>Interview Trap:</strong><br>
-              It is extremely counter-intuitive for beginners. Most people assume "diversification is good, so low correlation is good." In a Worst-Of, diversification is terrible because you only get the downside of the worst asset, never the upside of the best ones!
+              <strong>Why Banks Hold Massive Structural Short-Correlation Books:</strong><br>
+              Because retail and private banks buy billions of Worst-Of Autocalls every year (making clients <em>long</em> correlation), investment banks end up structurally <strong>long Worst-Of Puts = SHORT correlation</strong> — which they hedge by selling dispersion trades (long index vol / short single-stock vol) to hedge funds!
             </div>
           </div>
         </details>
       </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-24</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">I am long a basket put Down-and-In. Am I long or short correlation? Why?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-24</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">I am long a basket put Down-and-In. Am I long or short correlation? Why?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Crucial Distinction: Equally-Weighted Basket Put vs. Worst-Of Put!</h4>
+            <p>Never jump straight to an answer without distinguishing the two structures — they have <strong>opposite correlation signs</strong>:</p>
+            <ul>
+              <li><strong>1. Equally-Weighted Basket Put Down-and-In &rArr; LONG Correlation (+&rho;):</strong><br>
+              The payoff depends on the <em>average</em> performance of the basket: <code>B<sub>T</sub> = &sum; w<sub>i</sub> S<sub>i,T</sub></code>. By portfolio variance:
+              <div class="formula-box">
+                &sigma;<sub>Basket</sub><sup>2</sup> = &sum; w<sub>i</sub><sup>2</sup>&sigma;<sub>i</sub><sup>2</sup> + &sum;<sub>i&ne;j</sub> w<sub>i</sub>w<sub>j</sub>&rho;<sub>ij</sub>&sigma;<sub>i</sub>&sigma;<sub>j</sub>
+              </div>
+              Higher correlation reduces diversification and <strong>increases basket volatility</strong> &rArr; higher chance the basket average crashes through the KI barrier &rArr; the Long Basket Put becomes <strong>more valuable</strong>. You are <strong>LONG correlation</strong>!</li>
+              <li><strong>2. Worst-Of Put Down-and-In &rArr; SHORT Correlation (−&rho;):</strong><br>
+              The payoff depends on <code>min(S<sub>1,T</sub>, S<sub>2,T</sub>, ..., S<sub>n,T</sub>)</code>. Lower correlation increases dispersion across stocks, making it far more likely that <em>at least one</em> stock crashes through the KI barrier &rArr; the Long Worst-Of Put becomes <strong>more valuable</strong>. You are <strong>SHORT correlation</strong>!</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Summary Cheat Sheet (Long Put Position):</strong><br>
+              • Long <strong>Basket (Average)</strong> Option (Call or Put) = <strong>LONG correlation</strong> (higher &rho; &rArr; higher basket vol).<br>
+              • Long <strong>Worst-Of Put</strong> (or Best-Of Call) = <strong>SHORT correlation</strong> (lower &rho; &rArr; wider extreme tails).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-25</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">On a worst-of, to get a higher coupon, is it better to choose stocks with high or low dividends?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-25</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">On a worst-of, to get a higher coupon, is it better to choose stocks with high or low dividends?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Choose Stocks With HIGH Dividends</h4>
+            <p>To maximize the coupon on a Worst-Of Autocall / BRC, you want stocks with <strong>high expected dividends</strong> (and high implied volatility / low pairwise correlation):</p>
+            <div class="formula-box">
+              Dividends (<i>q</i>) &uarr; &nbsp;&rArr;&nbsp; Forward <i>F</i> = <i>S</i>&middot;<i>e</i><sup>(<i>r</i>−<i>q</i>)<i>T</i></sup> &darr; &nbsp;&rArr;&nbsp; Short Worst-Of Put Value &uarr; &nbsp;&rArr;&nbsp; Coupon &uarr;
+            </div>
+            <ul>
+              <li><strong>Forward Drop:</strong> Every dividend paid reduces the stock price on the ex-dividend date without compensating the structured product holder. That downward drift makes the embedded <strong>Short Worst-Of Put Down-and-In</strong> much more expensive — generating a larger upfront option budget to pay a higher coupon.</li>
+              <li><strong>Decrement Index Link:</strong> This is also why European banks heavily market <em>fixed-dividend / decrement indices</em> (e.g., subtracting a fixed 50 index points or 5% p.a.) — high synthetic dividends supercharge the headline coupon while eliminating dividend-cut risk for the bank!</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-26</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">You want to sell a call. You can choose among 50 stocks. Which do you pick to make the call cheapest? (low vol + high dividends)</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-26</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">You want to sell a call. You can choose among 50 stocks. Which do you pick to make the call cheapest?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Pick: Low Implied Volatility + High Dividend Yield</h4>
+            <p>To make a Call option as <strong>cheap as possible</strong> (e.g., when buying upside participation for a capital-guaranteed note, or evaluating the cheapest call in a universe of 50 stocks), screen for two core drivers:</p>
+            <ol>
+              <li><strong>Lowest Implied Volatility (<i>&sigma;</i> &darr;):</strong> Lower volatility shrinks the upside tail of the distribution, directly reducing optionality and Call premium (<code>C<sub>ATM</sub> &approx; 0.4·S·&sigma;·&radic;T</code>).</li>
+              <li><strong>Highest Expected Dividend Yield (<i>q</i> &uarr;):</strong> Higher dividends pull down the forward price (<code>F = S·e<sup>(r−q)T</sup></code>), pushing the Call further out-of-the-money in forward terms and slashing its price.</li>
+            </ol>
+            <div class="pro-tip-box">
+              <strong>Bonus Desk Factors:</strong> Also check for <strong>high stock borrow / repo cost</strong> (which lowers the forward just like dividends) and <strong>flat/negative upside skew</strong> (making OTM calls even cheaper). <em>(Note: if you are <strong>selling</strong> a call to maximize premium, you would pick the exact opposite: high vol + low dividends!)</em>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-27</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a variance swap? What is a volatility swap? What is the difference?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-27</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a variance swap? What is a volatility swap? What is the difference?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Pure Volatility Derivatives</h4>
+            <p>Both are OTC forward contracts that let you trade <strong>realized volatility directly</strong> without having to dynamically delta-hedge an option position:</p>
+            <div class="formula-box">
+              <strong>Variance Swap Payoff:</strong> &nbsp; <i>N</i><sub>var</sub> &middot; (&sigma;<sub>realized</sub><sup>2</sup> − <i>K</i><sub>var</sub><sup>2</sup>)<br>
+              <strong>Volatility Swap Payoff:</strong> &nbsp; <i>N</i><sub>vol</sub> &middot; (&sigma;<sub>realized</sub> − <i>K</i><sub>vol</sub>)
+            </div>
+
+            <h4>The 3 Key Differences (Why Desks Prefer Variance Swaps)</h4>
+            <ol>
+              <li><strong>Payoff Convexity (Linear in &sigma;<sup>2</sup> vs. Linear in &sigma;):</strong> A Variance Swap is <strong>convex in volatility</strong> — if realized vol spikes from 20% to 40%, your gain is much larger than your loss if vol drops from 20% to 0% (<code>40² − 20² = +1,200</code> vs. <code>0² − 20² = −400</code>). A Volatility Swap is purely linear in &sigma;.</li>
+              <li><strong>Static Replication (Log-Contract):</strong> A Variance Swap can be <strong>statically replicated</strong> (model-free!) using a strip of OTM Calls and Puts across all strikes weighted by <code>1 / K<sup>2</sup></code> (plus dynamic delta-hedging of the underlying). A Volatility Swap <em>cannot</em> be statically replicated — it requires a stochastic vol model (and vol-of-vol pricing), making it harder and riskier to hedge.</li>
+              <li><strong>Convexity Adjustment (<i>K</i><sub>vol</sub> &lt; <i>K</i><sub>var</sub>):</strong> By <strong>Jensen's Inequality</strong> (since <code>&radic;x</code> is concave), the fair strike of a Volatility Swap is strictly lower than the square root of the Variance Swap strike:
+                <div class="formula-box">
+                  <i>K</i><sub>vol</sub> = <i>E</i>[&sigma;<sub>real</sub>] &lt; &radic;(<i>E</i>[&sigma;<sub>real</sub><sup>2</sup>]) = <i>K</i><sub>var</sub>
+                </div>
+                The gap <code>K<sub>var</sub> − K<sub>vol</sub></code> is the <strong>convexity adjustment</strong> (which grows with vol-of-vol!).
+              </li>
+            </ol>
+            <div class="pro-tip-box">
+              <strong>Vega Notional Conversion:</strong> Desks quote Variance Swaps in <em>Vega Notional</em> using <code>N<sub>var</sub> = N<sub>vega</sub> / (2 · K<sub>var</sub>)</code> so that a +1 vol point move around the strike gives approximately <code>+N<sub>vega</sub></code> in P&amp;L.
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- SALES SIMULATION -->
     <div class="question-section">
       <h2>Sales & Pitching Exercises</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-28</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Pitch me a Phoenix/Athena to a client. Explain the mechanism, risks, and why it could be interesting.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-28</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Pitch me a Phoenix/Athena to a client. Explain the mechanism, risks, and why it could be interesting.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>4-Step Institutional Sales Pitch (Example: 5Y Phoenix Memory on EuroStoxx 50)</h4>
+            <ol>
+              <li><strong>1. Start With the Client's Market View (Why Now?):</strong><br>
+              <em>"You're constructive on European equities over the next 3–5 years, or at least expect a range-bound market — but you don't want to buy the index outright at all-time highs and risk an immediate −20% drawdown with zero income."</em></li>
+              <li><strong>2. Explain the Mechanism in Plain English (No Jargon):</strong><br>
+              <em>"We wrap that view into a 5-year Phoenix Memory note on the EuroStoxx 50 paying <strong>7.5% p.a.</strong> (1.875% quarterly):</em>
+              <ul>
+                <li><em><strong>Income:</strong> Every quarter the index is above <strong>70%</strong> of its initial level, you collect 1.875% — and if you ever miss a quarter, the <strong>memory feature</strong> catches it up as soon as the index recovers above 70%.</em></li>
+                <li><em><strong>Early Redemption (Autocall):</strong> From Year 1 onward, if the index closes at or above <strong>100%</strong>, the note automatically redeems early at 100% + coupon, letting you lock in gains and reinvest.</em></li>
+                <li><em><strong>Maturity Protection:</strong> If it never autocalls, at Year 5 your capital is 100% protected as long as the index hasn't fallen below <strong>60%</strong> (−40% cushion!)."</em></li>
+              </ul>
+              </li>
+              <li><strong>3. Highlight Why It's Compelling:</strong><br>
+              You outperform cash equities in <strong>flat, mildly bearish, or modestly bullish markets</strong> (collecting 7.5% p.a. even if the index drops −25%!), with a 40% European maturity buffer.</li>
+              <li><strong>4. Be Transparent on the 4 Key Risks (Crucial for Suitability &amp; Credibility):</strong>
+              <ul>
+                <li><strong>Capital Risk Below 60%:</strong> If the index finishes below 60% at maturity, you take the full 1-for-1 loss from 100%.</li>
+                <li><strong>Capped Upside &amp; Reinvestment Risk:</strong> If equities rally +30%, your return is capped at the coupon and you get autocalled early.</li>
+                <li><strong>No Dividends:</strong> You forfeit the index's cash dividends (which fund the coupon).</li>
+                <li><strong>Issuer Credit &amp; Liquidity Risk:</strong> You bear the issuing bank's credit risk and mark-to-market fluctuations if you exit before maturity.</li>
+              </ul>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-29</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Here is a term sheet for a structured product. You have 5 minutes to analyze it. Now sell this product to a client (in English).</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-29</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Here is a term sheet for a structured product. You have 5 minutes to analyze it. Now sell this product to a client (in English).</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The 5-Minute Term Sheet Triage Checklist</h4>
+            <p>Never read a term sheet linearly from top to bottom! In 5 minutes, extract these <strong>6 critical specs</strong> first:</p>
+            <ol>
+              <li><strong>Underlying &amp; Currency:</strong> Single index, single stock, or <strong>Worst-Of basket</strong>? Price Return vs. Decrement? Is it <strong>Quanto</strong> (FX-hedged)?</li>
+              <li><strong>Wrapper, Maturity &amp; Issuer:</strong> Bank rating (credit risk), issue price (100%?), maturity (e.g., 5Y), and first autocall date (e.g., 6M or 1Y non-call period).</li>
+              <li><strong>Coupon Mechanics:</strong> Fixed vs. conditional? Memory vs. no-memory? Phoenix (periodic) vs. Athena (snowball)? Coupon barrier level?</li>
+              <li><strong>Autocall Schedule:</strong> Flat (100%) or <strong>Step-Down</strong> (e.g., 100%, 95%, 90% — great selling point because it increases early-exit probability!).</li>
+              <li><strong>Capital Protection / KI Barrier:</strong> 100% protected, Airbag buffer, or KI Put? Check <strong>European (at maturity only) vs. American (continuous)</strong> observation — and Cash vs. Physical delivery!</li>
+              <li><strong>Hidden Gotchas:</strong> Decrement drag (fixed points vs. percentage), high distribution fee, or low-correlation volatile stocks hidden inside a Worst-Of.</li>
+            </ol>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-SP-30</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Explain the price of a call to a wine exporter who knows nothing about finance.</div></div>
+            <h4>Structured English Pitch Flow (2-Minute Delivery)</h4>
+            <ul>
+              <li><strong>Hook (15s):</strong> State the product name, headline yield/participation, and the exact market view it monetizes.</li>
+              <li><strong>3 Scenarios (60s):</strong> Walk cleanly through (1) <em>Bullish / Flat</em> (early autocall), (2) <em>Moderately Bearish</em> (coupon + par protection), and (3) <em>Severe Crash</em> (capital loss below KI).</li>
+              <li><strong>Key Differentiators &amp; Risks (45s):</strong> Emphasize defensive features (European barrier, Memory, Step-Down) and close proactively with the main risks (capital at risk, capped upside, issuer credit) — then ask the client a closing question on their risk appetite or barrier comfort!</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-SP-30</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Explain the price of a call to a wine exporter who knows nothing about finance.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The Zero-Jargon Analogy (Locking In Grape / Bottle Prices Before Harvest)</h4>
+            <p><em>"Imagine you need to buy <strong>10,000 bottles of Bordeaux</strong> in 6 months to fulfill an export order. Today they cost <strong>€10 a bottle</strong>, and you're worried a bad summer could send prices soaring to €15 — wiping out your profit margin.</em></p>
+            <p><em>So you go to a vineyard owner and say: 'I'll pay you a small non-refundable deposit today — say <strong>€1 per bottle</strong> — for a written promise that in 6 months I have the <strong>right, but not the obligation</strong>, to buy those bottles from you at <strong>€10</strong>.'</em></p>
+            <ul>
+              <li><em>If prices surge to <strong>€15</strong>, you use your promise, buy at €10, and save €5 per bottle!</em></li>
+              <li><em>If a bumper harvest drops prices to <strong>€7</strong>, you simply tear up the contract, buy on the open market at €7, and only lose your €1 deposit.</em></li>
+            </ul>
+            <p><em>That €1 deposit is the <strong>price of a Call option</strong> — essentially a price-cap insurance policy."</em></p>
+
+            <h4>Explaining What Drives the Price (Without Saying "Greeks")</h4>
+            <p>Then tie the 4 intuitive pricing drivers directly to his business:</p>
+            <ol>
+              <li><strong>Current Price vs. Locked Price (Spot vs. Strike):</strong> Locking in €9 when bottles already cost €10 obviously costs much more than locking in €12.</li>
+              <li><strong>Weather Uncertainty (Volatility):</strong> If forecasts are wildly unpredictable (hailstorms or drought), the vineyard owner takes more risk and charges a higher deposit.</li>
+              <li><strong>Time Until Harvest (Maturity):</strong> A 2-year price lock costs more than a 1-month lock because far more can go wrong over two summers.</li>
+              <li><strong>Interest on Cash (Rates):</strong> Keeping your €100,000 in the bank until delivery instead of paying upfront lets you earn interest — making the deposit slightly more valuable when bank rates are high.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 

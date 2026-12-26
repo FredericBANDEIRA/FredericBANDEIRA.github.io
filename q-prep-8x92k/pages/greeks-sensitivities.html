@@ -234,8 +234,22 @@
                 </ul>
               </li>
             </ul>
+            <h4>"So What?" — 4 Immediate Desk &amp; Hedging Consequences</h4>
+            <p>When an interviewer hears you say <em>"Yes, Delta can exceed 100%"</em>, their immediate follow-up is: <strong>"So what does that mean in practice if you're running the book?"</strong></p>
+            <ol>
+              <li><strong>Your Hedge Exceeds the Trade Notional (Funding &amp; Balance Sheet):</strong> If you sold a <strong>$10M</strong> Digital Call struck at 100 and spot sits at 99.90 right before expiry, your Delta might spike to <strong>400% ($40M)</strong>. Staying delta-neutral requires buying <strong>$40M of stock</strong> to hedge a $10M trade — consuming 4× the cash/margin and potentially exceeding desk risk limits.</li>
+              <li><strong>Explosive Whipsaw &amp; Gap Risk (Dynamic Hedging Fails):</strong> Because Gamma explodes and violently flips sign across the strike/barrier, a tiny 0.2% wiggle forces you to buy $40M of stock at 99.95 and immediately dump $40M at 100.05 (bleeding massive bid-ask spreads). Worse, if spot <strong>gaps overnight</strong> through the barrier, you cannot execute the hedge at all and take an unhedged jump loss.</li>
+              <li><strong>Market Impact &amp; Barrier Pushing (Feedback Loop):</strong> Trading multiples of the option's notional right next to a barrier can move the underlying market itself — e.g., desks hedging short KI Puts selling aggressively into a drop can <em>push</em> spot straight into the barrier (<strong>pinning / magnet effect</strong>).</li>
+              <li><strong>How Desks Actually Solve It (Static Over-Hedging):</strong> Desks <strong>never</strong> dynamically delta-hedge a pure discontinuous payoff. Instead, they cap maximum Delta statically:
+                <ul>
+                  <li><strong>Digitals:</strong> Over-hedge with a tight <strong>Call Spread <code>[K − &epsilon;, K]</code></strong> (width &epsilon; = 1%–2%), strictly capping maximum Delta at <code>1 / &epsilon;</code>.</li>
+                  <li><strong>Barriers:</strong> Apply a conservative <strong>Barrier Shift</strong> (pricing/hedging a 60% KI barrier as if it were at 62%–63%) + Put Spread over-hedge so Delta stays bounded and the desk holds a built-in P&amp;L cushion before the client's barrier is touched.</li>
+                </ul>
+              </li>
+            </ol>
+
             <div class="pro-tip-box">
-              <strong>Interview Pro-Tip:</strong> Mentioning the <strong>Up-and-Out Call</strong> right below its barrier (where a <em>Call</em> actually has a huge <em>negative</em> Delta &lt; −1!) is a classic structuring/exotics desk flex.
+              <strong>Interview Pro-Tip:</strong> Mentioning the <strong>Up-and-Out Call</strong> right below its barrier (where a <em>Call</em> actually has a huge <em>negative</em> Delta &lt; −1!) and immediately pivoting to <strong>Call Spread over-hedging / barrier shifts</strong> shows you understand exotic risk like a real trader, not just a textbook.
             </div>
           </div>
         </details>
@@ -262,9 +276,17 @@
               <li><strong>Volatility moves (Vanna, &part;&Delta;/&part;&sigma;):</strong> Changes in implied vol pull deltas toward or away from 0.50.</li>
             </ul>
 
+            <h4>How Often Do Desks Actually Re-Hedge?</h4>
+            <p>There is no fixed clock — desks combine <strong>time-based</strong> and <strong>move-based</strong> rules depending on Gamma and transaction costs:</p>
+            <ul>
+              <li><strong>Time-Based Baseline (Daily EOD Close):</strong> Most standard structured-product and medium/long-dated flow books re-hedge <strong>once daily at the market close</strong> (deepest closing-auction liquidity, matching close-to-close realized vol).</li>
+              <li><strong>Move-Based (Delta Tolerance Band):</strong> Active trading desks re-hedge whenever net Cash Delta breaches a threshold (e.g., &plusmn;$2M) or spot moves &plusmn;1% — avoiding wasted spreads on flat days while protecting against sudden intraday crashes.</li>
+              <li><strong>Faster vs. Slower:</strong> Hedge <em>more often</em> (intraday / tight bands) when Short Gamma, near expiry, or on cheap liquid futures; hedge <em>less often</em> (EOD / wider bands) when Long Gamma in a trending market, long-dated, or on illiquid single stocks.</li>
+            </ul>
+
             <div class="pro-tip-box">
               <strong>The Real-World Trade-Off (Gamma vs. Transaction Costs):</strong><br>
-              In Black-Scholes theory, you rebalance continuously (zero friction). On a real trading desk, continuous rebalancing would bleed you dry in bid-ask spreads and commissions. Traders therefore rebalance at discrete intervals or when Delta breaches a tolerance band — balancing <strong>hedging error (variance of P&amp;L)</strong> against <strong>transaction costs</strong>.
+              In Black-Scholes theory, you rebalance continuously (zero friction). In practice, continuous rebalancing bleeds you in bid-ask spreads. The optimal <strong>Whalley–Wilmott hedging band</strong> scales with <code>(Transaction Cost / &Gamma;)<sup>1/3</sup></code> — wider when spreads are expensive, tighter when Gamma is huge — balancing <strong>hedging error</strong> against <strong>execution costs</strong>.
             </div>
           </div>
         </details>
@@ -337,8 +359,8 @@
               </div>
             </div>
             <ul>
-              <li><strong>Long-dated ATM Call:</strong> Delta starts noticeably <em>above</em> 0.50 (e.g., ~0.58–0.62) due to positive drift <i>r − q</i> and lognormal right-skew (<i>+&frac12;&sigma;<sup>2</sup></i>).</li>
-              <li><strong>As <i>T &rarr; 0</i>:</strong> That drift/skew term shrinks proportionally to <i>&radic;T</i>, so the ATM Call delta <strong>drifts downward toward 0.50</strong> (while the S-curve around <i>K</i> steepens into a vertical step function).</li>
+              <li><strong>Typical Case (<i>r − q + &frac12;&sigma;<sup>2</sup> &gt; 0</i>):</strong> Even if rates are slightly negative (e.g., <i>r = −0.5%, q = 0%, &sigma; = 20%</i> &rArr; <i>−0.5% + 2% = +1.5% &gt; 0</i>), the lognormal convexity term <i>+&frac12;&sigma;<sup>2</sup></i> still dominates. A long-dated ATM Call starts <em>above</em> 0.50 and <strong>drifts downward toward 0.50</strong> as <i>T &rarr; 0</i>.</li>
+              <li><strong>Reversed Case (<i>r − q + &frac12;&sigma;<sup>2</sup> &lt; 0</i>):</strong> We do <em>not</em> assume <i>r &gt; 0</i>! If dividends <i>q</i> are high (e.g., <i>q = 5%, r = 1%, &sigma; = 20%</i> &rArr; <i>−2% &lt; 0</i>) or rates are deeply negative, then <i>d<sub>1</sub> &lt; 0</i> (and <code>e<sup>−qT</sup></code> pulls &Delta; even lower). The spot-ATM Call starts <em>below</em> 0.50 and <strong>drifts upward toward 0.50</strong> as <i>T &rarr; 0</i>.</li>
             </ul>
             <div class="pro-tip-box">
               <strong>Compare ITM vs. OTM as <i>T &rarr; 0</i> (Charm):</strong><br>
@@ -373,6 +395,48 @@
                 </ul>
               </li>
             </ul>
+
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Call Delta vs. Spot (Low Vol vs. High Vol)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="45" y1="170" x2="280" y2="170" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="45" y1="175" x2="45" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,167 287,170 280,173" fill="#64748B"/>
+                  <polygon points="42,15 45,8 48,15" fill="#64748B"/>
+                  <text x="262" y="187" fill="#94A3B8" font-size="11" font-family="sans-serif">Spot</text>
+                  <text x="16" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">&Delta;</text>
+                  <text x="30" y="174" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <text x="20" y="104" fill="#94A3B8" font-size="9.5" font-family="sans-serif">0.5</text>
+                  <text x="30" y="34" fill="#94A3B8" font-size="10" font-family="sans-serif">1</text>
+                  <!-- Reference lines -->
+                  <line x1="45" y1="30" x2="275" y2="30" stroke="#334155" stroke-width="1" stroke-dasharray="3,4"/>
+                  <line x1="45" y1="100" x2="275" y2="100" stroke="#334155" stroke-width="1" stroke-dasharray="2,4"/>
+                  <!-- Strike K -->
+                  <line x1="160" y1="167" x2="160" y2="173" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="155" y="187" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">K</text>
+                  <line x1="160" y1="170" x2="160" y2="25" stroke="#475569" stroke-width="1" stroke-dasharray="2,4"/>
+                  <!-- Low Vol (Steep S-curve) -->
+                  <path d="M 55 168 C 122 168, 140 135, 160 100 C 180 65, 198 32, 270 32" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- High Vol (Flatter S-curve: higher OTM, lower ITM) -->
+                  <path d="M 55 148 C 102 142, 130 118, 160 95 C 190 74, 218 56, 270 48" fill="none" stroke="#C8A24A" stroke-width="2.2" stroke-dasharray="5,3" stroke-linecap="round"/>
+                  <!-- OTM arrow (up) -->
+                  <line x1="102" y1="162" x2="102" y2="142" stroke="#42A67A" stroke-width="1.8"/>
+                  <polygon points="99,144 102,137 105,144" fill="#42A67A"/>
+                  <text x="64" y="132" fill="#42A67A" font-size="8.5" font-weight="bold" font-family="sans-serif">OTM: &Delta; &uarr;</text>
+                  <!-- ITM arrow (down) -->
+                  <line x1="218" y1="36" x2="218" y2="56" stroke="#C45B67" stroke-width="1.8"/>
+                  <polygon points="215,54 218,61 221,54" fill="#C45B67"/>
+                  <text x="200" y="74" fill="#C45B67" font-size="8.5" font-weight="bold" font-family="sans-serif">ITM: &Delta; &darr;</text>
+                  <!-- Legend -->
+                  <line x1="56" y1="22" x2="72" y2="22" stroke="#60A5FA" stroke-width="2.5"/>
+                  <text x="76" y="25" fill="#CBD5E1" font-size="8.5" font-family="sans-serif">Low Vol</text>
+                  <line x1="122" y1="22" x2="138" y2="22" stroke="#C8A24A" stroke-width="2" stroke-dasharray="4,2"/>
+                  <text x="142" y="25" fill="#CBD5E1" font-size="8.5" font-family="sans-serif">High Vol</text>
+                </svg>
+              </div>
+            </div>
 
             <div class="pro-tip-box">
               <strong>Subtle Quant Edge Case:</strong> At exact ATM (<i>S = K</i>) with <i>r = q = 0</i>, <code>d<sub>1</sub> = &frac12;&sigma;&radic;T</code> — so if &sigma; increases to extreme levels, ATM Call Delta actually rises <em>above</em> 0.50 toward 1.0 (because lognormal skewness pushes the stock's conditional expectation up). For any meaningfully ITM call (<i>d<sub>2</sub> &gt; 0</i>), however, <code>Vanna = −n(d<sub>1</sub>)d<sub>2</sub>/&sigma; &lt; 0</code>, so Delta strictly falls!

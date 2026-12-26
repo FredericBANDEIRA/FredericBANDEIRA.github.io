@@ -25,139 +25,1127 @@
     <div class="page-stats">
       <div class="stat"><span class="stat-num">35</span> questions</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">0</span> answered</div>
+      <div class="stat"><span class="stat-num">35</span> answered</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">35</span> remaining</div>
+      <div class="stat"><span class="stat-num">0</span> remaining</div>
     </div>
 
     <!-- BONDS -->
     <div class="question-section">
       <h2>Bond Pricing & Mechanics</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-01</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What are the main components of a bond? How do you price a fixed-rate coupon bond?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-01</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What are the main components of a bond? How do you price a fixed-rate coupon bond?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Main Components of a Bond</h4>
+            <ul>
+              <li><strong>Face Value / Par (<i>N</i>):</strong> Principal repaid at maturity (typically 100 or $1,000).</li>
+              <li><strong>Coupon Rate (<i>c</i>) &amp; Frequency:</strong> Periodic interest paid to bondholders (annual, semi-annual, quarterly) plus day-count convention (e.g., ACT/ACT, 30/360).</li>
+              <li><strong>Maturity Date (<i>T</i>):</strong> Date when final coupon and principal are repaid.</li>
+              <li><strong>Issuer &amp; Seniority / Covenants:</strong> Determines credit spread (senior secured, senior unsecured, subordinated) and any embedded options (callable/putable).</li>
+            </ul>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-02</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you price a zero-coupon bond? If a 1-year ZC pays 100 at maturity and rates are 5%, what is its price today?</div></div>
+            <h4>Pricing Formula (Discounted Cash Flows)</h4>
+            <p>The fair price of a fixed-rate bond is the present value of all future coupons plus the present value of principal, discounted either by the <strong>spot zero-coupon curve</strong> (<i>z<sub>i</sub></i> — arbitrage-free method) or a single flat <strong>Yield to Maturity (<i>y</i>)</strong>:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>P</i> = &sum;<sub><i>i</i>=1..<i>n</i></sub>
+                <span class="frac"><span class="frac-num"><i>C</i></span><span class="frac-den">(1 + <i>y</i>)<sup><i>t<sub>i</sub></i></sup></span></span>
+                +
+                <span class="frac"><span class="frac-num"><i>N</i></span><span class="frac-den">(1 + <i>y</i>)<sup><i>T</i></sup></span></span>
+              </div>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Clean vs. Dirty Price (Classic Desk Follow-Up):</strong><br>
+              Bonds are <strong>quoted</strong> at their <strong>Clean Price</strong> (excluding accrued interest so quotes don't sawtooth on coupon dates), but you <strong>settle/pay</strong> the <strong>Dirty Price</strong> = <code>Clean Price + Accrued Interest</code>!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-03</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do bonds' prices react to yield changes? Draw the relationship. Is it linear?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-02</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you price a zero-coupon bond? If a 1-year ZC pays 100 at maturity and rates are 5%, what is its price today?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Zero-Coupon Bond Pricing</h4>
+            <p>A zero-coupon bond pays no intermediate coupons — only its face value (100) at maturity <i>T</i>. Its price is simply the discounted face value:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>P</i><sub>ZC</sub> =
+                <span class="frac"><span class="frac-num">100</span><span class="frac-den">(1 + <i>r</i>)<sup><i>T</i></sup></span></span>
+                =
+                <span class="frac"><span class="frac-num">100</span><span class="frac-den">1.05</span></span>
+                &approx; <strong>95.24</strong>
+              </div>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Mental Math Shortcut:</strong> Avoid saying <code>100 − 5 = 95</code>! Since <code>1 / (1 + x) &approx; 1 − x + x<sup>2</sup></code>, for <code>x = 0.05</code> you immediately get <code>100 × (1 − 0.05 + 0.0025) = 95.25</code> (exact: <code>95.238</code>). Under continuous compounding: <code>100 · e<sup>−0.05</sup> &approx; 95.12</code>.
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-04</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the YTM (Yield to Maturity)? If you have a par bond with a coupon of 3%, what is the YTM?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-03</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do bonds' prices react to yield changes? Draw the relationship. Is it linear?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Inverse &amp; Strictly Convex (Non-Linear!)</h4>
+            <p>Bond prices and yields move in <strong>opposite directions</strong> (yields &uarr; &rArr; prices &darr;, because future cash flows are discounted more heavily). Crucially, the relationship is <strong>not linear — it is convex (bowed inward toward the origin)</strong> for option-free bonds:</p>
+            <ul>
+              <li>The straight tangent line at the current yield is the <strong>Duration approximation</strong>.</li>
+              <li>Because of <strong>positive convexity</strong>, the actual bond price curve sits strictly <em>above</em> the tangent line on both sides: bond prices <strong>rise more</strong> when yields fall than they <strong>fall</strong> when yields rise by the same amount!</li>
+            </ul>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-05</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Why can two bonds with the same coupon, yield, and maturity have different market prices? (Hint: callable, putable, convertible.)</div></div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Bond Price vs. Yield (Positive Convexity)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="45" y1="170" x2="280" y2="170" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="45" y1="175" x2="45" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,167 287,170 280,173" fill="#64748B"/>
+                  <polygon points="42,15 45,8 48,15" fill="#64748B"/>
+                  <text x="258" y="187" fill="#94A3B8" font-size="11" font-family="sans-serif">Yield (y)</text>
+                  <text x="12" y="20" fill="#94A3B8" font-size="11" font-family="sans-serif">Price</text>
+                  <!-- Tangent line (Duration approx) at (145, 95) -->
+                  <line x1="72" y1="44" x2="238" y2="160" stroke="#C8A24A" stroke-width="1.8" stroke-dasharray="5,3"/>
+                  <!-- Actual Convex Bond Price Curve -->
+                  <path d="M 65 25 Q 125 110 265 152" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Tangent Point -->
+                  <circle cx="145" cy="95" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <!-- Labels -->
+                  <text x="160" y="68" fill="#60A5FA" font-size="9.5" font-weight="bold" font-family="sans-serif">Actual Price (Convex)</text>
+                  <text x="160" y="128" fill="#C8A24A" font-size="9" font-weight="bold" font-family="sans-serif">Duration Tangent</text>
+                  <text x="75" y="160" fill="#42A67A" font-size="8.5" font-family="sans-serif">Actual &gt; Linear on both sides</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-06</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between an IG (Investment Grade) bond and a HY (High Yield) bond? What is the last IG rating before becoming speculative?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-04</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the YTM (Yield to Maturity)? If you have a par bond with a coupon of 3%, what is the YTM?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; Par Bond Identity</h4>
+            <p><strong>Yield to Maturity (YTM)</strong> is the single constant discount rate (Internal Rate of Return, IRR) that sets the present value of all future bond cash flows equal to its current market (dirty) price.</p>
+            <ul>
+              <li><strong>Par Bond (Price = 100) with 3% Coupon:</strong> The YTM is <strong>exactly 3%</strong>!</li>
+              <li><strong>General Rules:</strong>
+                <ul>
+                  <li><code>Price = 100 (Par) &hArr; YTM = Coupon</code></li>
+                  <li><code>Price &lt; 100 (Discount) &hArr; YTM &gt; Coupon</code></li>
+                  <li><code>Price &gt; 100 (Premium) &hArr; YTM &lt; Coupon</code></li>
+                </ul>
+              </li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>3 Implicit Assumptions of YTM (Always Mention!):</strong><br>
+              You only realize the quoted YTM if: (1) you hold the bond to maturity, (2) the issuer never defaults, and (3) <strong>all intermediate coupons are reinvested at the exact same YTM</strong> (reinvestment risk!).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-07</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between issuing a bond and getting a bank loan?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-05</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Why can two bonds with the same coupon, yield, and maturity have different market prices? (Hint: callable, putable, convertible.)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Embedded Options &amp; Structural Features</h4>
+            <p>If two bonds share the same coupon, maturity, and stated yield (or benchmark yield), their prices diverge because of <strong>embedded options</strong> (plus structural conventions):</p>
+            <ul>
+              <li><strong>Callable Bond (Cheaper):</strong> <code>Callable = Straight Bond − Short Call (held by issuer)</code>. Because the issuer can call the bond back when rates fall (capping the investor's upside), investors demand a <strong>lower price</strong> (higher yield).</li>
+              <li><strong>Putable Bond (More Expensive):</strong> <code>Putable = Straight Bond + Long Put (held by investor)</code>. The investor can sell the bond back at par if rates spike or credit deteriorates, so it trades at a <strong>higher price</strong>.</li>
+              <li><strong>Convertible Bond (More Expensive):</strong> <code>Convertible = Straight Bond + Long Equity Call</code>. Equity upside optionality makes it trade at a <strong>higher price</strong> (lower coupon/yield).</li>
+              <li><strong>Other Technical Reasons:</strong> Different <strong>coupon frequency</strong> (semi-annual vs. annual), <strong>amortizing / sinking-fund</strong> principal schedule, <strong>tax treatment / liquidity</strong>, or <strong>accrued interest</strong> (clean vs. dirty quote).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Key Spread Metric:</strong> To compare bonds with embedded options fairly, rates desks strip out the option value and quote <strong>OAS (Option-Adjusted Spread)</strong> rather than raw YTM!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-08</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a convertible bond? How do you decompose and price it? If the volatility of the underlying increases, how does the CB price react?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-06</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between an IG (Investment Grade) bond and a HY (High Yield) bond? What is the last IG rating before becoming speculative?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Investment Grade vs. High Yield (Junk / Speculative)</h4>
+            <ul>
+              <li><strong>Investment Grade (IG):</strong> Lower default risk, tighter credit spreads, higher sensitivity to <strong>interest rates (duration)</strong> than credit. Rated <strong>AAA to BBB−</strong> (S&amp;P / Fitch) or <strong>Aaa to Baa3</strong> (Moody's).</li>
+              <li><strong>High Yield (HY / Junk):</strong> Higher default probability, wider spreads (often 300–600+ bps), shorter maturities, more covenants, and higher correlation with <strong>equities / credit spreads</strong> than risk-free rates. Rated <strong>BB+ / Ba1 and below</strong>.</li>
+              <li><strong>Last IG Rating Before Speculative:</strong> <strong>BBB−</strong> (S&amp;P / Fitch) and <strong>Baa3</strong> (Moody's).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>"Fallen Angel" Cliff Effect:</strong> When a BBB− issuer gets downgraded to BB+ (a <em>Fallen Angel</em>), many institutional mandates (pension funds, IG ETFs, insurers) are <strong>forced to sell</strong> immediately, causing a sharp liquidity-driven price drop and spread widening — often creating an entry opportunity for HY credit funds!
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-07</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between issuing a bond and getting a bank loan?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Capital Markets (Bond) vs. Private Credit (Bank Loan)</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Corporate Bond</th>
+                    <th>Bank Loan (Term Loan / RCF)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Lenders</strong></td>
+                    <td>Broad public/institutional capital markets (hundreds of investors).</td>
+                    <td>Single bank or small bank syndicate.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rate Type</strong></td>
+                    <td>Typically <strong>Fixed Rate</strong> (longer maturities, 5–30Y).</td>
+                    <td>Typically <strong>Floating Rate</strong> (SOFR/EURIBOR + spread, 3–7Y).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Seniority &amp; Security</strong></td>
+                    <td>Often senior unsecured (or subordinated).</td>
+                    <td>Usually <strong>Senior Secured</strong> (first lien on assets, higher recovery).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Covenants &amp; Prepayment</strong></td>
+                    <td>Lighter (incurrence covenants); expensive to prepay (make-whole).</td>
+                    <td>Stricter (maintenance covenants); easy to prepay at par.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Liquidity &amp; Disclosure</strong></td>
+                    <td>Tradable on secondary market; requires rating &amp; prospectus.</td>
+                    <td>Less liquid; private/confidential; faster to renegotiate.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-08</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a convertible bond? How do you decompose and price it? If the volatility of the underlying increases, how does the CB price react?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; Decomposition</h4>
+            <p>A <strong>Convertible Bond (CB)</strong> is a hybrid corporate bond that gives the holder the right to convert the bond into a pre-specified number of the issuer's shares (the <em>conversion ratio</em>) before or at maturity.</p>
+            <div class="formula-box">
+              Convertible Bond = <strong>Straight Corporate Bond (Bond Floor)</strong> + <strong>Long Equity Call Option</strong>
+            </div>
+            <p><em>(If the CB is callable by the issuer, subtract a Short Call on the CB itself.)</em> Because investors receive valuable equity upside, issuers can pay a much <strong>lower coupon</strong> than on straight debt.</p>
+
+            <h4>Reaction to Implied Volatility (&sigma; &uarr;)</h4>
+            <p>Since the CB holder is <strong>Long an Equity Call Option</strong>, the CB is <strong>Vega Positive (&nu; &gt; 0)</strong> &rArr; if the underlying stock's volatility increases, the <strong>Convertible Bond price INCREASES</strong> (while its downside remains protected by the straight bond floor, assuming credit spreads don't blow out!).</p>
+            <div class="pro-tip-box">
+              <strong>Convertible Arbitrage (Hedge Fund Strategy):</strong><br>
+              Hedge funds frequently buy cheap CBs (buying underpriced embedded volatility), <strong>short the underlying stock</strong> to hedge Delta, and hedge credit risk with a CDS — turning the CB into a pure <strong>Long Gamma / Long Vega</strong> trade!
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- DURATION & CONVEXITY -->
     <div class="question-section">
       <h2>Duration & Convexity</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-09</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is duration? Give an intuitive and mathematical explanation.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-09</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is duration? Give an intuitive and mathematical explanation.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Two Complementary Definitions</h4>
+            <ul>
+              <li><strong>1. Macaulay Duration (Intuitive — in Years):</strong> The present-value weighted average time until you receive all of the bond's cash flows (its "center of gravity" in time). For a Zero-Coupon Bond, <code>D<sub>Mac</sub> = T</code> exactly.</li>
+              <li><strong>2. Modified Duration (Sensitivity — % Price Move per +1% Yield):</strong> Measures the first-order percentage sensitivity of a bond's price to a parallel shift in yield:</li>
+            </ul>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>D</i><sub>Mod</sub> = −
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den"><i>P</i></span></span>
+                <span class="frac"><span class="frac-num">&part;<i>P</i></span><span class="frac-den">&part;<i>y</i></span></span>
+                =
+                <span class="frac"><span class="frac-num"><i>D</i><sub>Mac</sub></span><span class="frac-den">1 + <i>y</i>/<i>k</i></span></span>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                <span class="frac"><span class="frac-num">&Delta;<i>P</i></span><span class="frac-den"><i>P</i></span></span>
+                &approx; −<i>D</i><sub>Mod</sub> &middot; &Delta;<i>y</i>
+              </div>
+            </div>
+            <p><em>Example:</em> If a bond has <code>D<sub>Mod</sub> = 7</code> and yields rise by +50 bps (+0.5%), the bond price drops by approximately <code>−7 × 0.5% = −3.5%</code>.</p>
+            <div class="pro-tip-box">
+              <strong>Effective Duration (For Callable / MBS Bonds):</strong> For bonds whose cash flows change when rates move (callable bonds, mortgages), use <strong>Effective Duration</strong> computed numerically via finite differences: <code>(P<sub>−</sub> − P<sub>+</sub>) / (2 · P<sub>0</sub> · &Delta;y)</code>.
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-10</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Compare the duration of: (a) a 5Y bond with 5% coupon, (b) a 5Y bond with 10% coupon, (c) a floating rate bond. Which has the longest duration?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-10</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Compare the duration of: (a) a 5Y bond with 5% coupon, (b) a 5Y bond with 10% coupon, (c) a floating rate bond. Which has the longest duration?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Ranking: (a) 5Y 5% Bond &gt; (b) 5Y 10% Bond &gt; (c) Floating Rate Bond</h4>
+            <ol>
+              <li><strong>(a) 5Y Bond with 5% Coupon — LONGEST Duration (~4.3–4.5Y):</strong> Lower coupons mean a larger share of total present value sits at final maturity (Year 5), pushing the weighted average cash-flow time out further.</li>
+              <li><strong>(b) 5Y Bond with 10% Coupon — Medium Duration (~3.9–4.1Y):</strong> Larger early coupons pull more cash flow forward in time, shortening duration compared to the 5% coupon bond.</li>
+              <li><strong>(c) Floating Rate Bond (FRN) — SHORTEST Duration (&approx; Time to Next Reset, e.g., 0–0.25Y):</strong> Because its coupon resets periodically to the current market rate (e.g., 3M EURIBOR/SOFR), an FRN always reprices back to <strong>par (100)</strong> on every reset date! Its interest-rate duration is therefore tiny (at most one reset period — 0 right after a reset!).</li>
+            </ol>
+            <div class="pro-tip-box">
+              <strong>Credit Spread Duration Trap:</strong> While a Floating Rate Note has near-zero <em>interest-rate</em> duration, it STILL has full <strong>Spread Duration (&approx; 4–5Y)</strong>! If the issuer's <em>credit spread</em> widens, the fixed quoted margin no longer compensates investors, so the FRN's price drops!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-11</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is convexity? Why is it important? Is it an advantage for the bond holder?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-11</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is convexity? Why is it important? Is it an advantage for the bond holder?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Second-Order Rate Sensitivity (The "Gamma" of Bonds)</h4>
+            <p><strong>Convexity (<i>C</i>)</strong> measures the curvature of the bond price–yield relationship — how fast Duration itself changes when yields move:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>C</i> =
+                <span class="frac"><span class="frac-num">1</span><span class="frac-den"><i>P</i></span></span>
+                <span class="frac"><span class="frac-num">&part;<sup>2</sup><i>P</i></span><span class="frac-den">&part;<i>y</i><sup>2</sup></span></span>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                <span class="frac"><span class="frac-num">&Delta;<i>P</i></span><span class="frac-den"><i>P</i></span></span>
+                &approx; −<i>D</i><sub>Mod</sub> &middot; &Delta;<i>y</i> + &frac12; <i>C</i> &middot; (&Delta;<i>y</i>)<sup>2</sup>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Why it matters:</strong> Duration is only accurate for tiny yield shifts. For large yield moves (&Delta;<i>y</i>), the quadratic term <code>+&frac12;C(&Delta;y)<sup>2</sup></code> becomes material.</li>
+              <li><strong>Is it an advantage? YES!</strong> Because <code>(&Delta;y)<sup>2</sup> &gt; 0</code> whether rates rise OR fall, positive convexity always adds a <strong>positive cushion</strong> to your return: you gain <em>more</em> when rates drop, and lose <em>less</em> when rates spike. That's why investors accept a slightly lower yield for higher-convexity bonds (e.g., 30Y zeros or barbells vs. bullets).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>When Is Convexity NEGATIVE?</strong><br>
+              For <strong>Callable Bonds</strong> and <strong>Mortgage-Backed Securities (MBS)</strong>! When rates drop, issuers call the bond / homeowners refinance early, capping the bond's upside — bending the price–yield curve downward (<strong>negative convexity</strong>, just like being short a call!).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-12</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is DV01?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-12</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is DV01?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Dollar Value of a 1 Basis Point Move (PV01 / BPV)</h4>
+            <p><strong>DV01</strong> (Dollar Value of an 01, also called PV01 or Basis Point Value) measures the exact <strong>dollar (or euro) P&amp;L change</strong> of a bond, swap, or portfolio for a <strong>1 basis point (0.01% = 0.0001)</strong> parallel shift in interest rates:</p>
+            <div class="formula-box">
+              DV01 = −<span class="frac"><span class="frac-num">&part;<i>P</i></span><span class="frac-den">&part;<i>y</i></span></span> &times; 0.0001 &nbsp;=&nbsp; <i>D</i><sub>Mod</sub> &times; Market Value &times; 0.0001
+            </div>
+            <p><em>Quick Example:</em> You hold €10M of a 10Y Bund with <code>D<sub>Mod</sub> = 8.5</code>. Its DV01 is <code>8.5 × €10,000,000 × 0.0001 = <strong>€8,500 per bp</strong></code>. If 10Y yields jump +10 bps, you lose ~€85,000.</p>
+            <div class="pro-tip-box">
+              <strong>Why Traders Use DV01 Instead of Duration:</strong> Duration is a percentage (it can't be added directly across instruments of different sizes or unfunded swaps with PV = 0!). <strong>DV01 is additive in dollars</strong> — so to hedge a €50,000/bp bond book with 10Y Bund futures (DV01 = €100/contract), you simply sell <code>50,000 / 100 = 500 contracts</code>!
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- FORWARD RATES & YIELD CURVE -->
     <div class="question-section">
       <h2>Forward Rates & Yield Curve</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-13</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">You have a spot rate 2Y at 2% and 5Y at 3%. Calculate the forward rate 2Y-5Y without a calculator.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-13</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">You have a spot rate 2Y at 2% and 5Y at 3%. Calculate the forward rate 2Y-5Y without a calculator.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>No-Arbitrage Condition &amp; Mental Math</h4>
+            <p>Investing for 5 years at the 5Y spot rate must yield the same final amount as investing for 2 years at the 2Y spot rate and rolling over for 3 years at the 2Y–5Y forward rate (<i>f</i><sub>2,5</sub>):</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                Exact: &nbsp; (1 + <i>z</i><sub>5</sub>)<sup>5</sup> = (1 + <i>z</i><sub>2</sub>)<sup>2</sup> &middot; (1 + <i>f</i><sub>2,5</sub>)<sup>3</sup>
+              </div>
+              <div class="formula-line">
+                Mental Math (Linear / Continuous Approx): &nbsp;
+                <i>f</i><sub>2,5</sub> &approx;
+                <span class="frac"><span class="frac-num">5 &times; <i>z</i><sub>5</sub> − 2 &times; <i>z</i><sub>2</sub></span><span class="frac-den">5 − 2</span></span>
+                =
+                <span class="frac"><span class="frac-num">5(3%) − 2(2%)</span><span class="frac-den">3</span></span>
+                =
+                <span class="frac"><span class="frac-num">11%</span><span class="frac-den">3</span></span>
+                &approx; <strong>3.67%</strong>
+              </div>
+            </div>
+            <p><em>(The exact annual compounded answer is <code>(1.03<sup>5</sup> / 1.02<sup>2</sup>)<sup>1/3</sup> − 1 = 3.672%</code> — the linear shortcut is accurate to 0.005%! And note the intuition: since the curve is upward-sloping, the forward rate must lie <strong>above</strong> the 5Y spot rate of 3%.)</em></p>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-14</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What shapes can the yield curve take? What does each shape imply about market expectations?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-14</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What shapes can the yield curve take? What does each shape imply about market expectations?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The 4 Classic Yield Curve Shapes</h4>
+            <ul>
+              <li><strong>1. Normal (Upward-Sloping):</strong> Long rates &gt; short rates. Reflects healthy economic growth expectations, normal inflation, and positive <strong>term premium</strong> (investors demand extra yield for locking up capital longer).</li>
+              <li><strong>2. Inverted (Downward-Sloping):</strong> Short rates &gt; long rates. Central bank has hiked short-term policy rates aggressively to fight inflation; markets expect an upcoming <strong>economic slowdown / recession</strong> and future rate cuts (historically the strongest recession predictor!).</li>
+              <li><strong>3. Flat:</strong> Short and long yields roughly equal. Typical transition phase near the peak of a hiking cycle or trough of a cutting cycle (uncertainty over growth/policy).</li>
+              <li><strong>4. Humped (Bell-Shaped):</strong> Intermediate maturities (e.g., 2Y–5Y) yield higher than both very short and very long maturities — reflects near-term hikes followed by longer-term cuts (or strong pension/insurer demand for 30Y bonds pushing the ultra-long end down).</li>
+            </ul>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-15</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Does inflation impact short-term or long-term rates more?</div></div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Yield Curve Regimes (Yield vs. Maturity)</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="45" y1="170" x2="280" y2="170" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="45" y1="175" x2="45" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,167 287,170 280,173" fill="#64748B"/>
+                  <polygon points="42,15 45,8 48,15" fill="#64748B"/>
+                  <text x="242" y="187" fill="#94A3B8" font-size="10" font-family="sans-serif">Maturity (T)</text>
+                  <text x="12" y="20" fill="#94A3B8" font-size="10" font-family="sans-serif">Yield</text>
+                  <!-- Normal (Upward) -->
+                  <path d="M 55 142 Q 130 90 270 68" fill="none" stroke="#42A67A" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Inverted (Downward) -->
+                  <path d="M 55 52 Q 130 98 270 132" fill="none" stroke="#C45B67" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Flat -->
+                  <line x1="55" y1="102" x2="270" y2="100" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4,3"/>
+                  <!-- Humped -->
+                  <path d="M 55 118 Q 130 42 270 86" fill="none" stroke="#C8A24A" stroke-width="2" stroke-dasharray="2,3"/>
+                  <!-- Labels -->
+                  <text x="218" y="60" fill="#42A67A" font-size="9" font-weight="bold" font-family="sans-serif">Normal</text>
+                  <text x="218" y="145" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">Inverted</text>
+                  <text x="235" y="96" fill="#94A3B8" font-size="8.5" font-family="sans-serif">Flat</text>
+                  <text x="112" y="54" fill="#C8A24A" font-size="8.5" font-weight="bold" font-family="sans-serif">Humped</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-16</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a steepener trade? When would you put one on?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-15</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Does inflation impact short-term or long-term rates more?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Depends on Whether Inflation Is Seen as Transitory or Unanchored!</h4>
+            <p>Break the nominal yield via the Fisher Equation: <code>Nominal Yield = Real Yield + Expected Inflation + Term Premium</code>.</p>
+            <ul>
+              <li><strong>Short-Term Rates (2Y):</strong> Driven primarily by <strong>central bank policy expectations</strong>. If inflation spikes today and the central bank is <em>credible</em>, markets price aggressive near-term rate hikes &rArr; <strong>short-term yields jump MORE</strong> (causing a <em>bear flattener</em> or inversion, as long-term inflation expectations stay anchored).</li>
+              <li><strong>Long-Term Rates (10Y–30Y):</strong> Driven by <strong>long-run inflation expectations &amp; term premium</strong>. If markets believe the central bank is <em>behind the curve</em> (unanchored structural inflation), investors demand much higher long-term yields &rArr; <strong>long-term rates rise sharply</strong> (<em>bear steepener</em>) — and because long bonds have much higher Duration, their <strong>prices</strong> suffer far larger losses!</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Interview Pro-Tip:</strong> Distinguishing between <strong>rate moves</strong> (short end moves more when central bank credibility is high) vs. <strong>bond price impact</strong> (long-dated bonds lose far more dollar value due to Duration) is the hallmark of a sharp rates candidate.
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-16</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a steepener trade? When would you put one on?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Mechanics of a DV01-Neutral Steepener (e.g., 2s10s)</h4>
+            <p>A <strong>steepener</strong> profits when the spread between long-term and short-term yields (<code>y<sub>10Y</sub> − y<sub>2Y</sub></code>) <strong>widens</strong>. You construct it <strong>DV01-neutral</strong> (so you don't take a parallel duration bet):</p>
+            <div class="formula-box">
+              <strong>Steepener:</strong> &nbsp; Long Short-End (e.g., Buy 2Y Bond / Receive 2Y Swap) &nbsp;+&nbsp; Short Long-End (Sell 10Y Bond / Pay 10Y Swap)<br>
+              <span class="formula-note">Sized so DV01<sub>2Y</sub> = DV01<sub>10Y</sub> (roughly 4–5× more notional on the 2Y leg than the 10Y leg!)</span>
+            </div>
+            <h4>When Would You Put One On?</h4>
+            <ul>
+              <li><strong>Bull Steepener (Front End Rallies / Cuts Coming):</strong> Central bank is about to pivot from tight policy to <strong>cutting rates</strong> as growth slows (2Y yields plunge faster than 10Y yields).</li>
+              <li><strong>Bear Steepener (Long End Sells Off):</strong> Heavy fiscal deficit / Treasury supply, rising term premium, or rising long-term inflation expectations while the central bank keeps front-end rates on hold (10Y yields rise faster than 2Y).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- SWAPS -->
     <div class="question-section">
       <h2>Swaps & Derivatives</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-17</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is an Interest Rate Swap (IRS)? How do you determine the fixed rate at inception?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-17</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is an Interest Rate Swap (IRS)? How do you determine the fixed rate at inception?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; Fair Par Swap Rate</h4>
+            <p>An <strong>Interest Rate Swap (IRS)</strong> is an OTC contract where two parties exchange interest payments in the same currency on a notional principal <i>N</i> (notional is <em>not</em> exchanged): one side pays a <strong>fixed rate (<i>S</i>)</strong> and receives a <strong>floating rate</strong> (e.g., 3M/6M EURIBOR or compounded €STR/SOFR), and the other does the reverse.</p>
+            <p>At inception, an IRS is entered at <strong>zero market value (NPV = 0)</strong> — so the fair fixed swap rate <i>S</i> is chosen such that <code>PV(Fixed Leg) = PV(Floating Leg)</code>. Under single-curve discounting, the floating leg equals par minus the final discount factor (<code>1 − P(0, T<sub>n</sub>)</code>):</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                <i>S</i><sub>par</sub> =
+                <span class="frac"><span class="frac-num">1 − <i>P</i>(0, <i>T<sub>n</sub></i>)</span><span class="frac-den">&sum;<sub><i>i</i>=1..<i>n</i></sub> &delta;<sub><i>i</i></sub> &middot; <i>P</i>(0, <i>T<sub>i</sub></i>)</span></span>
+                =
+                <span class="frac"><span class="frac-num">PV(Floating Leg)</span><span class="frac-den">Annuity (PV01)</span></span>
+              </div>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Post-2008 Multi-Curve Reality:</strong> On modern rates desks, you <strong>project</strong> floating cash flows off the forward EURIBOR curve (e.g., 6M EURIBOR) and <strong>discount</strong> all cash flows using the risk-free <strong>OIS curve (€STR / SOFR)</strong> because swaps are CSA-collateralized!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-18</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you price an IRS after inception?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-18</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you price an IRS after inception?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Two Equivalent Valuation Methods</h4>
+            <p>After inception, interest rates move so the swap's NPV is no longer zero. You can value a <strong>Payer Swap</strong> (paying fixed <i>K</i>, receiving floating) in two equivalent ways:</p>
+            <ol>
+              <li><strong>Bond Decomposition (PV of Legs):</strong> Treat the swap as <strong>Long a Floating Rate Bond + Short a Fixed Rate Bond</strong>:
+                <div class="formula-box">
+                  NPV<sub>Payer</sub> = PV(Floating Leg) − PV(Fixed Leg)
+                </div>
+                Compute each projected floating cash flow from today's forward curve, discount both legs using today's OIS discount factors, and take the difference.</li>
+              <li><strong>Offsetting Market Swap (Trader's Shortcut):</strong> Enter an offsetting swap at today's prevailing par swap rate <i>S<sub>t</sub></i> for the remaining maturity. The floating legs cancel out, leaving an annuity of the rate difference <code>(S<sub>t</sub> − K)</code>:
+                <div class="formula-box">
+                  NPV<sub>Payer</sub> = <i>N</i> &middot; (<i>S<sub>t</sub></i> − <i>K</i>) &middot; &sum;<sub><i>i</i></sub> &delta;<sub><i>i</i></sub> &middot; <i>P</i>(<i>t</i>, <i>T<sub>i</sub></i>) &nbsp;=&nbsp; (<i>S<sub>t</sub></i> − <i>K</i>) &times; Annuity
+                </div>
+              </li>
+            </ol>
+            <p><em>Intuition:</em> If you are a <strong>Payer</strong> (locked in paying fixed 2%) and market swap rates jump to 3%, your swap has <strong>positive MTM</strong> (you're paying below-market fixed rates!). If you are a <strong>Receiver</strong>, your MTM turns negative.</p>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-19</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a Cross-Currency Swap (XCCY)? How does it differ from an IRS?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-19</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a Cross-Currency Swap (XCCY)? How does it differ from an IRS?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; 4 Key Differences vs. Vanilla IRS</h4>
+            <p>A <strong>Cross-Currency Swap (XCCY)</strong> exchanges both <strong>interest payments and principal notionals</strong> in <strong>two different currencies</strong> (e.g., EUR vs. USD). Typically both legs are floating (Floating-for-Floating basis swap: €STR + basis vs. SOFR).</p>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Single-Currency IRS</th>
+                    <th>Cross-Currency Swap (XCCY)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Notional Exchange</strong></td>
+                    <td><strong>Never exchanged</strong> (purely netted interest).</td>
+                    <td><strong>Exchanged at inception AND re-exchanged at maturity</strong> at the <em>initial</em> FX spot rate.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FX Risk</strong></td>
+                    <td>None (single currency).</td>
+                    <td><strong>Major FX exposure</strong> on final notional re-exchange (high counterparty credit risk / CVA).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Standard Legs</strong></td>
+                    <td>Fixed vs. Floating.</td>
+                    <td>Usually <strong>Floating vs. Floating</strong> (+ Cross-Currency Basis spread on the non-USD leg).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Primary Use</strong></td>
+                    <td>Hedging interest-rate duration.</td>
+                    <td>Cross-border corporate funding (e.g., US firm issuing cheaper EUR bonds and swapping back into USD).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Cross-Currency Basis:</strong> In practice, XCCY swaps do <em>not</em> trade flat (EURIBOR vs. SOFR) — there is a <strong>Cross-Currency Basis spread</strong> (usually negative on EUR/JPY vs. USD) reflecting global funding demand for USD dollars!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-20</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is an Asset Swap (ASW)? What is the difference with a repo?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-20</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is an Asset Swap (ASW)? What is the difference with a repo?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Asset Swap (ASW) Mechanics</h4>
+            <p>An <strong>Asset Swap</strong> packages a <strong>fixed-rate bond</strong> together with an <strong>Interest Rate Swap</strong> (paying the bond's fixed coupon, receiving floating rate + <strong>ASW spread</strong>). It strips out the bond's interest-rate duration so the investor holds a synthetic <strong>floating-rate credit instrument</strong> earning <code>EURIBOR/SOFR + ASW Spread</code>.</p>
+            <div class="formula-box">
+              Asset Swap Package = <strong>Long Fixed-Rate Bond</strong> + <strong>Payer IRS</strong> (Pay Bond Coupon, Receive Floating + ASW Spread)
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-21</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a swaption? In what situation would a company buy a swaption?</div></div>
+            <h4>Asset Swap vs. Repo</h4>
+            <ul>
+              <li><strong>Purpose:</strong> An <strong>Asset Swap</strong> transforms a bond's cash-flow profile (fixed &rarr; floating) to isolate <em>credit spread</em> over the bond's full maturity. A <strong>Repo</strong> is a <em>short-term collateralized cash loan</em> (overnight to a few months) to finance a bond position or borrow a specific bond.</li>
+              <li><strong>Credit Risk on Default:</strong> In an ASW, if the bond defaults, the investor still owes the IRS (so they face bond default <em>plus</em> swap unwind MTM!). In a Repo, the cash lender holds the bond as collateral (with a haircut) and simply liquidates it if the borrower defaults.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-22</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a Cap? A Floor? A Collar? How is a cap structured (decomposition into caplets)?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-21</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a swaption? In what situation would a company buy a swaption?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Option to Enter an Interest Rate Swap</h4>
+            <p>A <strong>Swaption</strong> gives the buyer the <em>right, but not the obligation</em>, to enter into an Interest Rate Swap on a future expiry date at a pre-agreed fixed strike rate <i>K</i> (quoted as e.g. <strong>1Y×5Y</strong> = 1-year option to enter a 5-year swap):</p>
+            <ul>
+              <li><strong>Payer Swaption:</strong> Right to <strong>pay fixed</strong> / receive floating (gains when swap rates <em>rise</em> above <i>K</i> — behaves like a Call on rates / Put on bonds).</li>
+              <li><strong>Receiver Swaption:</strong> Right to <strong>receive fixed</strong> / pay floating (gains when swap rates <em>fall</em> below <i>K</i> — behaves like a Put on rates / Call on bonds).</li>
+            </ul>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-23</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">A company has floating-rate debt and fears rising rates. What are its hedging options? What are the pros and cons of a swap payer vs. buying a cap?</div></div>
+            <h4>Real-World Corporate Use Cases</h4>
+            <ol>
+              <li><strong>Contingent M&amp;A / Future Debt Issuance:</strong> A company plans to issue €500M of 10Y bonds in 6 months to finance an acquisition (which might still fall through). Buying a <strong>6M×10Y Payer Swaption</strong> locks in a maximum borrowing rate if rates spike, while letting the company walk away (losing only the premium) if rates drop or the deal is cancelled!</li>
+              <li><strong>Monetizing / Hedging Callable Debt:</strong> Companies issuing callable bonds effectively own a Receiver Swaption (right to refinance if rates fall) and can sell it to a bank to lower their funding cost.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-24</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you reduce the premium on a cap? (Buy a floor = collar, or add a barrier.)</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-22</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a Cap? A Floor? A Collar? How is a cap structured (decomposition into caplets)?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Caps, Floors &amp; Collars</h4>
+            <ul>
+              <li><strong>Interest Rate Cap:</strong> A series (strip) of consecutive European Call options on a floating reference rate — called <strong>Caplets</strong>. Each caplet pays <code>N · &delta; · max(0, L<sub>i</sub> − K<sub>cap</sub>)</code> in arrears, capping a floating borrower's interest cost at <i>K<sub>cap</sub></i>.</li>
+              <li><strong>Interest Rate Floor:</strong> A strip of consecutive European Put options on a floating rate — called <strong>Floorlets</strong>. Each floorlet pays <code>N · &delta; · max(0, K<sub>floor</sub> − L<sub>i</sub>)</code>, guaranteeing a minimum yield for a floating-rate lender.</li>
+              <li><strong>Interest Rate Collar:</strong> <strong>Long Cap (at high strike <i>K<sub>cap</sub></i>) + Short Floor (at low strike <i>K<sub>floor</sub></i>)</strong>. Locks a borrower's floating rate inside a corridor <code>[K<sub>floor</sub>, K<sub>cap</sub>]</code> — often structured at <strong>zero upfront cost</strong>!</li>
+            </ul>
+            <div class="formula-box">
+              Cap = &sum; Caplets &nbsp;&nbsp;|&nbsp;&nbsp; Floor = &sum; Floorlets &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Cap − Floor = Payer IRS</strong> (at same strike <i>K</i>!)
+            </div>
+            <div class="pro-tip-box">
+              <strong>Cap–Floor Parity:</strong> Just like Put-Call Parity (<code>C − P = Forward</code>), buying a Cap and selling a Floor at the <em>exact same strike K</em> synthetically creates a <strong>Payer Interest Rate Swap</strong> at fixed rate <i>K</i>!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-25</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the OIS rate? What is the difference between EONIA/€STR and EURIBOR?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-23</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">A company has floating-rate debt and fears rising rates. What are its hedging options? What are the pros and cons of a swap payer vs. buying a cap?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The 3 Main Hedging Tools</h4>
+            <ol>
+              <li><strong>Enter a Payer IRS:</strong> Pay fixed, receive floating (cancels the loan's floating leg &rArr; locked-in fixed rate).</li>
+              <li><strong>Buy an Interest Rate Cap:</strong> Caps maximum rate at <i>K<sub>cap</sub></i> while keeping full benefit if rates fall.</li>
+              <li><strong>Enter a Zero-Cost Collar:</strong> Buy a Cap + Sell a Floor (caps upside risk for zero upfront premium, at the cost of giving up savings below the floor).</li>
+            </ol>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-26</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a FRA (Forward Rate Agreement)? Draw the payoff.</div></div>
+            <h4>Payer Swap vs. Long Cap Comparison</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Payer IRS (Swap)</th>
+                    <th>Long Interest Rate Cap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Upfront Cost</strong></td>
+                    <td><strong>Zero upfront premium</strong> (entered at par).</td>
+                    <td><strong>Upfront cash premium</strong> required (can be expensive when vol is high).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>If Rates Fall</strong></td>
+                    <td><strong>Locked in</strong> — cannot benefit from lower rates (negative MTM / opportunity loss).</td>
+                    <td><strong>Full participation</strong> — pays lower floating rate on debt!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Credit Line / Collateral</strong></td>
+                    <td>Requires bank credit line / bilateral CSA (can have negative MTM).</td>
+                    <td><strong>No negative MTM</strong> once premium is paid (zero counterparty credit usage for bank).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Best When...</strong></td>
+                    <td>Budget certainty is top priority and upfront cash is tight.</td>
+                    <td>Rates might still drop, vol is cheap, or borrower wants asymmetric insurance.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-24</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you reduce the premium on a cap?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>5 Structuring Ways to Cheapen a Cap</h4>
+            <ol>
+              <li><strong>Sell a Floor (Create a Collar):</strong> Sell an OTM Floor at a lower strike (e.g., buy 4% Cap + sell 2.5% Floor) to finance the Cap — often bringing upfront cost to <strong>zero</strong> (Zero-Cost Collar).</li>
+              <li><strong>Raise the Cap Strike (<i>K<sub>cap</sub></i> &uarr;):</strong> Move from ATM (e.g., 3.5%) to OTM (e.g., 4.5%) — the client absorbs the first +100 bps of hikes in exchange for a much cheaper premium.</li>
+              <li><strong>Add a Knock-Out Barrier (Up-and-Out Cap):</strong> Cap deactivates if rates exceed an extreme upper barrier (cheaper, though risky if rates blow through the barrier!).</li>
+              <li><strong>Shorten Maturity or Defer Start (Forward-Starting Cap):</strong> Hedge only the most critical years (e.g., Years 1–3 instead of Years 1–5) or skip the first 6–12 months if rates are already fixed/known.</li>
+              <li><strong>Use a Cap Spread (Sell a Higher-Strike Cap):</strong> Caps protection between e.g. 4% and 6% (limits protection in an extreme rate shock, but cuts cost).</li>
+            </ol>
+            <div class="warning-box">
+              <strong>Classic Slip to Avoid:</strong> To reduce a Cap's premium you <strong>SELL a Floor</strong> (never "buy a floor" — buying a Cap + buying a Floor is a Straddle/Strangle and <em>increases</em> the premium!).
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-25</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the OIS rate? What is the difference between EONIA/€STR and EURIBOR?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>OIS (Overnight Index Swap) Rate</h4>
+            <p>An <strong>OIS</strong> is an interest rate swap where a fixed rate is exchanged for a geometric <strong>compounded overnight risk-free rate</strong> (<strong>€STR</strong> in Europe, <strong>SOFR</strong> in the US, <strong>SONIA</strong> in the UK). Because overnight lending carries almost zero bank credit/term risk, the OIS curve is the market's <strong>risk-free discounting curve</strong> for collateralized derivatives.</p>
+
+            <h4>€STR (formerly EONIA) vs. EURIBOR</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>€STR (replaced EONIA in 2022)</th>
+                    <th>EURIBOR (1M, 3M, 6M, 12M)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tenor</strong></td>
+                    <td><strong>Overnight (1 day)</strong> — backward-looking compounded.</td>
+                    <td><strong>Term rate (1M–12M)</strong> — forward-looking fixing.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Credit &amp; Liquidity Risk</strong></td>
+                    <td>Virtually <strong>risk-free</strong> (wholesale unsecured overnight borrowing by Eurozone banks, published by ECB).</td>
+                    <td>Embeds <strong>interbank credit risk + term liquidity premium</strong> (panel of European banks).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Level</strong></td>
+                    <td>Lower (<code>EONIA = €STR + 8.5 bps</code> historically).</td>
+                    <td>Higher — the <code>EURIBOR − OIS</code> spread widens sharply during banking stress (e.g., 2008, 2011, 2020)!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-26</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a FRA (Forward Rate Agreement)? Draw the payoff.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; Settlement Formula</h4>
+            <p>A <strong>Forward Rate Agreement (FRA)</strong> is an OTC forward contract that locks in an interest rate <i>K</i> today for a future borrowing/lending period <code>[T<sub>1</sub>, T<sub>2</sub>]</code> (e.g., a <strong>3×6 FRA</strong> locks in the 3-month rate starting in 3 months). It is essentially a <strong>single-period Interest Rate Swap</strong>.</p>
+            <ul>
+              <li><strong>FRA Buyer (Long / Payer):</strong> Locks in a borrowing rate (profits if realized rate <i>L &gt; K</i>).</li>
+              <li><strong>FRA Seller (Short / Receiver):</strong> Locks in a lending rate (profits if realized rate <i>L &lt; K</i>).</li>
+            </ul>
+            <p>Because FRAs typically settle <strong>in advance at <i>T<sub>1</sub></i></strong> (rather than at <i>T<sub>2</sub></i>), the payoff is discounted back by <code>1 + L·&delta;</code>:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                Buyer Payoff at <i>T</i><sub>1</sub> = <i>N</i> &middot;
+                <span class="frac"><span class="frac-num">(<i>L</i> − <i>K</i>) &middot; &delta;</span><span class="frac-den">1 + <i>L</i> &middot; &delta;</span></span>
+              </div>
+            </div>
+
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Long FRA (Buyer) Payoff vs. Realized Rate L</div>
+                <svg viewBox="0 0 300 200" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="45" y1="100" x2="280" y2="100" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="45" y1="185" x2="45" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,97 287,100 280,103" fill="#64748B"/>
+                  <polygon points="42,15 45,8 48,15" fill="#64748B"/>
+                  <text x="242" y="116" fill="#94A3B8" font-size="10" font-family="sans-serif">Rate (L)</text>
+                  <text x="10" y="20" fill="#94A3B8" font-size="10" font-family="sans-serif">Payoff</text>
+                  <text x="30" y="104" fill="#94A3B8" font-size="10" font-family="sans-serif">0</text>
+                  <!-- Strike K -->
+                  <line x1="160" y1="97" x2="160" y2="103" stroke="#C8A24A" stroke-width="1.5"/>
+                  <text x="155" y="118" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">K</text>
+                  <!-- Payoff line (nearly linear, slight concavity from 1/(1+L*d) discounting) -->
+                  <line x1="65" y1="162" x2="265" y2="38" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="160" cy="100" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="192" y="52" fill="#42A67A" font-size="9" font-weight="bold" font-family="sans-serif">Profit (L &gt; K)</text>
+                  <text x="68" y="138" fill="#C45B67" font-size="9" font-weight="bold" font-family="sans-serif">Loss (L &lt; K)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- REPO & TRS -->
     <div class="question-section">
       <h2>Repo, Securities Lending & TRS</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-27</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a repo? Explain the mechanism.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-27</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a repo? Explain the mechanism.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Repurchase Agreement (Collateralized Cash Loan)</h4>
+            <p>A <strong>Repo (Repurchase Agreement)</strong> is economically a <strong>short-term secured loan</strong> legally structured as a simultaneous <strong>spot sale</strong> of a security (typically a government bond) and an agreement to <strong>repurchase</strong> it at a future date for a slightly higher price:</p>
+            <ol>
+              <li><strong>Opening Leg (<i>t = 0</i>):</strong> Cash borrower sells €100M of sovereign bonds to the cash lender and receives cash (minus a <strong>haircut</strong>, e.g., 2% &rArr; €98M cash, to protect the lender against collateral price drops).</li>
+              <li><strong>Closing Leg (<i>t = T</i>):</strong> Cash borrower buys the bonds back for <code>Cash × (1 + Repo Rate × T)</code>. Any coupon paid during the repo still belongs to the original bond owner!</li>
+            </ol>
+            <div class="pro-tip-box">
+              <strong>General Collateral (GC) vs. Special Repo:</strong><br>
+              • <strong>GC Repo:</strong> Cash-driven trade (lender accepts any eligible sovereign bond; repo rate sits close to the risk-free OIS rate).<br>
+              • <strong>Special Repo:</strong> Security-driven trade (traders desperately need a specific bond to cover a short position, so they lend cash at a <em>much lower</em> — even negative — repo rate just to get that bond!).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-28</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between a repo and securities lending?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-28</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between a repo and securities lending?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Cash-Driven Financing vs. Security-Driven Borrowing</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Repo</th>
+                    <th>Securities Lending (Sec Lending)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Primary Motivation</strong></td>
+                    <td><strong>Cash-driven</strong> (raising short-term cheap funding using bonds as collateral).</td>
+                    <td><strong>Security-driven</strong> (borrowing a specific stock/bond to execute a short sale or avoid settlement fail).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Typical Asset Class</strong></td>
+                    <td>Predominantly <strong>Fixed Income</strong> (Treasuries, Bunds, IG bonds).</td>
+                    <td>Predominantly <strong>Equities</strong> (and corporate/HY bonds).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Collateral &amp; Pricing</strong></td>
+                    <td>Always cash against securities; priced via a <strong>Repo Rate</strong>.</td>
+                    <td>Cash <em>or</em> non-cash collateral (other securities); priced via a <strong>borrow fee (bps)</strong> or rebate rate.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Term / Recallability</strong></td>
+                    <td>Typically fixed term (overnight, 1W, 1M) — non-recallable early.</td>
+                    <td>Usually <strong>open-ended / callable on demand</strong> by the beneficial owner (pension fund/asset manager).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-29</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a TRS (Total Return Swap)? How does it work? How does a Delta One desk make money with it?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-29</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a TRS (Total Return Swap)? How does it work? How does a Delta One desk make money with it?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Total Return Swap (Synthetic Exposure Without Owning the Asset)</h4>
+            <p>A <strong>Total Return Swap (TRS)</strong> is a bilateral OTC swap where one party (the <strong>Total Return Receiver</strong>, e.g., a hedge fund) receives the <strong>entire economic return</strong> of an underlying asset (price appreciation/depreciation <strong>+ dividends/coupons</strong>) in exchange for paying a <strong>financing leg</strong> (e.g., <code>SOFR / €STR + Financing Spread</code>) to the bank (the <strong>Total Return Payer</strong>).</p>
+            <div class="formula-box">
+              Client Receives: <strong>Price Return + Dividends</strong> &nbsp;&harr;&nbsp; Client Pays: <strong>SOFR / €STR + Spread</strong>
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-30</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between a repo and a TRS?</div></div>
+            <h4>How a Delta One Desk Makes Money on TRS</h4>
+            <ol>
+              <li><strong>Financing Spread:</strong> The bank buys the physical stock/index to hedge its Delta = 1 exposure, funding it internally at its own treasury cost (e.g., SOFR + 15 bps) while charging the client SOFR + 45 bps &rArr; pockets the <strong>+30 bps financing margin</strong>.</li>
+              <li><strong>Inventory Internalization / Stock Loan:</strong> If Hedge Fund A wants a <em>Long</em> TRS and Hedge Fund B wants a <em>Short</em> TRS on the same stock, the desk nets them internally without touching its balance sheet, capturing <em>both</em> spreads! Even on a single Long TRS, the bank can lend out its physical hedge shares to short-sellers for extra borrow revenue.</li>
+              <li><strong>Dividend / Withholding Tax Optimization:</strong> Banks often have more favorable tax treaties or dividend-hedging capabilities than offshore funds, allowing them to pass e.g. 85% of gross dividends to the client while retaining the tax/dividend-strip optimization spread.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-31</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Which is riskier, a bond or a swap? Why?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-30</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between a repo and a TRS?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Title Transfer Financing vs. Synthetic Derivative</h4>
+            <ul>
+              <li><strong>Ownership &amp; Balance Sheet:</strong> In a <strong>Repo</strong>, you already own the asset and temporarily transfer legal title to borrow cash (remains on your balance sheet economically). In a <strong>TRS</strong>, you never buy or hold the asset — you gain synthetic off-balance-sheet leveraged exposure via a derivative contract.</li>
+              <li><strong>Leverage &amp; Haircut:</strong> Repos require posting securities with a haircut (funded). A TRS is unfunded (requiring only initial margin / CSA collateral), offering higher leverage and easy access to restricted markets or indices (e.g., MSCI EM, S&amp;P 500) without buying 500 individual stocks.</li>
+              <li><strong>Asset Scope &amp; Maturity:</strong> Repos are mostly short-term sovereign/IG bonds; TRSs cover equities, equity baskets, indices, HY bonds, and leveraged loans over longer horizons (3M–3Y).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-32</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a CFD (Contract for Difference)?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-31</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Which is riskier, a bond or a swap? Why?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Depends on Which Risk — Credit Risk vs. Leverage / Market Risk!</h4>
+            <ul>
+              <li><strong>Counterparty Credit Risk &rArr; A BOND is MUCH RISKIER:</strong> When you buy a €10M corporate bond, you hand over <strong>100% of principal (€10M)</strong> upfront — if the issuer defaults, you can lose ~60% of notional immediately. On a €10M IRS, <strong>no principal is exchanged</strong>: your credit exposure is only the <strong>positive mark-to-market</strong> of net interest differentials (typically a few % of notional) — and for cleared/CSA-collateralized swaps, it's mitigated daily by variation margin!</li>
+              <li><strong>Leverage &amp; Tail Market Risk &rArr; A SWAP can be RISKIER per dollar of capital:</strong> Because a swap is unfunded (zero cash upfront), an investor can easily put on massive notional DV01 leverage and lose far more than their initial margin if rates move violently against them (whereas a cash bond's loss is capped at 100% of cash invested).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Bottom Line for Interviews:</strong> For the <em>same €10M notional</em>, a <strong>bond is riskier</strong> (same rate duration PLUS 100% principal credit risk). For the <em>same €1M of cash invested</em>, a <strong>swap is riskier</strong> because of embedded leverage!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-33</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is an EMTN?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-32</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a CFD (Contract for Difference)?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; Mechanics</h4>
+            <p>A <strong>Contract for Difference (CFD)</strong> is an OTC derivative agreement between a buyer and a seller (typically a prime broker or retail broker) to exchange the <strong>difference between the opening price and closing price</strong> of an underlying asset (stock, index, FX, commodity) — settled purely in cash without ever owning the physical asset.</p>
+            <ul>
+              <li><strong>Key Features:</strong> Margin-traded (leveraged), easy short-selling, no fixed maturity date (open-ended, rolled daily with an overnight financing charge), and exempt from local stamp duties (e.g., UK 0.5% Stamp Duty Reserve Tax).</li>
+              <li><strong>CFD vs. TRS:</strong> Economically very similar to an Equity TRS — CFDs are typically open-ended, single-stock/index retail or prime-brokerage contracts with daily financing, while TRSs are institutional ISDA contracts with fixed reset schedules and negotiated financing spreads.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-34</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a Bermudan option? How does it differ from European and American?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-33</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is an EMTN?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Euro Medium Term Note (The Backbone of Structured Products)</h4>
+            <p>An <strong>EMTN (Euro Medium Term Note)</strong> is a flexible debt issuance program that allows a bank or corporation to issue bonds or structured notes continuously off a single pre-approved <strong>base prospectus</strong> — without drafting a brand-new legal prospectus for every trade.</p>
+            <ul>
+              <li><strong>Why Structuring Desks Love EMTNs:</strong> They allow banks to issue bespoke, tailor-made structured products (Phoenix, Athena, CLN, Capital-Guaranteed notes) in any currency, maturity (typically 1–10Y+), and payoff format within <strong>hours</strong>, complete with an ISIN so private banks and asset managers can book them like standard bonds!</li>
+              <li><strong>Issuer Credit Risk:</strong> An EMTN is a direct senior unsecured debt obligation of the issuing bank (providing funding for the bank's treasury while transferring bank credit risk to the investor).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-FI-35</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between linear and non-linear derivatives? Give examples.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-34</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a Bermudan option? How does it differ from European and American?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Discrete Early Exercise (Between European and American)</h4>
+            <p>A <strong>Bermudan option</strong> sits geographically and mathematically between a European and an American option: it can be exercised on a <strong>pre-specified set of discrete dates</strong> prior to maturity (e.g., every coupon date or quarterly after a 1-year lockout).</p>
+            <div class="formula-box">
+              <strong>Price Ordering:</strong> &nbsp; <i>V</i><sub>European</sub> &le; <i>V</i><sub>Bermudan</sub> &le; <i>V</i><sub>American</sub>
+            </div>
+            <ul>
+              <li><strong>European:</strong> Exercise allowed <em>only</em> at final maturity <i>T</i>.</li>
+              <li><strong>Bermudan:</strong> Exercise allowed on <em>specific discrete dates</em> (<i>t<sub>1</sub>, t<sub>2</sub>, ..., T</i>).</li>
+              <li><strong>American:</strong> Exercise allowed <em>continuously</em> at any moment in <code>[0, T]</code>.</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Where Bermudans Dominate in Finance:</strong> Fixed income! Almost all <strong>callable bonds</strong> and <strong>Bermudan swaptions</strong> (e.g., 10Y swap callable annually after Year 2) are Bermudan — priced using short-rate trees (Hull-White) or Least-Squares Monte Carlo (Longstaff-Schwartz).
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-FI-35</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between linear and non-linear derivatives? Give examples.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Symmetric Delta-One vs. Asymmetric Optionality</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Linear Derivatives (Delta-One)</th>
+                    <th>Non-Linear Derivatives (Options)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Payoff Shape</strong></td>
+                    <td><strong>Straight line</strong> (symmetric upside and downside; constant Delta).</td>
+                    <td><strong>Kinked / Curved</strong> (asymmetric — capped downside, convex upside).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Gamma &amp; Vega</strong></td>
+                    <td><strong>Zero Gamma (&Gamma; = 0), Zero Vega (&nu; = 0)</strong> — insensitive to volatility!</td>
+                    <td><strong>Non-zero Gamma &amp; Vega</strong> — heavily driven by implied volatility.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Upfront Cost</strong></td>
+                    <td>Zero upfront premium (entered at fair forward/par rate).</td>
+                    <td>Upfront <strong>option premium</strong> paid by buyer to seller.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Examples</strong></td>
+                    <td>Forwards, Futures, IRS, XCCY Swaps, FRAs, TRS, CFDs.</td>
+                    <td>Calls, Puts, Caps/Floors, Swaptions, Barriers, Digitals, Autocalls, Variance Swaps.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 
