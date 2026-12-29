@@ -498,8 +498,44 @@
               <li><strong>Deep OTM / Deep ITM:</strong> The payoff is nearly flat (Delta &approx; 0) or nearly linear like the stock (Delta &approx; 1). Small spot moves barely change the probability of exercise, so curvature (&Gamma;) is near zero.</li>
               <li><strong>At-The-Money (ATM):</strong> The option sits directly over the <strong>kink</strong> of <code>max(0, S<sub>T</sub> − K)</code>. Uncertainty about expiring ITM vs. OTM is maximized, so the Delta S-curve is steepest right at <i>S &approx; K</i> — meaning Gamma reaches its global maximum.</li>
             </ul>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">Standard Normal PDF: n(d<sub>1</sub>) = (1/&radic;2&pi;) &middot; e<sup>−d<sub>1</sub><sup>2</sup>/2</sup></div>
+                <svg viewBox="0 0 300 185" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Axes -->
+                  <line x1="30" y1="150" x2="280" y2="150" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="155" y1="155" x2="155" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,147 287,150 280,153" fill="#64748B"/>
+                  <polygon points="152,15 155,8 158,15" fill="#64748B"/>
+                  <!-- Axis labels -->
+                  <text x="272" y="167" fill="#94A3B8" font-size="11" font-family="sans-serif">d<tspan font-size="8" dy="2">1</tspan></text>
+                  <text x="162" y="20" fill="#94A3B8" font-size="10.5" font-family="sans-serif">n(d<tspan font-size="8" dy="2">1</tspan><tspan dy="-2">)</tspan></text>
+                  <!-- Ticks on d1 axis -->
+                  <line x1="65" y1="147" x2="65" y2="153" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="58" y="166" fill="#94A3B8" font-size="9" font-family="sans-serif">−2</text>
+                  <line x1="110" y1="147" x2="110" y2="153" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="103" y="166" fill="#94A3B8" font-size="9" font-family="sans-serif">−1</text>
+                  <text x="151" y="166" fill="#C8A24A" font-size="10" font-weight="bold" font-family="sans-serif">0</text>
+                  <line x1="200" y1="147" x2="200" y2="153" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="195" y="166" fill="#94A3B8" font-size="9" font-family="sans-serif">+1</text>
+                  <line x1="245" y1="147" x2="245" y2="153" stroke="#64748B" stroke-width="1.2"/>
+                  <text x="238" y="166" fill="#94A3B8" font-size="9" font-family="sans-serif">+2</text>
+                  <!-- Shaded bell area -->
+                  <path d="M 35 149 C 80 148, 112 40, 155 40 C 198 40, 230 148, 275 149 L 275 150 L 35 150 Z" fill="#60A5FA" fill-opacity="0.1"/>
+                  <!-- Bell curve -->
+                  <path d="M 35 149 C 80 148, 112 40, 155 40 C 198 40, 230 148, 275 149" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Peak dot at d1 = 0 -->
+                  <circle cx="155" cy="40" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <text x="164" y="43" fill="#C8A24A" font-size="9.5" font-weight="bold" font-family="sans-serif">Peak &approx; 0.40 (ATM)</text>
+                  <!-- Moneyness hints -->
+                  <text x="48" y="138" fill="#64748B" font-size="8.5" font-family="sans-serif">Deep OTM (&Gamma;&rarr;0)</text>
+                  <text x="206" y="138" fill="#64748B" font-size="8.5" font-family="sans-serif">Deep ITM (&Gamma;&rarr;0)</text>
+                </svg>
+              </div>
+            </div>
+
             <div class="pro-tip-box">
-              <strong>Formula Check:</strong> In <code>&Gamma; = n(d<sub>1</sub>) / (S&sigma;&radic;T)</code>, the standard normal PDF <i>n</i>(<i>d</i><sub>1</sub>) peaks at <i>d</i><sub>1</sub> = 0 (ATM), confirming why Gamma is maximized right around the strike!
+              <strong>Formula Check:</strong> In <code>&Gamma; = n(d<sub>1</sub>) / (S&sigma;&radic;T)</code>, the standard normal PDF <i>n</i>(<i>d</i><sub>1</sub>) peaks at <i>d</i><sub>1</sub> = 0 (ATM, height <code>1/&radic;2&pi; &approx; 0.3989</code>), confirming why Gamma is maximized right around the strike!
             </div>
           </div>
         </details>
@@ -584,7 +620,7 @@
             <ul>
               <li><strong>Long ATM Straddle:</strong> Buy ATM Call + Buy ATM Put (same strike <i>K</i>). Maximum Gamma per notional, highest upfront premium / Theta cost.</li>
               <li><strong>Long OTM Strangle:</strong> Buy OTM Call + Buy OTM Put. Lower upfront cost and Theta bleed, but requires a larger move before Gamma kicks in.</li>
-              <li><strong>Short Butterfly / Short Iron Condor:</strong> Sell 2 ATM options, buy 2 wings — wait: <em>selling</em> the butterfly gives positive Gamma right around ATM while capping tail exposure!</li>
+              <li><strong>Short Butterfly:</strong> Buy 2 ATM options and sell 1 lower-strike + 1 higher-strike wing — gives positive Gamma right around ATM while cheapening the trade (at the cost of capping your profit beyond the wings).</li>
               <li><strong>Delta-Hedged Single Option:</strong> Buy a Call (or Put) and hedge its initial Delta with shares/futures.</li>
             </ul>
 
@@ -614,11 +650,17 @@
             </div>
             
             <h4>2. Evolution of P&amp;L (Delta-Gamma Taylor Expansion)</h4>
-            <p>Notice the critical <strong>1% scaling factor</strong> (since a 5% move is <code>0.05</code>, not <code>5</code>!):</p>
             <div class="formula-box">
-              Delta P&amp;L = 300M€ × 5% = <strong>+15.0M€</strong><br>
-              Gamma P&amp;L = &frac12; × (Change in &Delta;) × (% Move) = &frac12; × (500M€) × 5% = <strong>+12.5M€</strong><br>
-              Total P&amp;L &approx; 15.0M€ + 12.5M€ = <strong>+27.5M€</strong>
+              <strong>Delta P&amp;L</strong> = 300M€ &times; 5% = <strong>+15.0M€</strong>
+            </div>
+            <p><strong>Gamma P&amp;L</strong> — 3 equivalent ways to compute the exact same <strong>+12.5M€</strong> (using <code>S<sup>2</sup>&Gamma; = 100 &middot; &Gamma;<sub>1%</sub></code>):</p>
+            <ul>
+              <li><strong>Method 1 (Taylor / Squared % Move):</strong> <code>&frac12; (100 &middot; &Gamma;<sub>1%</sub>) &middot; (5%)<sup>2</sup> = &frac12; (10,000M€) &times; 0.0025 = <strong>+12.5M€</strong></code></li>
+              <li><strong>Method 2 (Change in &Delta;):</strong> <code>&frac12; &times; (&Delta;<sub>new</sub> − &Delta;<sub>old</sub>) &times; 5% = &frac12; &times; 500M€ &times; 5% = <strong>+12.5M€</strong></code></li>
+              <li><strong>Method 3 (%-Point Shortcut, <i>m</i> = 5):</strong> <code>&frac12; &middot; (&Gamma;<sub>1%</sub> / 100) &middot; <i>m</i><sup>2</sup> = &frac12; &times; 1M€ &times; 5<sup>2</sup> = <strong>+12.5M€</strong></code></li>
+            </ul>
+            <div class="formula-box">
+              <strong>Total P&amp;L</strong> &approx; 15.0M€ + 12.5M€ = <strong>+27.5M€</strong>
             </div>
 
             <div class="pro-tip-box">
