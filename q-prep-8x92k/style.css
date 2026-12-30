@@ -888,6 +888,42 @@ body.page-category .container {
   color: var(--status-pending);
 }
 
+/* ===== WORKED EXAMPLE BOX (MONO / TABULAR) ===== */
+.example-box {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--accent-blue);
+  border-radius: var(--radius-xs);
+  padding: 0.9rem 1.1rem;
+  margin: 0.85rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.example-box .example-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 0.5rem;
+}
+
+.example-box strong {
+  color: var(--text-primary);
+}
+
+.example-box ul {
+  margin: 0.35rem 0 0.65rem 1.2rem;
+}
+
+.example-box p {
+  margin-bottom: 0.45rem;
+}
+
 /* ===== SVG PAYOFF CHARTS ===== */
 .chart-grid {
   display: grid;

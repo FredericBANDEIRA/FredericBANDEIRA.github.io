@@ -687,6 +687,48 @@
             <h4>Long Gamma: Hedge Less Frequently (Wider Bands — Unless Choppy!)</h4>
             <p>When you are <strong>long Gamma</strong>, convexity works <em>for</em> you — as the market trends, your Delta naturally moves in the winning direction. You hedge <strong>less frequently</strong> (wider bands) so you don't pay unnecessary bid-ask spreads and can let directional moves accumulate before locking in the profit ("gamma scalping").</p>
 
+            <h4>Concrete Desk Numbers (Typical Benchmarks)</h4>
+            <div style="overflow-x: auto; margin: 0.5rem 0 0.85rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Position</th>
+                    <th>Typical Time Cadence</th>
+                    <th>Typical Spot-Move Trigger</th>
+                    <th>Why That Number?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Short Gamma</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">(near expiry / barriers)</span></td>
+                    <td>Every <strong>15–60 min</strong> intraday (or automated in seconds on MM desks)</td>
+                    <td><strong>&plusmn;0.25% to &plusmn;0.50%</strong> spot move (tight Cash Delta limit, e.g., &plusmn;$500K–$1M)</td>
+                    <td>Caps quadratic losses before they snowball; worth paying small spreads to protect Theta income.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Long Gamma</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">(straddles / vol books)</span></td>
+                    <td><strong>Once daily (EOD close)</strong> in trending markets (2–4×/day if choppy)</td>
+                    <td><strong>&plusmn;1.0% to &plusmn;2.0%</strong> spot move (roughly <strong>1× daily implied move = &sigma; / 16</strong>)</td>
+                    <td>Waiting for ~1 daily std dev lets convex gain (e.g., 50 bps) vastly exceed the bid-ask spread (e.g., 2–5 bps).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula-box">
+              <div class="formula-line">
+                <strong>Whalley–Wilmott Optimal Delta Band:</strong> &nbsp;
+                &Delta;<sub>band</sub> = &plusmn; (
+                <span class="frac"><span class="frac-num">3 &middot; <i>k</i> &middot; <i>S</i> &middot; &Gamma;<sup>2</sup></span><span class="frac-den">2 &middot; &gamma;</span></span>
+                )<sup>1/3</sup>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                Spot trigger &Delta;<i>S</i><sub>band</sub> &prop; (<i>k</i> / &Gamma;)<sup>1/3</sup>
+              </div>
+              <div class="formula-line">
+                <span class="formula-note">where <i>k</i> = half bid-ask spread (e.g., 2 bps on S&amp;P futures vs. 10 bps on single stocks), &gamma; = risk aversion.</span>
+              </div>
+            </div>
+
             <div class="pro-tip-box">
               <strong>Market Regime Nuance (How to Impress a Trader):</strong><br>
               The optimal frequency for a <strong>Long Gamma</strong> trader also depends on <em>market microstructure</em>: in a <strong>trending</strong> market, hedge less often (let the convex P&amp;L run); in a <strong>mean-reverting / choppy</strong> market, you actually want to scalp swings before spot reverts back to your strike — otherwise you pay Theta all day and end up with zero realized P&amp;L!
@@ -966,11 +1008,13 @@
             <p>A standard vanilla Interest Rate Swap (IRS) is a <strong>linear</strong> instrument — its payoff is a straight line with zero optionality and zero convexity. Its price depends only on the discount / forward yield curve, not on implied volatility. Therefore, <strong>Vega = 0</strong>.</p>
 
             <div class="pro-tip-box">
-              <strong>Rates Desk Follow-Up (When DOES a Swap Have Vega?):</strong><br>
-              While a vanilla IRS has zero Vega, two common structured swaps <em>do</em> have non-zero Vega:
+              <strong>General Rule &amp; Subtle Quant Exceptions ("Does Every Linear Instrument Have Zero Vega?"):</strong><br>
+              As a general rule, <strong>yes</strong> — any purely linear payoff (<code>E[aS<sub>T</sub> + b] = aE[S<sub>T</sub>] + b</code>) depends only on the mean (forward), so <strong>Vega = 0</strong> (spot, standard forwards, vanilla IRS, FRAs, TRS, CFDs). However, <em>linear-looking</em> contracts can carry hidden Vega through a <strong>convexity adjustment</strong> or embedded option:
               <ul>
-                <li><strong>CMS (Constant Maturity Swap):</strong> Pays a long-term swap rate (e.g., 10Y CMS) on a short-term schedule, creating a <strong>convexity adjustment</strong> that depends directly on swaption implied volatility!</li>
-                <li><strong>Cancellable / Bermudan Swap or Capped/Floored Swap:</strong> Contains an embedded swaption or cap/floor, giving it explicit Vega exposure.</li>
+                <li><strong>CMS / In-Arrears Swaps:</strong> Payment-timing mismatch creates a convexity adjustment <code>&prop; &sigma;<sub>swaption</sub><sup>2</sup></code> &rArr; non-zero Vega.</li>
+                <li><strong>Interest Rate Futures (SOFR / Euribor Futures):</strong> Daily MTM creates a convexity adjustment <code>&approx; &frac12;&sigma;<sub>r</sub><sup>2</sup>T<sub>1</sub>T<sub>2</sub></code> &rArr; non-zero Vega.</li>
+                <li><strong>Quanto Forwards / Swaps:</strong> Fixed-FX settlement adds a <code>−&rho;&sigma;<sub>S</sub>&sigma;<sub>FX</sub>T</code> drift adjustment &rArr; Vega to both asset and FX vol.</li>
+                <li><strong>Uncollateralized Vanilla Swaps (CVA) &amp; Cancellable Swaps:</strong> Counterparty credit exposure <code>max(V<sub>t</sub>, 0)</code> is an option on swap MTM (CVA Vega), and cancellable/capped swaps contain explicit embedded swaptions/caps.</li>
               </ul>
             </div>
           </div>
@@ -1032,7 +1076,7 @@
 
             <div class="pro-tip-box">
               <strong>Classic Interview Trap (Can a Long Option Have POSITIVE Theta?):</strong><br>
-              <strong>Yes!</strong> A <strong>deep ITM European Put</strong> (when interest rates <i>r &gt; 0</i> are high) has <strong>positive Theta (&Theta; &gt; 0)</strong>! Because it trades <em>below</em> intrinsic value (<code>P &approx; K·e<sup>−rT</sup> − S</code>), as time passes toward maturity the discounting shrinks, so the put's price actually <em>rises</em> every day toward <i>K − S</i>!
+              <strong>Yes!</strong> A <strong>deep ITM European Put</strong> (when <i>r &gt; 0</i>) trades <em>below</em> intrinsic value (<code>P &approx; K·e<sup>−rT</sup> − S &lt; K − S</code>), meaning it has <strong>negative time value</strong> (see <strong>Q-OD-07</strong>). Because time value must naturally converge back to <strong>0</strong> at expiry, the put's price actually <em>rises</em> every day toward <i>K − S</i> &rArr; <strong>positive Theta (&Theta; &gt; 0)</strong>! <em>(Same logic for a deep ITM European Call when dividend yield <i>q &gg; r</i>.)</em>
             </div>
           </div>
         </details>
@@ -1233,6 +1277,23 @@
               </li>
               <li><strong>Neutralize Residual Delta with the Underlying:</strong> Adding those two options will change your portfolio's Delta. Finally, buy or sell <code>−&Delta;<sub>new</sub></code> units of the underlying stock/future to bring <code>&Delta;<sub>net</sub> = 0</code> without touching your already-zero Gamma and Vega!</li>
             </ol>
+
+            <div class="example-box">
+              <div class="example-title">Worked Numerical Example</div>
+              <p>Book: &Delta; = 0, &Gamma; = −4,500, &nu; = −6,000. Available options:</p>
+              <ul>
+                <li><strong>Option 1 (Short-dated, Gamma-heavy):</strong> &Delta;<sub>1</sub> = 0.50, &Gamma;<sub>1</sub> = 2.0, &nu;<sub>1</sub> = 1.0</li>
+                <li><strong>Option 2 (Long-dated, Vega-heavy):</strong> &Delta;<sub>2</sub> = 0.60, &Gamma;<sub>2</sub> = 0.5, &nu;<sub>2</sub> = 4.0</li>
+              </ul>
+              <p><strong>Step 1 (Gamma &amp; Vega = 0):</strong><br>
+              2.0w<sub>1</sub> + 0.5w<sub>2</sub> = 4,500 &nbsp;|&nbsp; 1.0w<sub>1</sub> + 4.0w<sub>2</sub> = 6,000<br>
+              w<sub>1</sub> = 6,000 − 4w<sub>2</sub> &rArr; 2(6,000 − 4w<sub>2</sub>) + 0.5w<sub>2</sub> = 4,500 &rArr; 7.5w<sub>2</sub> = 7,500<br>
+              &rArr; <strong>Buy 1,000 Option 2</strong> + <strong>Buy 2,000 Option 1</strong></p>
+              <p><strong>Step 2 (Flatten Residual Delta):</strong><br>
+              &Delta;<sub>new</sub> = 0 + (2,000 &times; 0.50) + (1,000 &times; 0.60) = +1,600 &rArr; <strong>Short 1,600 shares</strong></p>
+              <p style="margin-bottom: 0;"><strong>Final Book:</strong> &Delta; = 0, &Gamma; = 0, &nu; = 0.</p>
+            </div>
+
             <div class="pro-tip-box">
               <strong>What About Theta?</strong> Remember from <strong>Q-GS-17</strong>: once your portfolio is Delta-neutral and Gamma-neutral (under flat vol and <i>r &approx; 0</i>), the Black-Scholes PDE guarantees <strong>Theta is automatically neutralized too</strong>!
             </div>
@@ -1326,18 +1387,25 @@
         <details class="answer-details">
           <summary class="answer-summary">Show Answer</summary>
           <div class="answer-content">
-            <h4>P&amp;L Attribution (Delta-Neutral Book)</h4>
-            <p>Assuming the portfolio starts delta-neutral (<code>&Delta; = 0</code>), total P&amp;L is the sum of Vega P&amp;L and Gamma P&amp;L. First state the <strong>desk Gamma convention</strong> clearly:</p>
+            <h4>Formula Reminder (Delta-Neutral P&amp;L Attribution)</h4>
+            <div class="formula-box">
+              <div class="formula-line">
+                P&amp;L &approx; &nu; &middot; &Delta;&sigma;<sub>pts</sub> + &frac12; (<i>S</i><sup>2</sup>&Gamma;) &middot; (<span class="frac"><span class="frac-num"><i>dS</i></span><span class="frac-den"><i>S</i></span></span>)<sup>2</sup>
+              </div>
+              <div class="formula-line">
+                <span class="formula-note">With 1% Cash Gamma (<i>S</i><sup>2</sup>&Gamma; = 100 &middot; &Gamma;<sub>1%</sub>, move in % points = <i>m</i>):</span><br>
+                Gamma P&amp;L = &frac12; (100 &middot; &Gamma;<sub>1%</sub>) &middot; (<i>dS</i>/<i>S</i>)<sup>2</sup> = &frac12; &middot; (&Gamma;<sub>1%</sub> / 100) &middot; <i>m</i><sup>2</sup>
+              </div>
+            </div>
 
-            <ul>
-              <li><strong>Vega P&amp;L:</strong> <code>100K × (+1 vol pt) = <strong>+100K</strong></code></li>
-              <li><strong>Gamma P&amp;L (Standard 1% Cash Gamma Convention):</strong> "1M Gamma" means Cash Delta increases by 1M per +1% spot move. Over a +3% rally, Delta goes from 0 to +3M (average Delta = +1.5M):
-                <div class="formula-box">
-                  Gamma P&amp;L = &frac12; × (1M per 1%) × 3 × 3% = 1.5M × 3% = <strong>+45K</strong><br>
-                  <strong>Total P&amp;L = 100K + 45K = +145K</strong>
-                </div>
-              </li>
-            </ul>
+            <div class="example-box">
+              <div class="example-title">Numerical Application (&Delta; = 0, &nu; = +100K, &Gamma;<sub>1%</sub> = +1M)</div>
+              <p><strong>Vega P&amp;L:</strong> 100K &times; (+1 vol pt) = <strong>+100K</strong></p>
+              <p><strong>Gamma P&amp;L (Standard 1% Cash Gamma):</strong><br>
+              &frac12; &times; (1M / 100) &times; 3<sup>2</sup> = &frac12; &times; 10K &times; 9 = <strong>+45K</strong><br>
+              <em>(Check via avg &Delta;: &Delta; goes 0 &rarr; +3M, avg &Delta; = 1.5M &times; 3% = +45K)</em></p>
+              <p style="margin-bottom: 0;"><strong>Total P&amp;L:</strong> 100K + 45K = <strong>+145K</strong></p>
+            </div>
 
             <div class="pro-tip-box">
               <strong>Check the Quoting Convention:</strong> Always state your convention out loud. Under the standard equity-desk <strong>1% Cash Gamma</strong> convention (where Cash Delta moves by 1M per 1%), the answer is <strong>+145K</strong>. (Only if "1M Gamma" meant P&amp;L-per-1%² directly — i.e., 100M Cash Gamma — would Gamma P&amp;L be <code>&frac12; × 1M × 3² = 4.5M</code> for a total of +4.6M.)
