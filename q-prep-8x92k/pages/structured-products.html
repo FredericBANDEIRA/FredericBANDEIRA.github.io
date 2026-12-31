@@ -47,14 +47,25 @@
             <h4>Definition</h4>
             <p>A <strong>structured product</strong> is a pre-packaged investment solution wrapped into a single transferable security (typically an <strong>EMTN</strong> — Euro Medium Term Note, certificate, or warrant) issued by a bank. It combines fixed-income and derivative building blocks to deliver a tailored risk–return payoff that cannot be achieved with cash stocks or bonds alone.</p>
             
-            <h4>The Two Core Building Blocks</h4>
+            <h4>The Two Core Building Blocks &amp; Fundamental Pricing Equation</h4>
             <ul>
-              <li><strong>Fixed-Income / Funding Leg (Zero-Coupon Bond):</strong> Issued by the structuring bank; provides capital protection (full or partial) and embeds the bank's <strong>funding spread / issuer credit risk</strong>.</li>
-              <li><strong>Derivative / Option Leg:</strong> One or more vanilla or exotic options (Calls, Puts, Barriers, Digitals, Swaps) linked to an underlying (equity index, single stock, basket, rates, FX, or credit) that generate the tailored payoff or enhanced coupon.</li>
+              <li><strong>Fixed-Income / Funding Leg (Zero-Coupon Bond):</strong> Issued by the structuring bank; provides capital protection (full or partial) and embeds the bank's <strong>funding spread (<i>s</i>) / issuer credit risk</strong>.</li>
+              <li><strong>Derivative / Option Leg:</strong> A signed linear combination of vanilla or exotic options (Calls, Puts, Barriers, Digitals, Swaps; <code>w<sub>i</sub> &gt; 0</code> for long, <code>w<sub>i</sub> &lt; 0</code> for short) generating the tailored payoff or enhanced coupon.</li>
             </ul>
+            <div class="formula-box">
+              <div class="formula-line">
+                Price<sub>Note</sub> = ZCB(0, <i>T</i>; <i>r</i> + <i>s</i>) + &sum;<sub><i>i</i>=1..<i>M</i></sub> <i>w<sub>i</sub></i> &middot; Option<sub><i>i</i></sub>(<i>S</i>, <i>K<sub>i</sub></i>, <i>T</i>) + Issuer Margin
+              </div>
+            </div>
+
             <div class="pro-tip-box">
-              <strong>The 3 Client Objectives (Always Mention in Structuring Interviews):</strong><br>
-              Every structured product fits one of three buckets: (1) <strong>Capital Protection</strong> (ZCB + Long Call), (2) <strong>Yield Enhancement</strong> (ZCB + Short Put / Autocalls), or (3) <strong>Participation / Leverage</strong> (Trackers, Airbags, Outperformers).
+              <strong>The 4 Official European Categories (EUSIPA / SSPA Classification):</strong>
+              <ol style="margin-top: 0.35rem; margin-bottom: 0;">
+                <li><strong>Capital Protection:</strong> Full or partial principal guarantee + upside participation (e.g., ZCB + Long Call, Shark Fin).</li>
+                <li><strong>Yield Enhancement:</strong> High coupons funded by selling downside optionality (e.g., Reverse Convertible, BRC, Phoenix, Athena).</li>
+                <li><strong>Participation:</strong> Direct/modified exposure to an underlying (e.g., Tracker, Bonus Certificate, Airbag, Twin-Win).</li>
+                <li><strong>Leverage:</strong> Magnified directional exposure with small upfront outlay (e.g., Warrants, Turbos / Knock-Out Warrants, Factor Certificates).</li>
+              </ol>
             </div>
           </div>
         </details>
@@ -81,7 +92,26 @@
                 Option Budget (+ Margin) = 100% − 78.35% = <strong>21.65%</strong>
               </div>
             </div>
-            <p>If a 5Y ATM Call costs, say, <strong>18%</strong> and the bank takes a <strong>1.65%</strong> margin, the remaining <strong>20%</strong> buys <code>20% / 18% &approx; 111%</code> upside participation!</p>
+            <h4>How Upside Participation Is Calculated (Solving for <i>w</i>)</h4>
+            <p>From the fundamental pricing equation (<code>100% = ZCB + w &middot; Call + Margin</code>), the <strong>participation rate (<i>w</i>)</strong> is literally just the <strong>number of ATM Call options</strong> you can afford to buy with your leftover cash budget:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                Participation Rate (<i>w</i>) =
+                <span class="frac"><span class="frac-num">Option Budget (100% − ZCB − Margin)</span><span class="frac-den">Price of 1 ATM Call</span></span>
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                Payoff = 100% + <i>w</i> &middot; max(0,
+                <span class="frac"><span class="frac-num"><i>S<sub>T</sub></i> − <i>S</i><sub>0</sub></span><span class="frac-den"><i>S</i><sub>0</sub></span></span>)
+              </div>
+            </div>
+
+            <div class="example-box">
+              <div class="example-title">Concrete €100 Note Walkthrough (S<sub>0</sub> = 100, 1 ATM Call = €18)</div>
+              <p><strong>1. Pay for the guarantee + margin:</strong> €78.35 (ZCB) + €1.65 (margin) = €80.00 &rArr; <strong>€20.00 left</strong> to buy Calls.</p>
+              <p><strong>2. How many €18 Calls can €20 buy?</strong> €20 / €18 = <strong>1.111 Calls (111.1% participation)</strong>.<br>
+              <em>(1.00 Call gives 100% of the index upside, so 1.111 Calls give 111.1% of the index upside!)</em></p>
+              <p><strong>3. Maturity Check:</strong> If the index rises <strong>+30%</strong> (to 130), each Call pays €30, so your 1.111 Calls pay <code>1.111 &times; €30 = +€33.33</code> &rArr; you receive <strong>€133.33</strong>. If the index crashes −40%, Calls expire at €0 and your ZCB still returns <strong>€100</strong>.</p>
+              <p style="margin-bottom: 0; font-size: 0.76rem; color: var(--text-muted);"><em>*Why €18 for the 5Y ATM Call? Using the ATM rule of thumb (0.4 &middot; S<sub>0</sub> &middot; &sigma; &middot; &radic;T) at &sigma; = 20%, T = 5Y gives 0.4 &times; 100 &times; 0.20 &times; &radic;5 &approx; €17.9 (assuming dividends roughly offset the 5% carry).</em></p>
+            </div>
             <div class="pro-tip-box">
               <strong>Mental Math &amp; Funding Spread Nuance:</strong><br>
               1. <strong>Quick Interview Approximation:</strong> <code>Budget &approx; r &times; T</code> (here <code>5% &times; 5 = 25%</code>; compound discounting lowers it slightly to ~21.65%).<br>
@@ -114,8 +144,18 @@
               <li><strong>Add a Knock-Out Barrier (Up-and-Out Call):</strong> Cheaper than a vanilla Call (with a rebate if knocked out).</li>
               <li><strong>Increase Maturity (<i>T</i> &uarr;):</strong> Lowers the ZCB price faster than the Call price grows (since ZCB drops ~linearly with <i>T</i> while ATM Call grows only as <i>&radic;T</i>), expanding participation.</li>
               <li><strong>Reduce Capital Guarantee (e.g., 90% instead of 100%):</strong> Cuts the ZCB cost dramatically, freeing up ~8–10% extra option budget.</li>
-              <li><strong>Use a Higher-Dividend / Lower-Vol Underlying (or Decrement Index):</strong> Both make Call options strictly cheaper.</li>
+              <li><strong>Use a Lower-Vol / Higher-Dividend Underlying (or a Decrement Index):</strong> Lower volatility shrinks the option's time value, and higher dividends pull the forward price down (<code>F = S·e<sup>(r−q)T</sup></code>) — both make Call options strictly cheaper, letting your fixed budget buy a higher participation rate.</li>
             </ol>
+
+            <div class="pro-tip-box">
+              <strong>Deep Dive — What Is a Decrement Index? (Favorite Paris Structuring Question):</strong><br>
+              A <strong>Decrement Index</strong> takes a Total Return index (which reinvests all real dividends) and subtracts a <strong>fixed synthetic dividend</strong> every year — e.g., <code>Decrement Index = Total Return Index − 5% p.a.</code> (or a fixed <code>50 index points/year</code>):
+              <ul style="margin-top: 0.35rem; margin-bottom: 0;">
+                <li><strong>Why it boosts participation (and coupons):</strong> (1) If real stocks pay ~3% dividends but the index subtracts a guaranteed <strong>5%</strong>, the forward price drops faster &rArr; Calls become much cheaper (and Puts much more expensive!). (2) Because the 5% drag is contractually fixed, the bank has <strong>zero dividend-cut risk</strong> (unlike COVID 2020) and doesn't need to price in a conservative dividend haircut.</li>
+                <li><strong>The catch for clients (AMF focus):</strong> If the fixed decrement (5%) exceeds real dividends (3%), the index quietly underperforms the normal Price Return index by <strong>−2%/year</strong> — and with a <em>fixed-point</em> decrement (e.g., −50 pts/yr), if the index falls from 1,000 to 500, that 50-point drag doubles from 5% to <strong>10%/year</strong>!</li>
+                <li><strong>Do not confuse with a Vol-Control (Target-Vol) Index:</strong> A <strong>Decrement Index</strong> cheapens Calls purely via <em>higher/fixed synthetic dividends</em> (it does <strong>not</strong> lower volatility — a fixed-point decrement even increases downside vol/skew slightly). If you want to cheapen a Call via <em>lower volatility</em>, desks use a <strong>Vol-Control Index</strong> (e.g., 10% Vol Target), which dynamically shifts into cash whenever realized vol exceeds 10%.</li>
+              </ul>
+            </div>
           </div>
         </details>
       </div>

@@ -25,99 +25,782 @@
     <div class="page-stats">
       <div class="stat"><span class="stat-num">25</span> questions</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">0</span> answered</div>
+      <div class="stat"><span class="stat-num">25</span> answered</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">25</span> remaining</div>
+      <div class="stat"><span class="stat-num">0</span> remaining</div>
     </div>
 
     <!-- CDS & CREDIT -->
     <div class="question-section">
       <h2>Credit Derivatives</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-01</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a CDS (Credit Default Swap)? How does it work? Who are the buyer and seller?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-01</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a CDS (Credit Default Swap)? How does it work? Who are the buyer and seller?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition &amp; Mechanism (Credit Insurance)</h4>
+            <p>A <strong>Credit Default Swap (CDS)</strong> is an OTC credit derivative that transfers the <strong>default risk</strong> of a specific reference entity (a corporate or sovereign) from one party to another without transferring the underlying bond:</p>
+            <ul>
+              <li><strong>Protection Buyer (Short Credit Risk):</strong> Pays a periodic quarterly premium (the <strong>CDS spread</strong>, standardized at 100 bps for IG or 500 bps for HY plus an upfront payment) until maturity or default. Typical buyers: banks hedging loan books, bondholders hedging credit exposure, hedge funds betting on credit deterioration.</li>
+              <li><strong>Protection Seller (Long Credit Risk):</strong> Collects the periodic spread. If a <strong>Credit Event</strong> occurs (bankruptcy, failure to pay, or restructuring — confirmed by ISDA), the seller pays the buyer <code>Notional × (1 − Recovery Rate)</code> via cash auction settlement (or physical bond delivery at par). Typical sellers: insurers, credit hedge funds, asset managers, dealers.</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Terminology Trap:</strong> Saying you are <strong>"Long CDS"</strong> means you <strong>bought protection</strong> (you are <strong>Short Credit Risk</strong> — you make money if spreads widen or the issuer defaults!). Always clarify <em>"Long Protection / Short Credit"</em> so there is zero ambiguity.
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-02</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you price a CDS? What are the components: probability of default, recovery rate, expected loss?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-02</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you price a CDS? What are the components: probability of default, recovery rate, expected loss?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Fair CDS Spread (PV of Premium Leg = PV of Protection Leg)</h4>
+            <p>At inception, a CDS has zero NPV, so the fair annual CDS spread <i>s</i> equates the present value of expected premium payments (paid while the issuer survives) to the present value of the expected default payout:</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                PV(Premium Leg) = PV(Protection Leg)
+                &nbsp;&nbsp;&rArr;&nbsp;&nbsp;
+                <strong>Credit Triangle Approx:</strong> &nbsp; <i>s</i> &approx; &lambda; &middot; (1 − <i>R</i>) = PD<sub>annual</sub> &times; LGD
+              </div>
+            </div>
+            <ul>
+              <li><strong>Probability of Default (PD) / Hazard Rate (&lambda;):</strong> Risk-neutral annual default intensity (implied from market bond spreads, typically <em>higher</em> than historical PD due to credit risk &amp; liquidity premia).</li>
+              <li><strong>Recovery Rate (<i>R</i>) &amp; Loss Given Default (LGD = 1 − <i>R</i>):</strong> Fraction of par recovered after default (market convention: <strong>40%</strong> for senior unsecured IG/HY corporates &rArr; 60% LGD; ~20% for subordinated debt).</li>
+              <li><strong>Expected Loss (EL):</strong> <code>EL = PD × LGD × EAD</code>. For example, if a 5Y CDS trades at <code>180 bps</code> with 40% recovery (60% LGD), the implied annual risk-neutral default probability is <code>1.80% / 0.60 = <strong>3.0% p.a.</strong></code></li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-03</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Why do we need a CDS if we already know the expected loss amount?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-03</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Why do we need a CDS if we already know the expected loss amount?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Expected Loss &ne; Unexpected Tail Loss!</h4>
+            <p>Knowing the <em>average</em> expected loss (e.g., 1% PD × 60% LGD = 0.60% per year) does <strong>not</strong> protect you from the actual binary realization — a company does not default by 0.6% every year; it either survives (0% loss) or defaults all at once (<strong>60% catastrophic loss</strong>!):</p>
+            <ol>
+              <li><strong>Tail Risk / Variance Transfer:</strong> A CDS converts a lumpy, catastrophic <strong>Unexpected Loss (UL)</strong> into a small, predictable, smooth quarterly expense (just like car or house insurance!).</li>
+              <li><strong>Regulatory Capital Relief:</strong> Hedging a loan book with a CDS reduces Risk-Weighted Assets (RWA) and frees up expensive <strong>CET1 bank capital</strong>.</li>
+              <li><strong>Pure, Unfunded Credit Trading:</strong> Lets investors take leveraged Long or Short credit views (including shorting credit easily, which is hard/expensive in cash bonds) without funding 100% of bond principal or taking interest-rate duration.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-04</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do ABS and MBS work? What is the difference?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-04</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do ABS and MBS work? What is the difference?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Securitization Mechanics (Pooling &amp; Tranching)</h4>
+            <p>Both <strong>ABS (Asset-Backed Securities)</strong> and <strong>MBS (Mortgage-Backed Securities)</strong> are created via <strong>securitization</strong>: a bank pools thousands of illiquid loans into a bankruptcy-remote <strong>SPV (Special Purpose Vehicle)</strong>, which issues tradable bonds backed by the pool's cash flows (often sliced into Senior, Mezzanine, and Equity tranches).</p>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>ABS (Asset-Backed Securities)</th>
+                    <th>MBS (Mortgage-Backed Securities)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Underlying Collateral</strong></td>
+                    <td><strong>Non-mortgage</strong> consumer/commercial receivables: auto loans, credit cards, student loans, equipment leases.</td>
+                    <td><strong>Real estate mortgages:</strong> RMBS (residential homes) and CMBS (commercial offices/malls).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Maturity &amp; Prepayment</strong></td>
+                    <td>Shorter maturities (2–5Y); lower refinancing sensitivity.</td>
+                    <td>Long maturities (15–30Y); huge <strong>Prepayment Risk</strong> (when rates fall, homeowners refinance early &rArr; <strong>Negative Convexity</strong>!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Agency Backing</strong></td>
+                    <td>Private-label issuers.</td>
+                    <td>In the US, huge <strong>Agency MBS</strong> market backed by Fannie Mae / Freddie Mac / Ginnie Mae (near-zero credit risk, pure prepayment/rate risk).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-05</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How does a CDO work? What is the difference between a CDO and a CLO?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-05</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How does a CDO work? What is the difference between a CDO and a CLO?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Waterfall Tranching (Subordination)</h4>
+            <p>A <strong>CDO (Collateralized Debt Obligation)</strong> pools debt assets into an SPV and slices the liabilities into <strong>tranches</strong> with a strict payment waterfall:</p>
+            <ul>
+              <li><strong>Senior / Super-Senior Tranche (AAA):</strong> Paid <em>first</em>, absorbs losses <em>last</em> &rArr; lowest yield, highest safety.</li>
+              <li><strong>Mezzanine Tranche (AA to BB):</strong> Middle priority &rArr; medium yield and risk.</li>
+              <li><strong>Equity / First-Loss Tranche (Unrated):</strong> Absorbs the <em>first</em> defaults (e.g., 0%–10% attachment/detachment), receives all residual excess spread &rArr; highest potential return.</li>
+            </ul>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-06</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is an AT1 (Additional Tier 1) bond? What is the other name? (CoCo bonds.) Why were they created?</div></div>
+            <h4>CDO vs. CLO (Collateralized Loan Obligation)</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>CDO (2008 Infamous)</th>
+                    <th>CLO (Thriving Institutional Market)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Underlying Pool</strong></td>
+                    <td>Broad mix of bonds, ABS, subprime RMBS, or synthetic CDS (even CDO-squared!).</td>
+                    <td>Diversified pool of 150–300 <strong>Senior Secured Leveraged Corporate Loans</strong> (first-lien, high ~65–70% recovery).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Rate Type</strong></td>
+                    <td>Often fixed-rate / opaque structured credit.</td>
+                    <td><strong>Floating-rate</strong> (SOFR/EURIBOR + spread) — low interest-rate duration.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Management &amp; Track Record</strong></td>
+                    <td>Static pools, high correlation in subprime housing &rArr; massive 2008 defaults.</td>
+                    <td><strong>Actively managed</strong> with strict over-collateralization (OC) tests — <strong>zero AAA CLO tranche has ever defaulted</strong> historically!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-07</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is CET1 (Common Equity Tier 1)? Why is it important?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-06</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is an AT1 (Additional Tier 1) bond? What is the other name? (CoCo bonds.) Why were they created?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>AT1 / CoCo (Contingent Convertible) Bonds</h4>
+            <p><strong>AT1 bonds</strong> (also called <strong>CoCo bonds</strong> — Contingent Convertibles) are perpetual, deeply subordinated bank debt instruments created after the 2008 financial crisis under <strong>Basel III</strong> so that <strong>bondholders absorb losses before taxpayers ("bail-in" instead of "bail-out")</strong>.</p>
+            <ul>
+              <li><strong>Loss-Absorption Trigger:</strong> If the bank's <strong>CET1 ratio</strong> falls below a preset trigger (typically <strong>5.125% or 7%</strong>) or the regulator declares a <em>Point of Non-Viability (PONV)</em>, the AT1 automatically either <strong>converts into equity</strong> or gets <strong>written down (temporarily or permanently to zero)</strong>.</li>
+              <li><strong>Perpetual &amp; Non-Cumulative Coupons:</strong> No fixed maturity (callable by the bank after 5–10Y) and the bank can cancel coupons at its discretion without triggering a legal default — which is why AT1s pay high yields (~6%–9%+).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Must-Know Real-World Event (Credit Suisse, March 2023):</strong><br>
+              During UBS's state-brokered rescue of Credit Suisse, Swiss regulator FINMA invoked a viability clause to <strong>write down $17B of Credit Suisse AT1 bonds to ZERO</strong> while equity shareholders still received ~$3B in UBS shares — shocking markets by inverting the usual seniority hierarchy (EU/UK regulators immediately reiterated that in the EU/UK, equity absorbs losses <em>before</em> AT1s!).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-08</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is counterparty risk? How do you assess it?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-07</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is CET1 (Common Equity Tier 1)? Why is it important?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Highest-Quality Loss-Absorbing Bank Capital</h4>
+            <p><strong>CET1 (Common Equity Tier 1)</strong> is the purest, most loss-absorbing tier of a bank's regulatory capital under Basel III — consisting mainly of <strong>common shares + retained earnings + reserves</strong> (minus regulatory deductions like goodwill and intangible assets).</p>
+            <div class="formula-box">
+              <div class="formula-line">
+                CET1 Ratio =
+                <span class="frac"><span class="frac-num">Common Equity Tier 1 Capital</span><span class="frac-den">Risk-Weighted Assets (RWA)</span></span>
+              </div>
+            </div>
+            <ul>
+              <li><strong>Why It's Critical:</strong> It is the primary solvency gauge watched by regulators, rating agencies, and credit markets. Basel III requires a minimum of <strong>4.5%</strong> + Capital Conservation Buffer (<strong>2.5%</strong>) + G-SIB / Countercyclical buffers &rArr; major European/US banks typically target <strong>12%–15% CET1</strong>.</li>
+              <li><strong>Direct Market Impact:</strong> If a bank's CET1 drops too close to its regulatory requirement (MDA threshold), regulators restrict dividends, share buybacks, employee bonuses, and AT1 coupons!</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-08</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is counterparty risk? How do you assess it?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition (Bilateral Default Risk on OTC Contracts)</h4>
+            <p><strong>Counterparty Credit Risk (CCR)</strong> is the risk that the counterparty to an OTC derivative (swap, forward, option) or repo defaults <em>before final settlement</em> while the contract has a <strong>positive mark-to-market (in-the-money)</strong> value to you — leaving you unable to recover the replacement cost.</p>
+
+            <h4>How Banks Assess &amp; Mitigate It</h4>
+            <ul>
+              <li><strong>1. Creditworthiness of Counterparty:</strong> External ratings, internal PD models, CDS spreads, balance-sheet leverage, and <strong>Wrong-Way Risk</strong> (is the counterparty more likely to default right when our exposure is highest?).</li>
+              <li><strong>2. Exposure Quantification:</strong> Compute <strong>Current Exposure</strong> <code>max(MTM, 0)</code>, <strong>Expected Exposure (EE)</strong> (used for CVA), and <strong>Potential Future Exposure (PFE)</strong> (e.g., 95th/99th percentile future exposure used for setting credit limits).</li>
+              <li><strong>3. Legal &amp; Collateral Mitigants:</strong> <strong>ISDA Master Agreement</strong> (close-out netting across all trades), <strong>CSA (Credit Support Annex)</strong> with daily Variation Margin + Initial Margin, or central clearing via a <strong>CCP</strong> (LCH, Eurex, CME).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- VAR & RISK MEASURES -->
     <div class="question-section">
       <h2>VaR & Risk Measures</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-09</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is Value at Risk (VaR)? Give the definition and explain what a 95% 1-day VaR of $5M means.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-09</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is Value at Risk (VaR)? Give the definition and explain what a 95% 1-day VaR of $5M means.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Definition</h4>
+            <p><strong>Value at Risk (VaR)</strong> is a statistical quantile measure that estimates the <strong>maximum expected loss</strong> of a portfolio over a given <strong>time horizon (<i>T</i>)</strong> at a given <strong>confidence level (<i>&alpha;</i>)</strong> under normal market conditions.</p>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-10</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What are the three main VaR computation methods? (Historical, Parametric, Monte Carlo.) Explain each. What are the pros and cons?</div></div>
+            <h4>Exact Interpretation of "95% 1-Day VaR = $5M"</h4>
+            <ul>
+              <li>We are <strong>95% confident</strong> that the portfolio will <strong>not lose more than $5M</strong> over the next 1 trading day.</li>
+              <li>Equivalently, there is a <strong>5% probability</strong> (roughly <strong>1 trading day in 20</strong>, or ~12–13 days per year) that losses will <strong>exceed $5M</strong>.</li>
+            </ul>
+            <div class="warning-box">
+              <strong>Classic Interview Trap:</strong> Never say <em>"$5M is the worst we can lose!"</em> VaR is a <strong>minimum threshold</strong> for the worst 5% tail — it tells you <strong>nothing</strong> about whether a 5%-tail breach loses $5.1M or $500M!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-11</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you calculate the historical VaR of a portfolio of options?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-10</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What are the three main VaR computation methods? (Historical, Parametric, Monte Carlo.) Explain each. What are the pros and cons?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Comparison of the 3 VaR Methodologies</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>How It Works</th>
+                    <th>Pros</th>
+                    <th>Cons</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Historical Simulation</strong></td>
+                    <td>Apply past <i>N</i> days (e.g., 250–500 days) of actual historical market returns to today's portfolio; take the (1−&alpha;) percentile P&amp;L.</td>
+                    <td>Non-parametric (captures real fat tails, skew, correlations, and full option non-linearity); easy to explain.</td>
+                    <td>Assumes history repeats itself; "ghost effect" when a crisis rolls out of the window; slow to react to sudden vol spikes.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Parametric (Variance–Covariance)</strong></td>
+                    <td>Assume returns are jointly Normal; compute portfolio &sigma;<sub>p</sub> from covariance matrix: <code>VaR = z<sub>&alpha;</sub> &middot; &sigma;<sub>p</sub> &middot; &radic;T</code>.</td>
+                    <td>Instantaneous, closed-form, easy to decompose into marginal/component VaR.</td>
+                    <td>Normal assumption severely underestimates fat tails; <strong>fails badly for non-linear options</strong> (Delta-Normal ignores Gamma!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Monte Carlo Simulation</strong></td>
+                    <td>Simulate thousands (e.g., 10,000+) of random future risk-factor paths (using custom distributions/copulas), fully reprice the portfolio on each path, take the percentile.</td>
+                    <td>Most flexible — handles non-linear options, exotics, fat tails, stochastic vol, and path-dependency.</td>
+                    <td>Computationally expensive (slow full revaluation); exposed to <strong>model risk</strong> (garbage in, garbage out).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-12</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you calculate the parametric VaR of a portfolio with stocks, bonds, and options?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-11</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you calculate the historical VaR of a portfolio of options?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Full Revaluation Historical Simulation (Preferred for Options!)</h4>
+            <p>Because options are non-linear and depend on multiple risk factors (Spot, Implied Volatility Surface, Rates, Dividends), you follow a 4-step <strong>Full Revaluation</strong> process:</p>
+            <ol>
+              <li><strong>Collect Historical Risk-Factor Shocks:</strong> Gather the past <i>N</i> daily moves (e.g., 250 or 500 days) of <strong>spot prices</strong> (<code>&Delta;S/S</code>), <strong>implied volatility surfaces</strong> (<code>&Delta;&sigma;</code>), and <strong>interest rates</strong> (<code>&Delta;r</code>).</li>
+              <li><strong>Apply Shocks to Today's Market:</strong> For each historical day <i>i</i>, construct a hypothetical tomorrow scenario: <code>(S<sub>0</sub>·(1+r<sub>i</sub>), &sigma;<sub>0</sub> + &Delta;&sigma;<sub>i</sub>, r<sub>0</sub> + &Delta;r<sub>i</sub>)</code>.</li>
+              <li><strong>Full Revaluation (Not Just Delta!):</strong> Reprice every option in today's portfolio under each scenario <i>i</i> using your pricing model (Black-Scholes / Local Vol / Monte Carlo) to get <i>N</i> simulated P&amp;Ls: <code>P&amp;L<sub>i</sub> = V<sub>i</sub> − V<sub>0</sub></code>. <em>(If too slow, use a <strong>Delta-Gamma-Vega Taylor approximation</strong> instead, though full reval is preferred for barriers/exotics.)</em></li>
+              <li><strong>Extract the Quantile:</strong> Sort the <i>N</i> P&amp;Ls from worst to best. For 95% VaR with 250 days, take the <strong>13th worst P&amp;L</strong> (5% × 250 = 12.5).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-13</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is Expected Shortfall (CVaR)? How is it different from VaR? Why is it considered a better risk measure?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-12</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you calculate the parametric VaR of a portfolio with stocks, bonds, and options?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Risk-Factor Mapping + Variance-Covariance Matrix</h4>
+            <ol>
+              <li><strong>Map All Instruments to Common Risk Factors (<i>X</i>):</strong>
+                <ul>
+                  <li><strong>Stocks:</strong> Equity spot price (1-to-1 Cash Delta).</li>
+                  <li><strong>Bonds:</strong> Key-rate DV01s (yield curve nodes) + credit spread CS01.</li>
+                  <li><strong>Options:</strong> First-order sensitivities — <strong>Cash Delta</strong> (to spot), <strong>Vega</strong> (to implied vol), and <strong>Rho</strong> (to rates).</li>
+                </ul>
+              </li>
+              <li><strong>Build the Sensitivity Vector (<i>w</i>) &amp; Risk-Factor Covariance Matrix (&Sigma;):</strong> Aggregate net portfolio exposures to each risk factor into vector <i>w</i>, and estimate the daily covariance matrix &Sigma; across all equity, rate, credit, and vol factors.</li>
+              <li><strong>Compute Portfolio Variance &amp; VaR (Delta-Normal):</strong>
+                <div class="formula-box">
+                  &sigma;<sub>P</sub> = &radic;( <b>w</b><sup>T</sup> &Sigma; <b>w</b> ) &nbsp;&nbsp;&rArr;&nbsp;&nbsp; VaR<sub>&alpha;</sub> = <i>z</i><sub>&alpha;</sub> &middot; &sigma;<sub>P</sub> &middot; &radic;<i>T</i>
+                </div>
+                <em>(where <code>z<sub>95%</sub> = 1.645</code> and <code>z<sub>99%</sub> = 2.326</code> for a one-tailed Normal distribution.)</em>
+              </li>
+            </ol>
+            <div class="pro-tip-box">
+              <strong>Crucial Limitation for Options (Cornish-Fisher / Delta-Gamma Adjustment):</strong><br>
+              Pure Delta-Normal VaR completely misses <strong>Gamma</strong> (curvature) and bond <strong>Convexity</strong>! For an options book, you must add the second-order <code>&frac12;&Gamma;(dS)<sup>2</sup></code> term — which makes the P&amp;L distribution skewed (non-Normal) — and adjust the quantile using a <strong>Cornish-Fisher expansion</strong> or switch to Monte Carlo / Full-Reval Historical VaR.
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-14</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Is volatility a good measure of risk? Why or why not?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-13</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is Expected Shortfall (CVaR)? How is it different from VaR? Why is it considered a better risk measure?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Conditional Average Tail Loss Beyond VaR</h4>
+            <p><strong>Expected Shortfall (ES)</strong> — also called <strong>CVaR (Conditional VaR)</strong> — measures the <strong>average loss given that the loss exceeds the VaR threshold</strong>:</p>
+            <div class="formula-box">
+              ES<sub>&alpha;</sub> = <i>E</i>[ Loss &nbsp;|&nbsp; Loss &gt; VaR<sub>&alpha;</sub> ]
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-15</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you construct a variance-covariance matrix for a portfolio of options?</div></div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">P&amp;L Distribution: VaR vs. Expected Shortfall (CVaR)</div>
+                <svg viewBox="0 0 300 185" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="25" y1="150" x2="280" y2="150" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,147 287,150 280,153" fill="#64748B"/>
+                  <text x="248" y="167" fill="#94A3B8" font-size="10" font-family="sans-serif">P&amp;L</text>
+                  <!-- Shaded 5% tail left of VaR (x = 95) -->
+                  <path d="M 30 149 C 55 148, 76 132, 95 106 L 95 150 L 30 150 Z" fill="#C45B67" fill-opacity="0.35"/>
+                  <!-- Full P&L bell curve -->
+                  <path d="M 30 149 C 78 148, 118 32, 165 32 C 212 32, 238 148, 275 149" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- VaR line at x=95 -->
+                  <line x1="95" y1="45" x2="95" y2="155" stroke="#C8A24A" stroke-width="1.8" stroke-dasharray="4,3"/>
+                  <text x="86" y="38" fill="#C8A24A" font-size="9.5" font-weight="bold" font-family="sans-serif">VaR (95%)</text>
+                  <!-- ES marker (centroid of red tail at x=72) -->
+                  <line x1="72" y1="88" x2="72" y2="155" stroke="#C45B67" stroke-width="1.8"/>
+                  <text x="30" y="82" fill="#C45B67" font-size="9.5" font-weight="bold" font-family="sans-serif">ES / CVaR</text>
+                  <text x="30" y="94" fill="#94A3B8" font-size="8" font-family="sans-serif">(Avg of 5% tail)</text>
+                </svg>
+              </div>
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-16</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Do you know RiskMetrics? What is it?</div></div>
+            <h4>Why Expected Shortfall Is Strictly Better Than VaR</h4>
+            <ol>
+              <li><strong>Captures Tail Severity:</strong> VaR only tells you the cutoff point (blind to fat tails / black swans); ES tells you <em>how bad</em> the loss actually is when things go wrong.</li>
+              <li><strong>Coherent Risk Measure (Sub-Additive):</strong> VaR violates <strong>sub-additivity</strong> — combining two portfolios (e.g., two digital credit bonds) can paradoxically have <code>VaR(A + B) &gt; VaR(A) + VaR(B)</code>, penalizing diversification! ES is mathematically <strong>coherent</strong> and always respects <code>ES(A + B) &le; ES(A) + ES(B)</code>.</li>
+              <li><strong>Regulatory Standard (FRTB / Basel III):</strong> Because of these two advantages, Basel's <strong>FRTB (Fundamental Review of the Trading Book)</strong> replaced 99% VaR with <strong>97.5% Expected Shortfall</strong> as the global bank market-risk capital standard!</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-14</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Is volatility a good measure of risk? Why or why not?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Useful Baseline — But Deeply Flawed on Its Own</h4>
+            <p><strong>Volatility (&sigma;)</strong> is simple, intuitive, and works well for symmetric, normally distributed returns — <strong>but it fails as a standalone risk measure</strong> for 4 concrete reasons:</p>
+            <ol>
+              <li><strong>Treats Upside Gains the Same as Downside Crashes (Symmetry):</strong> Investors love +10% rallies and hate −10% crashes, yet standard deviation penalizes both identically! (Alternative: <em>Sortino Ratio / Semi-deviation</em>.)</li>
+              <li><strong>Blind to Fat Tails &amp; Skewness:</strong> Two strategies can have the exact same 10% volatility — one smooth and symmetric, the other a short-put strategy that makes +1%/month and crashes −40% once every 5 years (huge negative skew &amp; kurtosis).</li>
+              <li><strong>Time-Varying &amp; Backward-Looking:</strong> Realized volatility is low right before a crisis (volatility clustering) and spikes only <em>after</em> losses have already occurred.</li>
+              <li><strong>Ignores Liquidity &amp; Path-Dependency (Drawdowns):</strong> Illiquid private assets look "low volatility" simply because they aren't marked-to-market daily ("volatility laundering"), and volatility ignores <strong>Maximum Drawdown</strong> (margin-call / ruin risk).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-15</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you construct a variance-covariance matrix for a portfolio of options?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Build It on the Underlying Risk Factors — NOT on Option Prices Directly!</h4>
+            <p>You <strong>never</strong> compute a covariance matrix directly from historical option prices (options expire, their moneyness changes daily, and their Greeks shift constantly). Instead:</p>
+            <ol>
+              <li><strong>Choose Risk Factors:</strong> Select the underlying drivers — spot returns (<code>&Delta;S/S</code>), implied volatility surface nodes (e.g., ATM vol &amp; 25-delta skew by maturity), and key yield-curve rates.</li>
+              <li><strong>Estimate Factor Variances &amp; Covariances (&Sigma;):</strong> Compute the <i>K × K</i> covariance matrix across those risk factors using historical daily data — preferably with <strong>EWMA (RiskMetrics, &lambda; = 0.94)</strong> or <strong>GARCH</strong> so recent volatility regimes get higher weight.</li>
+              <li><strong>Check Positive Semi-Definiteness &amp; Shrinkage:</strong> If the number of factors is large relative to observations, apply <strong>Ledoit-Wolf shrinkage</strong> or PCA factor reduction so &Sigma; is well-conditioned and positive semi-definite.</li>
+              <li><strong>Map Options via Sensitivities:</strong> Compute portfolio variance as <code><b>g</b><sup>T</sup> &Sigma; <b>g</b></code> where <b>g</b> is the vector of aggregated Greeks (Delta, Vega, Rho) — and remember to supplement with Gamma / Full Revaluation for large moves!</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-16</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Do you know RiskMetrics? What is it?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>J.P. Morgan's Industry-Standard VaR &amp; EWMA Framework (1994)</h4>
+            <p><strong>RiskMetrics</strong> is the landmark market-risk methodology created by <strong>J.P. Morgan</strong> in the early 1990s (famously requested by CEO Dennis Weatherstone as the "4:15 PM report" summarizing firm-wide 1-day risk) and spun off in 1998 (later acquired by MSCI). It popularized <strong>Value at Risk (VaR)</strong> across Wall Street.</p>
+            <p>Its signature technical feature is modeling time-varying volatility and covariance using an <strong>EWMA (Exponentially Weighted Moving Average)</strong> — a special case of GARCH(1,1) with zero long-run mean reversion:</p>
+            <div class="formula-box">
+              &sigma;<sub><i>t</i></sub><sup>2</sup> = &lambda; &middot; &sigma;<sub><i>t</i>−1</sub><sup>2</sup> + (1 − &lambda;) &middot; <i>r</i><sub><i>t</i>−1</sub><sup>2</sup>
+              &nbsp;&nbsp;|&nbsp;&nbsp;
+              <strong>&lambda; = 0.94</strong> (daily) &nbsp;/&nbsp; <strong>&lambda; = 0.97</strong> (monthly)
+            </div>
+            <p><em>Why EWMA beats equal-weighted variance:</em> It reacts immediately to sudden market shocks (giving 6% weight to yesterday's squared return) and eliminates the "ghost effect" where old crisis days suddenly drop out of a rolling window.</p>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- XVA & ADVANCED -->
     <div class="question-section">
       <h2>XVA & Advanced Risk</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-17</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is CVA (Credit Valuation Adjustment)? What are its components? How do you calculate the exposure?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-17</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is CVA (Credit Valuation Adjustment)? What are its components? How do you calculate the exposure?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The Market Price of Counterparty Credit Risk</h4>
+            <p><strong>CVA</strong> is the expected discounted loss on an OTC derivative portfolio due to the <strong>counterparty defaulting before maturity</strong> — i.e., the difference between the risk-free derivative price and the risky price (<code>V<sub>risky</sub> = V<sub>risk-free</sub> − CVA</code>):</p>
+            <div class="formula-box">
+              CVA &approx; LGD &middot; &sum;<sub><i>i</i></sub> <i>DF</i>(<i>t<sub>i</sub></i>) &middot; <strong>EE(<i>t<sub>i</sub></i>)</strong> &middot; <strong>PD(<i>t</i><sub><i>i</i>−1</sub>, <i>t<sub>i</sub></i>)</strong>
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-18</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between CVA and CVaR?</div></div>
+            <h4>The 3 Core Components &amp; Exposure Calculation</h4>
+            <ul>
+              <li><strong>1. LGD (1 − Recovery):</strong> Typically 60% for senior unsecured corporate counterparties.</li>
+              <li><strong>2. Risk-Neutral Default Probability PD(t<sub>i−1</sub>, t<sub>i</sub>):</strong> Bootstrapped from the counterparty's CDS curve (or proxy credit curve).</li>
+              <li><strong>3. Expected Exposure EE(t) = E<sup>Q</sup>[ max(V<sub>t</sub>, 0) ]:</strong> Because you only lose money if the counterparty defaults when the derivative has <em>positive</em> value to you (an embedded option!), exposure is computed via <strong>Monte Carlo simulation</strong> across thousands of future market paths (accounting for ISDA netting sets and CSA collateral agreements).</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Wrong-Way Risk (WWR):</strong> The formula above assumes independence between exposure <i>V<sub>t</sub></i> and default. When they are positively correlated (e.g., buying CDS protection on a French bank from another French bank, or receiving EUR/paying RUB on a forward with a Russian bank), CVA must be modeled jointly and spikes dramatically!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-19</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is DVA, FVA, KVA? Give a brief definition of each.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-18</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between CVA and CVaR?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Completely Different Concepts Despite Similar Acronyms!</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>CVA (Credit Valuation Adjustment)</th>
+                    <th>CVaR (Conditional VaR / Expected Shortfall)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Domain</strong></td>
+                    <td><strong>Derivative Pricing / Counterparty Risk</strong> (XVA desk).</td>
+                    <td><strong>Market / Portfolio Risk Management</strong> (Risk / FRTB).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>What It Measures</strong></td>
+                    <td>Expected discounted loss from a <strong>counterparty defaulting</strong> on an OTC derivative.</td>
+                    <td><strong>Average tail loss</strong> of a portfolio given that losses exceed the VaR cutoff.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Measure / World</strong></td>
+                    <td><strong>Risk-neutral (ℚ-measure)</strong> — priced &amp; hedged live using CDS and market instruments.</td>
+                    <td><strong>Real-world (ℙ-measure)</strong> — statistical risk metric for limits and capital.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-20</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the shape of the exposure profile of an interest rate swap over time? Why? (Hint: diffusion vs amortization effects.)</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-19</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is DVA, FVA, KVA? Give a brief definition of each.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The XVA Family (Valuation Adjustments)</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Adjustment</th>
+                    <th>Full Name</th>
+                    <th>Definition &amp; Economic Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>DVA</strong></td>
+                    <td>Debit Valuation Adjustment</td>
+                    <td>The mirror image of CVA — the expected benefit to the bank from its <strong>own default</strong> when a derivative has negative MTM (<code>E[min(V<sub>t</sub>, 0)]</code>). Controversial because a bank books a "profit" when its own credit spread widens!</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FVA</strong></td>
+                    <td>Funding Valuation Adjustment</td>
+                    <td>Cost (or benefit) of <strong>funding uncollateralized derivatives</strong> above the risk-free OIS rate — e.g., when a bank posts cash collateral on its interbank hedge while receiving no collateral from a corporate client.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>KVA</strong></td>
+                    <td>Capital Valuation Adjustment</td>
+                    <td>Lifetime cost of holding <strong>regulatory capital (CET1)</strong> against the trade's market, credit, and CVA risk-weighted assets (charging the bank's hurdle rate / ROE, e.g., ~10%–12%).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>MVA</strong><br><span style="font-size:0.76rem; color:var(--text-muted);">(Bonus)</span></td>
+                    <td>Margin Valuation Adjustment</td>
+                    <td>Lifetime funding cost of posting segregated <strong>Initial Margin (IM)</strong> to CCPs or bilateral counterparties under Uncleared Margin Rules (UMR).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-21</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is basis risk? Give an example in the context of CDS hedging.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-20</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the shape of the exposure profile of an interest rate swap over time? Why? (Hint: diffusion vs amortization effects.)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Hump-Shaped Profile (Peaking Around ~T / 3)</h4>
+            <p>The Expected Exposure (EE) and Potential Future Exposure (PFE) of a single-currency Interest Rate Swap start at <strong>0</strong> (NPV = 0 at inception), rise to a peak roughly <strong>1/3 of the way through maturity</strong>, and fall back to <strong>0</strong> at expiry — driven by two competing forces:</p>
+            <ol>
+              <li><strong>1. Diffusion Effect (&prop; &radic;<i>t</i> — Pushes Exposure UP):</strong> As time passes, interest rates have more time to drift further away from the initial par swap rate, widening the swap's potential MTM.</li>
+              <li><strong>2. Amortization / Roll-Off Effect (&prop; (<i>T − t</i>) — Pulls Exposure DOWN):</strong> As maturity approaches, fewer cash-flow payments remain (remaining DV01 / annuity shrinks linearly to 0), reducing the dollar value of any rate move.</li>
+            </ol>
+            <div class="formula-box">
+              EE(<i>t</i>) &prop; (<i>T − t</i>) &middot; &radic;<i>t</i> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; Maximized at <strong><i>t</i> = <i>T</i> / 3</strong>!
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-22</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What are the sources of country risk? How do you assess them?</div></div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <div class="chart-title">IRS Exposure Profile (Hump) vs. XCCY Swap</div>
+                <svg viewBox="0 0 300 185" class="chart-svg" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="40" y1="155" x2="280" y2="155" stroke="#64748B" stroke-width="1.5"/>
+                  <line x1="40" y1="160" x2="40" y2="15" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="280,152 287,155 280,158" fill="#64748B"/>
+                  <polygon points="37,15 40,8 43,15" fill="#64748B"/>
+                  <text x="242" y="172" fill="#94A3B8" font-size="10" font-family="sans-serif">Time (t)</text>
+                  <text x="8" y="20" fill="#94A3B8" font-size="10" font-family="sans-serif">EE / PFE</text>
+                  <text x="255" y="168" fill="#94A3B8" font-size="9" font-family="sans-serif">T</text>
+                  <!-- T/3 marker -->
+                  <line x1="115" y1="155" x2="115" y2="62" stroke="#C8A24A" stroke-width="1" stroke-dasharray="3,3"/>
+                  <text x="104" y="170" fill="#C8A24A" font-size="9" font-weight="bold" font-family="sans-serif">~T/3</text>
+                  <!-- IRS Hump curve -->
+                  <path d="M 40 155 C 65 95, 92 65, 115 65 C 155 65, 210 120, 260 155" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- XCCY Swap curve (monotonically rising due to final notional exchange!) -->
+                  <path d="M 40 155 Q 130 75 260 32" fill="none" stroke="#C45B67" stroke-width="2" stroke-dasharray="5,3" stroke-linecap="round"/>
+                  <circle cx="115" cy="65" r="3.5" fill="#0B0D11" stroke="#C8A24A" stroke-width="2"/>
+                  <!-- Legend -->
+                  <line x1="148" y1="22" x2="164" y2="22" stroke="#60A5FA" stroke-width="2.5"/>
+                  <text x="168" y="25" fill="#CBD5E1" font-size="8.5" font-family="sans-serif">IRS (Hump)</text>
+                  <line x1="148" y1="36" x2="164" y2="36" stroke="#C45B67" stroke-width="2" stroke-dasharray="4,2"/>
+                  <text x="168" y="39" fill="#CBD5E1" font-size="8.5" font-family="sans-serif">XCCY Swap (&prop;&radic;t)</text>
+                </svg>
+              </div>
+            </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-23</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Why are credit ratings important? What is the role of rating agencies?</div></div>
+            <div class="pro-tip-box">
+              <strong>Classic Follow-Up (Contrast With a Cross-Currency Swap!):</strong><br>
+              Unlike an IRS, a <strong>Cross-Currency Swap (XCCY)</strong> re-exchanges full principal notionals at final maturity <i>T</i> — so the amortization pull-to-zero disappears and exposure grows <strong>monotonically (&prop; &radic;<i>t</i>) right up to maturity</strong> (making XCCY CVA vastly larger than IRS CVA!).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-24</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How does the ECB manage its counterparty risk? (Counterparty selection, collateral + haircut.)</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-21</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is basis risk? Give an example in the context of CDS hedging.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Imperfect Hedge Correlation (Asset vs. Hedge Mismatch)</h4>
+            <p><strong>Basis risk</strong> is the risk that the price of a hedging instrument does not move in perfect 1-for-1 lockstep with the underlying exposure being hedged, leaving unexpected residual P&amp;L.</p>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-CR-25</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you assess liquidity risk? What is the "doom loop" in the context of sovereign debt and banks?</div></div>
+            <h4>2 Classic Examples in CDS Hedging</h4>
+            <ul>
+              <li><strong>1. The CDS–Bond Basis:</strong> Suppose you buy a 5Y corporate bond (at ASW spread = +150 bps) and hedge its credit risk by buying a 5Y CDS on the exact same issuer (at +130 bps). The difference (<code>CDS Spread − Bond ASW Spread = −20 bps</code>) is the <strong>CDS–Bond Basis</strong>. During a liquidity crunch (e.g., 2008 or March 2020), forced bond selling causes bond spreads to blow out much wider than CDS spreads (basis goes deeply negative), causing heavy mark-to-market losses even on a "fully hedged" position!</li>
+              <li><strong>2. Proxy / Index Hedging Basis:</strong> Hedging a single corporate bond (e.g., Renault) using a liquid credit index (<strong>iTraxx Main / Crossover</strong>) or a peer's CDS exposes you to idiosyncratic name-specific risk if Renault widens while the broader index stays flat.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-22</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What are the sources of country risk? How do you assess them?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>4 Core Sources of Country Risk</h4>
+            <ol>
+              <li><strong>Sovereign / Fiscal Risk:</strong> Government ability and willingness to service debt (Debt/GDP, primary fiscal deficit, interest burden, debt maturity profile).</li>
+              <li><strong>Macroeconomic &amp; External Balance Risk:</strong> Current account deficit, FX reserves vs. short-term external debt (import cover), inflation stability, and commodity dependence.</li>
+              <li><strong>Transfer &amp; Convertibility (FX) Risk:</strong> Risk that a government imposes capital controls or freezes FX conversion, preventing even solvent local companies from paying foreign USD/EUR creditors!</li>
+              <li><strong>Political, Institutional &amp; Geopolitical Risk:</strong> Rule of law, central bank independence, sanctions, expropriation, election/regime instability, or military conflict.</li>
+            </ol>
+            <h4>How Banks Assess It</h4>
+            <p>Combining <strong>quantitative market signals</strong> (Sovereign 5Y CDS spreads, sovereign bond spreads over UST/Bund, FX implied vol) with <strong>fundamental scorecards</strong> (IMF/World Bank debt sustainability metrics, S&amp;P/Moody's/Fitch sovereign ratings, and internal country risk limits).</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-23</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Why are credit ratings important? What is the role of rating agencies?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Role of Credit Rating Agencies (S&amp;P, Moody's, Fitch)</h4>
+            <p>Rating agencies reduce <strong>information asymmetry</strong> between issuers and investors by providing an independent, standardized, forward-looking assessment of an issuer's probability of default and loss severity.</p>
+            <h4>Why Credit Ratings Directly Move Markets</h4>
+            <ul>
+              <li><strong>Cost of Funding:</strong> A single-notch downgrade widens credit spreads and raises borrowing costs immediately.</li>
+              <li><strong>Investment Mandates (IG vs. HY Cliff):</strong> Pension funds, insurers, and IG bond funds are legally/mandate-bound to hold Investment Grade (<code>&ge; BBB−/Baa3</code>) — a downgrade to HY triggers forced institutional selling.</li>
+              <li><strong>Regulatory Capital &amp; Collateral Eligibility:</strong> Under Basel III (Standardized Approach), bank risk weights depend directly on external ratings; central banks (ECB/Fed) also set collateral eligibility and repo haircuts based on ratings.</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Key Criticism to Mention:</strong> The <strong>"issuer-pays" conflict of interest</strong> (exposed in the 2008 AAA subprime CDO debacle) and <strong>pro-cyclicality / lagging nature</strong> (market CDS spreads usually price in distress weeks or months <em>before</em> rating agencies downgrade!).
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-24</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How does the ECB manage its counterparty risk? (Counterparty selection, collateral + haircut.)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The ECB's 4-Layer Counterparty Risk Framework</h4>
+            <p>By statute, the ECB can <em>only</em> lend to Eurozone banks on an <strong>adequately collateralized basis</strong> — protecting its balance sheet through four strict layers:</p>
+            <ol>
+              <li><strong>Counterparty Eligibility:</strong> Only financially sound, supervised Eurozone credit institutions subject to ECB minimum reserve requirements may access monetary policy operations (MRO/LTRO/MLF).</li>
+              <li><strong>Eligible Collateral Framework (Minimum Credit Quality):</strong> Borrowers must pledge eligible marketable assets (sovereign/agency/covered/IG corporate bonds, ABS) or credit claims meeting minimum credit thresholds (generally <strong>&ge; BBB− / Baa3</strong>).</li>
+              <li><strong>Risk-Based Valuation Haircuts:</strong> Collateral is marked-to-market <strong>daily</strong> and discounted by a <strong>haircut</strong> (ranging from ~0.5% for short-dated AAA sovereigns up to 15%–40%+ for long-dated lower-rated corporate bonds/ABS) to absorb price drops if the ECB must liquidate collateral after a bank default.</li>
+              <li><strong>Daily Margin Calls &amp; Concentration Limits:</strong> Daily variation margin calls top up any collateral shortfall, alongside strict limits on issuer concentration and banning <em>close-link / wrong-way collateral</em> (a bank cannot pledge its own unsecured bonds as collateral!).</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-CR-25</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you assess liquidity risk? What is the "doom loop" in the context of sovereign debt and banks?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>1. Assessing Liquidity Risk (Market vs. Funding Liquidity)</h4>
+            <ul>
+              <li><strong>Market Liquidity Risk</strong> (ability to exit a position without moving the price): Assessed via <strong>bid-ask spreads</strong>, <strong>average daily volume (ADV)</strong>, order-book depth, days-to-liquidate, and price-impact metrics (Amihud ratio).</li>
+              <li><strong>Funding Liquidity Risk</strong> (a bank's ability to meet cash/deposit outflows): Assessed under Basel III via two mandatory ratios:
+                <ul>
+                  <li><strong>LCR (Liquidity Coverage Ratio &ge; 100%):</strong> <code>High-Quality Liquid Assets (HQLA) / 30-Day Stressed Net Cash Outflows</code> (short-term survival).</li>
+                  <li><strong>NSFR (Net Stable Funding Ratio &ge; 100%):</strong> <code>Available Stable Funding / Required Stable Funding</code> (structural 1-year funding stability).</li>
+                </ul>
+              </li>
+            </ul>
+
+            <h4>2. The Sovereign–Bank "Doom Loop" (Diabolic Loop)</h4>
+            <p>A self-reinforcing vicious cycle (famously seen during the <strong>2011–2012 Eurozone debt crisis</strong> in Italy, Spain, and Greece) caused by domestic banks holding huge portfolios of their own government's sovereign bonds:</p>
+            <div class="formula-box">
+              Sovereign Fiscal Stress &rArr; Sovereign Bond Prices Fall &rArr; Domestic Banks Take Huge MTM Losses (CET1 &darr;) &rArr; Banks Cut Lending (GDP &darr;) &amp; Need State Bailout &rArr; Sovereign Deficit &amp; Debt Surge Further &rArr; Repeat!
+            </div>
+            <p>Because sovereign debt carries a 0% risk weight in Europe, domestic banks accumulate heavy "home bias" in their own government bonds — binding bank solvency and sovereign solvency together into a single systemic feedback loop.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 

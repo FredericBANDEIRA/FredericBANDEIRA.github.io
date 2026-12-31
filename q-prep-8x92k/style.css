@@ -784,6 +784,27 @@ body.page-category .container {
   border-radius: var(--radius-xs);
 }
 
+.answer-content pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--accent-blue);
+  border-radius: var(--radius-xs);
+  padding: 0.85rem 1.05rem;
+  margin: 0.65rem 0 0.9rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.answer-content pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
 .answer-content table {
   width: 100%;
   border-collapse: collapse;

@@ -25,119 +25,913 @@
     <div class="page-stats">
       <div class="stat"><span class="stat-num">30</span> questions</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">0</span> answered</div>
+      <div class="stat"><span class="stat-num">30</span> answered</div>
       <div class="stat-divider"></div>
-      <div class="stat"><span class="stat-num">30</span> remaining</div>
+      <div class="stat"><span class="stat-num">0</span> remaining</div>
     </div>
 
     <!-- VBA -->
     <div class="question-section">
       <h2>VBA (Visual Basic for Applications)</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-01</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between a Sub and a Function in VBA?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-01</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between a Sub and a Function in VBA?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Subroutine (Action) vs. Function (Value Computation)</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th>Sub (Subroutine)</th>
+                    <th>Function</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Return Value</strong></td>
+                    <td><strong>Does NOT return a value</strong> (executes actions: formatting, writing cells, running a macro).</td>
+                    <td><strong>Returns a value</strong> (by assigning to the function's own name: <code>MyFunc = result</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Callable From Excel Cell?</strong></td>
+                    <td>No (run via button, shortcut, or Alt+F8).</td>
+                    <td><strong>Yes!</strong> Can be used directly as a worksheet UDF (e.g., <code>=BS_Call(S, K, T, r, vol)</code>).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Side Effects</strong></td>
+                    <td>Can freely modify worksheet cells, charts, and workbook state.</td>
+                    <td>When called from an Excel formula, <strong>cannot modify other cells</strong> — only returns a value to its own cell.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-02</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between ByRef and ByVal? Which is the default in VBA?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-02</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between ByRef and ByVal? Which is the default in VBA?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Passing Memory Reference vs. Passing a Copy</h4>
+            <ul>
+              <li><strong><code>ByRef</code> (DEFAULT in VBA!):</strong> Passes the <strong>memory address (reference)</strong> of the original variable. If the called Sub/Function modifies the parameter, the <strong>caller's original variable is modified too</strong>!</li>
+              <li><strong><code>ByVal</code>:</strong> Passes a <strong>copy</strong> of the value. Modifying the parameter inside the procedure leaves the caller's original variable untouched.</li>
+            </ul>
+            <pre><code>Sub Test()
+    Dim x As Long: x = 10
+    AddByVal x   ' x is still 10
+    AddByRef x   ' x is now 15!
+End Sub
+Sub AddByVal(ByVal a As Long): a = a + 5: End Sub
+Sub AddByRef(ByRef a As Long): a = a + 5: End Sub</code></pre>
+            <div class="pro-tip-box">
+              <strong>Best Practice:</strong> Always declare <code>ByVal</code> explicitly unless you intentionally want to mutate the caller's variable (or pass large arrays/objects without copying). Note that VBA's default <code>ByRef</code> is the opposite of C/C++ and Python's immutable primitives!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-03</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What does "Option Explicit" do? Why should you always use it?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-03</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What does "Option Explicit" do? Why should you always use it?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Mandatory Variable Declaration at Compile Time</h4>
+            <p>Placing <code>Option Explicit</code> at the very top of a VBA module forces you to <strong>explicitly declare every variable</strong> using <code>Dim</code> (or <code>Public</code> / <code>Private</code>) before using it.</p>
+            <ul>
+              <li><strong>Prevents Silent Typo Bugs:</strong> Without it, misspelling <code>spotPrice</code> as <code>spotPrcie</code> silently creates a brand-new empty <code>Variant</code> variable equal to <code>0</code> — causing catastrophic pricing bugs with zero error message!</li>
+              <li><strong>Better Performance &amp; Memory:</strong> Undeclared variables default to <code>Variant</code> (16+ bytes, slow dynamic typing) instead of fast native types like <code>Double</code> or <code>Long</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-04</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What does "Option Base 1" do?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-04</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What does "Option Base 1" do?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Sets Default Array Lower Bound to 1 (Instead of 0)</h4>
+            <p>By default in VBA, arrays are <strong>0-indexed</strong> (<code>Dim arr(5)</code> creates 6 elements: <code>0</code> through <code>5</code>). Placing <code>Option Base 1</code> at the top of a module changes the default lower bound to <strong>1</strong> (so <code>Dim arr(5)</code> creates 5 elements: <code>1</code> through <code>5</code>) — matching Excel worksheet row/column indexing (which is 1-based).</p>
+            <div class="pro-tip-box">
+              <strong>Pro-Tip:</strong> Better than relying on <code>Option Base 1</code> (which only applies to one module and can confuse teammates), specify bounds explicitly — e.g., <code>Dim arr(1 To 10) As Double</code> — and always loop using <code>LBound(arr) To UBound(arr)</code>!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-05</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What types of loops exist in VBA? (For, Do While, Do Until, Do Loop.) When would you use each?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-05</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What types of loops exist in VBA? (For, Do While, Do Until, Do Loop.) When would you use each?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>The 4 VBA Loop Families</h4>
+            <ul>
+              <li><strong><code>For i = 1 To n [Step k] ... Next i</code>:</strong> Use when the <strong>exact number of iterations is known</strong> upfront (e.g., 10,000 Monte Carlo paths, looping over rows 1 to 100).</li>
+              <li><strong><code>For Each item In Collection ... Next item</code>:</strong> Use to iterate cleanly over objects/ranges (e.g., every <code>Worksheet</code> in <code>Worksheets</code> or every <code>Cell</code> in a <code>Range</code>).</li>
+              <li><strong><code>Do While condition ... Loop</code> / <code>Do Until condition ... Loop</code>:</strong> Pre-test loops (condition checked <em>before</em> running; may execute 0 times). Use when iterations depend on a dynamic stopping rule (e.g., Newton–Raphson implied vol convergence <code>Do While Abs(err) &gt; 1e-6</code>).</li>
+              <li><strong><code>Do ... Loop While / Until condition</code>:</strong> Post-test loop — guaranteed to execute <strong>at least once</strong> before checking the exit condition (e.g., prompting user input until valid).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-06</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between ActiveWorkbook and ThisWorkbook?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-06</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between ActiveWorkbook and ThisWorkbook?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Currently Focused File vs. File Containing the Macro</h4>
+            <ul>
+              <li><strong><code>ThisWorkbook</code>:</strong> Always refers strictly to the workbook <strong>in which the VBA code resides</strong> — even if the user clicks into a different Excel window while the macro is running!</li>
+              <li><strong><code>ActiveWorkbook</code>:</strong> Refers to whichever workbook currently has <strong>window focus on screen</strong> — dangerous if your macro opens another file or the user switches windows mid-execution.</li>
+            </ul>
+            <div class="pro-tip-box">
+              <strong>Rule of Thumb:</strong> Always use <code>ThisWorkbook</code> for referencing your own tool's sheets (e.g., <code>ThisWorkbook.Sheets("Pricer")</code>), and store any external opened file explicitly in a <code>Workbook</code> variable (<code>Set wb = Workbooks.Open(...)</code>) instead of relying on <code>ActiveWorkbook</code>.
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-07</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Write VBA code on paper to compute n! (factorial) using a loop and an InputBox.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-07</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Write VBA code on paper to compute n! (factorial) using a loop and an InputBox.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Clean Iterative Factorial (With Edge-Case Handling)</h4>
+            <pre><code>Option Explicit
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-08</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Write VBA code to compute the Fibonacci sequence up to n terms.</div></div>
+Sub ComputeFactorial()
+    Dim n As Long, i As Long
+    Dim res As Double   ' Use Double (Long overflows at 13!)
+    
+    n = CLng(InputBox("Enter a non-negative integer n:"))
+    If n &lt; 0 Then
+        MsgBox "Factorial is undefined for negative integers."
+        Exit Sub
+    End If
+    
+    res = 1
+    For i = 2 To n
+        res = res * i
+    Next i
+    
+    MsgBox n &amp; "! = " &amp; res
+End Sub</code></pre>
+            <div class="pro-tip-box">
+              <strong>Bonus Points on Paper:</strong> Using <code>Double</code> instead of <code>Long</code> for <code>res</code> avoids integer overflow at <code>13!</code> (since <code>Long</code> caps at ~2.14 billion), and initializing <code>res = 1</code> automatically handles <code>0! = 1</code> and <code>1! = 1</code>!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-09</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Write VBA code to find the maximum value in an array.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-08</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Write VBA code to compute the Fibonacci sequence up to n terms.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>O(n) Iterative Fibonacci Writing to Column A</h4>
+            <pre><code>Option Explicit
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-10</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Write VBA code to swap two variables without using a third variable.</div></div>
+Sub FibonacciSequence(ByVal n As Long)
+    Dim a As Double, b As Double, temp As Double
+    Dim i As Long
+    
+    a = 0: b = 1
+    For i = 1 To n
+        ThisWorkbook.Sheets(1).Cells(i, 1).Value = a
+        temp = a + b
+        a = b
+        b = temp
+    Next i
+End Sub</code></pre>
+            <p><em>Why iterative instead of naive recursion?</em> Iterative runs in <strong>O(n)</strong> time and <strong>O(1)</strong> memory, whereas naive recursion <code>Fib(n-1) + Fib(n-2)</code> explodes in <strong>O(2<sup>n</sup>)</strong> exponential time!</p>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-11</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Write VBA code to move the values in cells A1:A10 to B1:B10 with +1 added to each value.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-09</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Write VBA code to find the maximum value in an array.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Safe Generic Array Max (Works for Negative Numbers &amp; Any Base!)</h4>
+            <pre><code>Option Explicit
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-12</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you debug a VBA macro? What tools are available? (Breakpoints, Immediate window, Watch, Step Into.)</div></div>
+Function ArrayMax(ByRef arr() As Double) As Double
+    Dim i As Long
+    Dim maxVal As Double
+    
+    maxVal = arr(LBound(arr))   ' Never initialize to 0 (fails if all negative!)
+    For i = LBound(arr) + 1 To UBound(arr)
+        If arr(i) &gt; maxVal Then
+            maxVal = arr(i)
+        End If
+    Next i
+    
+    ArrayMax = maxVal
+End Function</code></pre>
+            <div class="pro-tip-box">
+              <strong>Classic Bug Avoided:</strong> Always initialize <code>maxVal = arr(LBound(arr))</code> rather than <code>0</code> (which breaks if every element in the array is negative!) and use <code>LBound / UBound</code> so it works regardless of <code>Option Base 0</code> or <code>1</code>.
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-13</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you raise/handle errors in VBA?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-10</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Write VBA code to swap two variables without using a third variable.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Arithmetic Swap (or Bitwise XOR for Integers)</h4>
+            <pre><code>Sub SwapNoTemp(ByRef a As Double, ByRef b As Double)
+    a = a + b   ' a now holds (a0 + b0)
+    b = a - b   ' b now holds (a0 + b0) - b0 = a0
+    a = a - b   ' a now holds (a0 + b0) - a0 = b0
+End Sub</code></pre>
+            <p><em>Alternative for integers (avoids overflow):</em> <code>a = a Xor b : b = a Xor b : a = a Xor b</code>. <em>(Note: in production code, a temporary variable is clearer and avoids floating-point precision loss/overflow.)</em></p>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-14</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Which VBA function do you use to compute Black-Scholes? (Application.NormSDist for N(d1) and N(d2).)</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-11</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Write VBA code to move the values in cells A1:A10 to B1:B10 with +1 added to each value.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Simple Cell Loop vs. Fast In-Memory Array Approach</h4>
+            <pre><code>Option Explicit
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-15</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">How do you price an exotic option in VBA? What method do you use? (Monte Carlo simulation.)</div></div>
+' Simple version (clear on paper)
+Sub ShiftAndAddOne()
+    Dim ws As Worksheet, i As Long
+    Set ws = ThisWorkbook.Sheets(1)
+    For i = 1 To 10
+        ws.Cells(i, 2).Value = ws.Cells(i, 1).Value + 1
+        ws.Cells(i, 1).ClearContents   ' Include if "move" means clearing A1:A10
+    Next i
+End Sub</code></pre>
+            <div class="pro-tip-box">
+              <strong>Performance Bonus (100× Faster for Large Ranges):</strong> Reading/writing Excel cells one-by-one is slow. For 10,000+ rows, read the entire range into a Variant array in <strong>one</strong> call (<code>arr = ws.Range("A1:A10000").Value</code>), add 1 in memory, and write it back in <strong>one</strong> call (<code>ws.Range("B1:B10000").Value = arr</code>), with <code>Application.ScreenUpdating = False</code>!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-16</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Write VBA code to compute x^n (power function).</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-12</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you debug a VBA macro? What tools are available? (Breakpoints, Immediate window, Watch, Step Into.)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Core VBA Editor (VBE) Debugging Toolkit</h4>
+            <ul>
+              <li><strong>Breakpoints (<code>F9</code>) &amp; <code>Stop</code>:</strong> Pause execution right before a suspect line so you can inspect live variable values.</li>
+              <li><strong>Step Execution:</strong> <strong>Step Into (<code>F8</code>)</strong> executes line-by-line (entering called Subs/Functions); <strong>Step Over (<code>Shift+F8</code>)</strong> runs a called procedure as a single step; <strong>Step Out (<code>Ctrl+Shift+F8</code>)</strong> finishes the current procedure.</li>
+              <li><strong>Immediate Window (<code>Ctrl+G</code>):</strong> Print values dynamically with <code>Debug.Print x</code>, evaluate expressions on the fly (<code>? Range("A1").Value</code>), or modify variables mid-run.</li>
+              <li><strong>Locals Window &amp; Watch Window:</strong> <em>Locals</em> automatically shows every variable in the current scope; <em>Watch</em> tracks specific expressions and can even break automatically when a value changes or becomes true (e.g., <code>price &lt; 0</code>).</li>
+              <li><strong>Debug &rarr; Compile VBAProject:</strong> Catches syntax and undeclared variable errors before running.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-13</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you raise/handle errors in VBA?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Error Handling Pattern (<code>On Error GoTo</code> + <code>Err.Raise</code>)</h4>
+            <pre><code>Sub SafeDivide(ByVal x As Double, ByVal y As Double)
+    On Error GoTo ErrHandler
+    If y = 0 Then Err.Raise vbObjectError + 513, "SafeDivide", "Division by zero!"
+    Debug.Print x / y
+    Exit Sub   ' Crucial: prevents falling into ErrHandler on normal runs!
+
+ErrHandler:
+    MsgBox "Error " &amp; Err.Number &amp; ": " &amp; Err.Description, vbCritical
+    ' Restore settings (e.g. Application.ScreenUpdating = True) here
+End Sub</code></pre>
+            <ul>
+              <li><strong><code>On Error GoTo Label</code>:</strong> Standard structured jump to a cleanup/logging block.</li>
+              <li><strong><code>On Error Resume Next</code>:</strong> Silently skips failing lines — use <em>only</em> tightly around a single expected check (followed immediately by <code>On Error GoTo 0</code> to reset!).</li>
+              <li><strong><code>Err.Raise</code>:</strong> Explicitly throws custom errors (use <code>vbObjectError + code</code>).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-14</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Which VBA function do you use to compute Black-Scholes? (Application.NormSDist for N(d1) and N(d2).)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Standard Normal CDF in VBA + Clean Black-Scholes UDF</h4>
+            <p>Use <code>Application.WorksheetFunction.Norm_S_Dist(x, True)</code> (modern Excel; or legacy <code>Application.NormSDist(x)</code>) to compute the cumulative standard normal distribution <i>N</i>(<i>d</i><sub>1</sub>) and <i>N</i>(<i>d</i><sub>2</sub>):</p>
+            <pre><code>Function BS_Call(ByVal S As Double, ByVal K As Double, ByVal T As Double, _
+                 ByVal r As Double, ByVal vol As Double) As Double
+    Dim d1 As Double, d2 As Double
+    d1 = (Log(S / K) + (r + 0.5 * vol ^ 2) * T) / (vol * Sqr(T))
+    d2 = d1 - vol * Sqr(T)
+    With Application.WorksheetFunction
+        BS_Call = S * .Norm_S_Dist(d1, True) - K * Exp(-r * T) * .Norm_S_Dist(d2, True)
+    End With
+End Function</code></pre>
+            <div class="pro-tip-box">
+              <strong>VBA Gotchas:</strong> In VBA, <code>Log(x)</code> is the <strong>natural logarithm (ln)</strong> — not base-10 — and square root is <code>Sqr(x)</code>! For <em>millions</em> of calls, calling <code>WorksheetFunction</code> repeatedly is slow, so quant desks replace it with a pure-VBA polynomial approximation (Abramowitz &amp; Stegun).
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-15</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">How do you price an exotic option in VBA? What method do you use? (Monte Carlo simulation.)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Monte Carlo Simulation Under Risk-Neutral GBM</h4>
+            <p>For path-dependent exotics (Asian, Barrier, Autocall, Worst-Of), simulate <strong><i>N</i></strong> risk-neutral price paths over <strong><i>M</i></strong> time steps (<code>dt = T / M</code>), compute the path payoff, average across paths, and discount at <i>e</i><sup>−<i>rT</i></sup>:</p>
+            <pre><code>Function MC_AsianCall(ByVal S0 As Double, ByVal K As Double, ByVal T As Double, _
+                      ByVal r As Double, ByVal vol As Double, _
+                      ByVal nPaths As Long, ByVal nSteps As Long) As Double
+    Dim i As Long, j As Long, dt As Double, S As Double, sumS As Double
+    Dim z As Double, payoffSum As Double
+    dt = T / nSteps
+    Randomize
+    
+    For i = 1 To nPaths
+        S = S0: sumS = 0
+        For j = 1 To nSteps
+            ' Standard normal draw via Box-Muller or Norm_S_Inv(Rnd())
+            z = Application.WorksheetFunction.Norm_S_Inv(Rnd())
+            S = S * Exp((r - 0.5 * vol ^ 2) * dt + vol * Sqr(dt) * z)
+            sumS = sumS + S
+        Next j
+        If (sumS / nSteps) &gt; K Then payoffSum = payoffSum + (sumS / nSteps - K)
+    Next i
+    
+    MC_AsianCall = Exp(-r * T) * (payoffSum / nPaths)
+End Function</code></pre>
+            <div class="pro-tip-box">
+              <strong>Speed &amp; Accuracy Upgrades (Quant Bonus):</strong> Use <strong>Box-Muller</strong> (<code>Sqr(-2*Log(u1))*Cos(2*Pi*u2)</code>) instead of <code>Norm_S_Inv</code> for 10× speed, apply <strong>Antithetic Variates</strong> (simulate both <code>+z</code> and <code>−z</code> to cut variance), and use <strong>Cholesky decomposition</strong> for correlated Worst-Of baskets!
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-16</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Write VBA code to compute x^n (power function).</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Custom Power Function (Handling Positive, Zero &amp; Negative Integer Exponents)</h4>
+            <pre><code>Function PowerInt(ByVal x As Double, ByVal n As Long) As Double
+    Dim i As Long, res As Double
+    If n = 0 Then
+        PowerInt = 1
+        Exit Function
+    End If
+    res = 1
+    For i = 1 To Abs(n)
+        res = res * x
+    Next i
+    If n &lt; 0 Then PowerInt = 1 / res Else PowerInt = res
+End Function</code></pre>
+            <p><em>(Note: VBA also has the built-in <code>^</code> operator — <code>x ^ n</code> — and for huge <i>n</i>, Exponentiation by Squaring runs in <strong>O(log n)</strong> instead of O(n).)</em></p>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- PYTHON -->
     <div class="question-section">
       <h2>Python</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-17</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is NumPy? What is Pandas? When would you use one vs the other?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-17</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is NumPy? What is Pandas? When would you use one vs the other?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Vectorized Numerical Arrays vs. Labeled Tabular Data</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Library</th>
+                    <th>Core Structure</th>
+                    <th>Best Used For in Finance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>NumPy</strong></td>
+                    <td>Homogeneous N-dimensional C-backed arrays (<code>ndarray</code>).</td>
+                    <td><strong>Heavy numerical math &amp; simulations:</strong> Monte Carlo paths, Cholesky / covariance matrix linear algebra, Black-Scholes vectorization (10–100× faster than Python loops!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Pandas</strong></td>
+                    <td>Labeled 2D tables (<code>DataFrame</code>) &amp; 1D time series (<code>Series</code>), built on top of NumPy.</td>
+                    <td><strong>Time-series &amp; tabular data wrangling:</strong> Loading Bloomberg/CSV market data, aligning dates, rolling vol/returns, missing values (<code>ffill</code>), <code>groupby</code> aggregations, and trade-blotter joins.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pro-tip-box">
+              <strong>Rule of Thumb:</strong> Use <strong>Pandas</strong> for messy, heterogeneous, date-indexed datasets (tickers, dates, prices, sectors); convert to <strong>NumPy</strong> (<code>df.to_numpy()</code>) when running tight numerical loops, matrix multiplications, or Monte Carlo simulations!
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-18</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a list comprehension in Python? Give an example.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-18</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a list comprehension in Python? Give an example.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Concise, Pythonic List Construction</h4>
+            <p>A <strong>list comprehension</strong> builds a new list in a single readable line by applying an expression (and optional filter) to each element of an iterable — faster than an explicit <code>for</code> loop with <code>.append()</code>:</p>
+            <pre><code># Call payoffs max(S - K, 0) for a list of terminal spot prices
+spots = [90, 100, 105, 120]
+K = 100
+payoffs = [max(s - K, 0) for s in spots]           # [0, 0, 5, 20]
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-19</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is an f-string in Python?</div></div>
+# With filter: only ITM payoffs
+itm_payoffs = [s - K for s in spots if s &gt; K]      # [5, 20]</code></pre>
+            <p><em>(Bonus: the same syntax works for <code>dict</code> comprehensions, <code>set</code> comprehensions, and memory-efficient <strong>generator expressions</strong> using parentheses <code>(...)</code>.)</em></p>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-20</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a recursive algorithm? Write a recursive function for factorial.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-19</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is an f-string in Python?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Formatted String Literals (Python 3.6+)</h4>
+            <p>An <strong>f-string</strong> (prefixed with <code>f"..."</code>) lets you embed Python expressions directly inside curly braces <code>{}</code>, evaluated at runtime — faster and far cleaner than <code>%</code> formatting or <code>.format()</code>:</p>
+            <pre><code>ticker, price, ret = "NVDA", 135.426, 0.0425
+print(f"{ticker}: ${price:,.2f} ({ret:+.2%})")
+# Output: NVDA: $135.43 (+4.25%)</code></pre>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-21</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Code a Left Riemann Sum function in Python.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-20</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a recursive algorithm? Write a recursive function for factorial.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Self-Calling Function With a Base Case</h4>
+            <p>A <strong>recursive algorithm</strong> solves a problem by breaking it into smaller sub-instances of the same problem and calling <strong>itself</strong>. Every valid recursion requires two things: (1) a <strong>base case</strong> (stopping condition to prevent infinite recursion / <code>RecursionError</code>), and (2) a <strong>recursive step</strong> that strictly moves toward the base case.</p>
+            <pre><code>def factorial(n: int) -&gt; int:
+    if n &lt; 0:
+        raise ValueError("n must be non-negative")
+    if n &lt;= 1:                  # Base case: 0! = 1! = 1
+        return 1
+    return n * factorial(n - 1) # Recursive step</code></pre>
+            <div class="pro-tip-box">
+              <strong>Stack Limit Caveat:</strong> Python does <em>not</em> optimize tail recursion and caps stack depth at ~1,000 frames (<code>sys.getrecursionlimit()</code>), so for large <i>n</i> or production loops, prefer iteration (<code>math.factorial(n)</code>) or dynamic programming / memoization (<code>@functools.lru_cache</code>).
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-22</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What IDE/environment do you use for Python? What packages have you used for financial analysis?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-21</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Code a Left Riemann Sum function in Python.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Numerical Integration via Left-Endpoint Rectangles</h4>
+            <p>Approximates &int;<sub>a</sub><sup>b</sup> <i>f</i>(<i>x</i>) <i>dx</i> by splitting <code>[a, b]</code> into <i>n</i> sub-intervals of width <code>dx = (b − a) / n</code> and summing rectangle areas evaluated at each <strong>left endpoint</strong> <code>x<sub>i</sub> = a + i &middot; dx</code> (<code>i = 0, ..., n−1</code>):</p>
+            <pre><code># Pure Python
+def left_riemann(f, a: float, b: float, n: int) -&gt; float:
+    dx = (b - a) / n
+    return sum(f(a + i * dx) for i in range(n)) * dx
+
+# Vectorized NumPy (100x faster for large n)
+import numpy as np
+def left_riemann_np(f, a: float, b: float, n: int) -&gt; float:
+    x = np.linspace(a, b, n, endpoint=False)
+    dx = (b - a) / n
+    return float(np.sum(f(x)) * dx)
+
+# Example: integral of x^2 on [0, 1] = 1/3 ≈ 0.3333
+print(left_riemann(lambda x: x**2, 0, 1, 10_000))</code></pre>
+            <p><em>Error order:</em> Left/Right Riemann converges at <strong>O(1/n)</strong>; Midpoint/Trapezoidal improves to <strong>O(1/n<sup>2</sup>)</strong>; Simpson's rule reaches <strong>O(1/n<sup>4</sup>)</strong>.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-22</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What IDE/environment do you use for Python? What packages have you used for financial analysis?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Modern Quant / Finance Python Stack</h4>
+            <ul>
+              <li><strong>IDE &amp; Environments:</strong> <strong>VS Code</strong> (or PyCharm) for structured projects and Git workflows; <strong>Jupyter Notebook / JupyterLab</strong> for exploratory research and plotting; virtual environments via <strong>uv / Poetry / Conda / venv</strong> for reproducible dependencies.</li>
+              <li><strong>Core Quantitative &amp; Finance Libraries:</strong>
+                <ul>
+                  <li><code>NumPy</code> &amp; <code>SciPy</code> — vectorized math, normal CDFs (<code>scipy.stats.norm</code>), root-finding (<code>brentq</code> for implied vol), optimization (<code>scipy.optimize</code> for portfolio weights / curve calibration).</li>
+                  <li><code>Pandas</code> / <code>Polars</code> — financial time series, backtesting, trade blotters.</li>
+                  <li><code>Matplotlib</code> / <code>Plotly</code> — payoff curves, vol surfaces, P&amp;L attribution charts.</li>
+                  <li><code>QuantLib</code> (pricing bonds, swaps, curves), <code>yfinance</code> / <code>blpapi</code> (Bloomberg API), <code>statsmodels</code> / <code>arch</code> (regressions, GARCH), <code>scikit-learn</code> (ML/clustering).</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- SQL -->
     <div class="question-section">
       <h2>SQL & Databases</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-23</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN? Give examples.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-23</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between INNER JOIN, LEFT JOIN, and RIGHT JOIN? Give examples.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>SQL Join Types Compared</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Join Type</th>
+                    <th>Rows Returned</th>
+                    <th>Finance Example (<code>Clients</code> &amp; <code>Trades</code>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>INNER JOIN</strong></td>
+                    <td>Only rows with a <strong>matching key in BOTH</strong> tables (intersection).</td>
+                    <td>Only clients who have actually executed at least one trade.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>LEFT JOIN</strong></td>
+                    <td><strong>All rows from Left table</strong> + matching rows from Right (<code>NULL</code> if no match).</td>
+                    <td>All clients (including inactive clients with <code>NULL</code> trade info — great for finding who hasn't traded!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>RIGHT JOIN</strong></td>
+                    <td><strong>All rows from Right table</strong> + matching rows from Left (<code>NULL</code> if no match).</td>
+                    <td>Mirror of LEFT JOIN (all trades, even if client record is missing). Rarely used — desks standardize on <code>LEFT JOIN</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>FULL OUTER JOIN</strong></td>
+                    <td>All rows from <strong>both</strong> tables (union, with <code>NULL</code>s where unmatched).</td>
+                    <td>Reconciling Front-Office vs. Back-Office trade blotters to spot breaks on either side!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-24</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">You are a librarian tracking book inventory. Design the database architecture. Write SQL queries to: (a) track available stock, (b) find the most popular books, (c) find books never rented.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-24</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">You are a librarian tracking book inventory. Design the database architecture. Write SQL queries to: (a) track available stock, (b) find the most popular books, (c) find books never rented.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Normalized 3-Table Schema</h4>
+            <ul>
+              <li><code>books (book_id PK, title, author, total_copies)</code></li>
+              <li><code>members (member_id PK, name, email)</code></li>
+              <li><code>rentals (rental_id PK, book_id FK, member_id FK, rented_at, returned_at)</code> — <code>returned_at IS NULL</code> means currently checked out!</li>
+            </ul>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-25</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">Explain ORDER BY and GROUP BY with examples.</div></div>
+            <h4>The 3 SQL Queries</h4>
+            <pre><code>-- (a) Available stock per book
+SELECT b.book_id, b.title,
+       b.total_copies - COUNT(r.rental_id) AS available_copies
+FROM books b
+LEFT JOIN rentals r
+  ON b.book_id = r.book_id AND r.returned_at IS NULL
+GROUP BY b.book_id, b.title, b.total_copies;
+
+-- (b) Most popular books (Top 5 by total rentals)
+SELECT b.book_id, b.title, COUNT(r.rental_id) AS rental_count
+FROM books b
+INNER JOIN rentals r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title
+ORDER BY rental_count DESC
+LIMIT 5;
+
+-- (c) Books NEVER rented (Classic LEFT JOIN + IS NULL anti-join!)
+SELECT b.book_id, b.title
+FROM books b
+LEFT JOIN rentals r ON b.book_id = r.book_id
+WHERE r.rental_id IS NULL;</code></pre>
+            <div class="pro-tip-box">
+              <strong>Subtle SQL Trap in Query (a):</strong> Put <code>AND r.returned_at IS NULL</code> inside the <strong><code>ON</code></strong> clause (NOT in <code>WHERE</code>!). Putting it in <code>WHERE</code> turns your <code>LEFT JOIN</code> into an <code>INNER JOIN</code> and drops books with 0 active rentals!
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-25</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">Explain ORDER BY and GROUP BY with examples.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Aggregating Rows vs. Sorting Output</h4>
+            <ul>
+              <li><strong><code>GROUP BY</code>:</strong> Collapses rows sharing the same column value(s) into summary buckets so you can apply aggregate functions (<code>SUM, COUNT, AVG, MAX, MIN</code>). Filter aggregated groups with <strong><code>HAVING</code></strong> (whereas <code>WHERE</code> filters individual rows <em>before</em> grouping!).</li>
+              <li><strong><code>ORDER BY</code>:</strong> Sorts the final result set ascending (<code>ASC</code>, default) or descending (<code>DESC</code>) — always executes near the end of query evaluation.</li>
+            </ul>
+            <pre><code>-- Total notional traded per desk (only desks &gt; $10M), sorted highest first
+SELECT desk, COUNT(*) AS n_trades, SUM(notional) AS total_notional
+FROM trades
+WHERE trade_date &gt;= '2026-01-01'
+GROUP BY desk
+HAVING SUM(notional) &gt; 10000000
+ORDER BY total_notional DESC;</code></pre>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- C++ & GENERAL CS -->
     <div class="question-section">
       <h2>C++ & Computer Science</h2>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-26</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is a pointer? Explain the concept.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-26</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is a pointer? Explain the concept.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>A Variable That Stores a Memory Address</h4>
+            <p>A <strong>pointer</strong> is a variable whose value is the <strong>memory address</strong> of another variable (rather than the data itself). Think of it as a house address written on a sticky note instead of carrying the entire house around:</p>
+            <pre><code>double spot = 100.0;
+double* ptr = &amp;spot;   // &amp; = "address of" spot
+*ptr = 105.0;          // * = dereference: modifies spot directly to 105.0!</code></pre>
+            <ul>
+              <li><strong>Why C++ Quant Libraries Use Pointers:</strong> Avoid copying huge objects (yield curves, matrices), enable dynamic heap allocation, and achieve runtime <strong>polymorphism</strong> via base-class pointers (<code>Payoff*</code>).</li>
+              <li><strong>Modern C++ Best Practice:</strong> Raw <code>new / delete</code> risks memory leaks and dangling pointers — modern C++ (C++11+) uses <strong>RAII smart pointers</strong> (<code>std::unique_ptr</code>, <code>std::shared_ptr</code>) that automatically free memory when out of scope!</li>
+            </ul>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-27</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is the difference between a compiled language and an interpreted language? Give examples of each.</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-27</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is the difference between a compiled language and an interpreted language? Give examples of each.</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Ahead-of-Time Machine Code vs. Line-by-Line Runtime Execution</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Compiled Language</th>
+                    <th>Interpreted Language</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Execution</strong></td>
+                    <td>Entire source code is translated ahead-of-time into native CPU machine code before running.</td>
+                    <td>Executed dynamically at runtime by an interpreter / VM (e.g., CPython bytecode interpreter).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Speed &amp; Dev Cycle</strong></td>
+                    <td><strong>Ultra-fast execution</strong> (low latency), catches type errors at compile time; slower build/edit cycle.</td>
+                    <td><strong>Fast prototyping &amp; flexibility</strong>, cross-platform; slower raw loops (unless delegating to C/C++ via NumPy!).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Examples</strong></td>
+                    <td><strong>C++, C, Rust, Go</strong> (used for HFT matching engines, pricing libraries like QuantLib).</td>
+                    <td><strong>Python, R, VBA, JavaScript</strong> (used for quant research, desk scripts, prototyping). <em>(Java/C# are hybrid JIT-compiled.)</em></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-28</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What is OOP (Object-Oriented Programming)? What are the four pillars? (Encapsulation, Abstraction, Inheritance, Polymorphism.)</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-28</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What is OOP (Object-Oriented Programming)? What are the four pillars? (Encapsulation, Abstraction, Inheritance, Polymorphism.)</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Organizing Code Around Objects (State + Behavior)</h4>
+            <p><strong>OOP</strong> structures software into reusable <strong>Classes</strong> (blueprints) and <strong>Objects</strong> (instances bundling data attributes and methods) — heavily used in quant pricing engines (e.g., modeling <code>Option</code>, <code>Payoff</code>, <code>YieldCurve</code>):</p>
+            <ol>
+              <li><strong>Encapsulation:</strong> Hiding internal state (<code>private</code> fields like strike <i>K</i> or discount factors) and exposing controlled <code>public</code> methods so external code can't corrupt invariants.</li>
+              <li><strong>Abstraction:</strong> Exposing only the essential interface (e.g., <code>option.price(market)</code>) while hiding complex numerical internals (PDE solver / Monte Carlo).</li>
+              <li><strong>Inheritance:</strong> Creating specialized child classes that reuse a parent's code (e.g., <code>CallPayoff</code> and <code>PutPayoff</code> both inherit from base class <code>Payoff</code>).</li>
+              <li><strong>Polymorphism:</strong> Treating different derived objects uniformly through a shared base interface — e.g., a Monte Carlo pricer takes any <code>Payoff&amp;</code> and calls <code>payoff(S_T)</code> without needing to know whether it's a Call, Put, or Digital!</li>
+            </ol>
+          </div>
+        </details>
+      </div>
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-29</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What are virtual functions in C++? What is a pure virtual function?</div></div>
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-29</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What are virtual functions in C++? What is a pure virtual function?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Enabling Runtime Polymorphism (Dynamic Dispatch via vtable)</h4>
+            <ul>
+              <li><strong>Virtual Function (<code>virtual</code>):</strong> A base-class member function that can be <strong>overridden</strong> by derived classes. When called through a base-class pointer or reference (<code>Payoff*</code>), C++ uses a <strong>vtable</strong> at runtime to invoke the <em>derived</em> class's implementation rather than the base class's.</li>
+              <li><strong>Pure Virtual Function (<code>= 0</code>):</strong> A virtual function with <strong>no implementation</strong> in the base class. Any class containing a pure virtual function becomes an <strong>Abstract Base Class</strong> (cannot be instantiated directly) and forces every derived class to implement it:</li>
+            </ul>
+            <pre><code>class Payoff {
+public:
+    virtual double operator()(double spot) const = 0; // Pure virtual!
+    virtual ~Payoff() = default;                      // Always make destructor virtual!
+};
 
-      <div class="question-card"><div class="q-header"><div class="q-header-left"><span class="q-number">Q-PR-30</span></div><span class="q-flag unanswered">Unanswered</span></div>
-        <div class="q-text">What Excel formulas do you know? (VLOOKUP, COUNTIFS, INDEX/MATCH, etc.) What is the difference between BDH and BDP on Bloomberg?</div></div>
+class CallPayoff : public Payoff {
+    double K_;
+public:
+    explicit CallPayoff(double K) : K_(K) {}
+    double operator()(double S) const override { return std::max(S - K_, 0.0); }
+};</code></pre>
+            <div class="pro-tip-box">
+              <strong>Classic C++ Interview Trap:</strong> Always mention giving a polymorphic base class a <strong><code>virtual</code> destructor</strong> — otherwise deleting a derived object through a base pointer causes undefined behavior and memory leaks!
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header">
+          <div class="q-header-left"><span class="q-number">Q-PR-30</span></div>
+          <span class="q-flag answered">Answered</span>
+        </div>
+        <div class="q-text">What Excel formulas do you know? (VLOOKUP, COUNTIFS, INDEX/MATCH, etc.) What is the difference between BDH and BDP on Bloomberg?</div>
+        <details class="answer-details">
+          <summary class="answer-summary">Show Answer</summary>
+          <div class="answer-content">
+            <h4>Essential Trading &amp; Structuring Excel Formulas</h4>
+            <ul>
+              <li><strong>Lookups:</strong> <code>INDEX(return_range, MATCH(val, lookup_range, 0))</code> (or modern <strong><code>XLOOKUP</code></strong>) — strictly superior to <code>VLOOKUP</code> because it looks left or right and doesn't break when columns are inserted!</li>
+              <li><strong>Conditional Aggregation:</strong> <code>SUMIFS</code>, <code>COUNTIFS</code>, <code>AVERAGEIFS</code> (aggregating P&amp;L/notional by desk, ticker, or maturity bucket), and <code>SUMPRODUCT</code> (weighted portfolio returns/DV01).</li>
+              <li><strong>Finance &amp; Error Handling:</strong> <code>IFERROR</code>, <code>XNPV / XIRR</code> (exact cash-flow dates), <code>NORM.S.DIST / NORM.S.INV</code> (Black-Scholes), <code>MMULT / TRANSPOSE</code> (portfolio variance <code>w'Σw</code>).</li>
+            </ul>
+
+            <h4>Bloomberg Excel API: BDP vs. BDH vs. BDS</h4>
+            <div style="overflow-x: auto; margin-top: 0.5rem;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Formula</th>
+                    <th>Stands For</th>
+                    <th>Returns</th>
+                    <th>Example</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong><code>BDP</code></strong></td>
+                    <td>Bloomberg Data <strong>Point</strong></td>
+                    <td><strong>Single current/static value</strong> (1 cell).</td>
+                    <td><code>=BDP("SX5E Index", "PX_LAST")</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong><code>BDH</code></strong></td>
+                    <td>Bloomberg Data <strong>History</strong></td>
+                    <td><strong>Historical time series</strong> (dates &amp; values across rows).</td>
+                    <td><code>=BDH("AAPL US Equity", "PX_LAST", "20250101", "20251231")</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong><code>BDS</code></strong></td>
+                    <td>Bloomberg Data <strong>Set</strong></td>
+                    <td><strong>Multi-cell bulk table</strong> (e.g., index constituents, bond cash flows).</td>
+                    <td><code>=BDS("SX5E Index", "INDX_MEMBERS")</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
 
